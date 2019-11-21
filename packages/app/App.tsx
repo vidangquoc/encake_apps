@@ -8,19 +8,23 @@
  * @format
  */
 
-import React, {Fragment} from 'react';
+import React, {Fragment, useState} from 'react';
 import {
   SafeAreaView,
   View,
   Text,
+  Button,
 } from 'react-native';
 
 
-const App = () => {
+export const App = () => {
+  const [count, setCount] = useState(0)
   return (
     <SafeAreaView>
       <View>
-        <Text>Welcome To React</Text>
+        <Text>Welcome To React Native: {count}</Text>
+        
+        <Button title="Increase" onPress={() => {setCount(count + 1)}}></Button>
       </View>
     </SafeAreaView>
   );
