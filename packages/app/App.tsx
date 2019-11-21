@@ -8,6 +8,7 @@
  * @format
  */
 
+ /*
 import React, {Fragment, useState} from 'react';
 import {
   SafeAreaView,
@@ -29,6 +30,7 @@ export const App = () => {
     </SafeAreaView>
   );
 };
+*/
 
-//import {App} from '@wow/common';
+import {App} from '@wow/common';
 export default App;

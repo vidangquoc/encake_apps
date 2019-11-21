@@ -23,7 +23,6 @@ export const App = () => {
     <SafeAreaView>
       <View>
         <Text>Welcome To React Native: {count}</Text>
-        
         <Button title="Increase" onPress={() => {setCount(count + 1)}}></Button>
       </View>
     </SafeAreaView>
