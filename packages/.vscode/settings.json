@@ -1,0 +1,6 @@
+{
+  "search.exclude": {
+    "app/src/common/**": true,
+    "web/src/common/**": true
+  }
+}

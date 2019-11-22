@@ -62,4 +62,4 @@ buck-out/
 # CocoaPods
 /ios/Pods/
 
-/scr/common/
+/src/common/

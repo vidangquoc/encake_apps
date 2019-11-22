@@ -33,5 +33,5 @@ export const App = () => {
 */
 
 //import {App} from "@wow/common";
-import {App} from './src/common/src';
+import {App} from './src/common/App';
 export default App;
