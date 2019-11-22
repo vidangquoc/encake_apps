@@ -1,7 +1,8 @@
 import React from 'react';
 //import {storiesOf} from '../../platform/storybook';
-import {storiesOf} from '@storybook/react-native';
-//import {View, Text} from '../../platform/react';
+//import {storiesOf} from '@storybook/react-native';
+import {storiesOf} from '@storybook/react';
+import {View, Text} from 'react-native';
 
 //import {Test} from '../ui/Test';
 

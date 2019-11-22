@@ -10,15 +10,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devDependencies": {
-    "@types/react": "16.9.11",
-    "@types/react-dom": "16.9.4",
-    "@types/react-native": "^0.60.22",
-    "@types/react-router-dom": "^5.1.2",
-    "@types/react-router-native": "^5.1.0",
-    "react-native": "^0.61.4",
-    "typescript": "^3.7.2"
-  },
   "dependencies": {
     "@types/react-router": "^5.1.3",
     "dayjs": "^1.8.17",
@@ -27,5 +18,14 @@
     "react-router": "^5.1.2",
     "react-router-dom": "^5.1.2",
     "react-router-native": "^5.1.2"
+  },
+  "devDependencies": {
+    "@types/react": "16.9.11",
+    "@types/react-dom": "16.9.4",
+    "@types/react-native": "^0.60.22",
+    "@types/react-router-dom": "^5.1.2",
+    "@types/react-router-native": "^5.1.0",
+    "react-native": "^0.61.4",
+    "typescript": "^3.7.2"
   }
 }
