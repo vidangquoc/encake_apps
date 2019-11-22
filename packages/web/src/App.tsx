@@ -14,5 +14,5 @@ const App: React.FC = () => {
 }
 */
 
-import {App} from '@wow/common';
+import {App} from './common/src/';
 export default App;

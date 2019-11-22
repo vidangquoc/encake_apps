@@ -16,13 +16,15 @@ import {
   Button,
 } from 'react-native';
 
+import dayjs from 'dayjs';
 
 export const App = () => {
   const [count, setCount] = useState(0)
   return (
     <SafeAreaView>
       <View>
-        <Text>Welcome To React Native: {count}</Text>
+        <Text>Welcome React Native: {count}</Text>
+        <Text>Today is abc</Text>
         <Button title="Increase" onPress={() => {setCount(count + 1)}}></Button>
       </View>
     </SafeAreaView>

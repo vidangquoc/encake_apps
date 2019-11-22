@@ -1,0 +1,23 @@
+{
+  "private": true,
+  "name": "@wow/common",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/react": "16.9.11",
+    "@types/react-dom": "16.9.4",
+    "@types/react-native": "^0.60.22",
+    "react-native": "^0.61.4",
+    "typescript": "^3.7.2"
+  },
+  "dependencies": {
+    "dayjs": "^1.8.17"
+  }
+}
