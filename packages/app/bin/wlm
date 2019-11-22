@@ -1,0 +1,2 @@
+wlm add ../common ./node_modules/@wow/common
+wlm start
