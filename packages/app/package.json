@@ -12,7 +12,9 @@
   },
   "dependencies": {
     "react": "16.8.6",
-    "react-native": "^0.61.4"
+    "react-native": "^0.61.4",
+    "react-native-elements": "^1.2.7",
+    "react-native-vector-icons": "^6.6.0"
   },
   "devDependencies": {
     "@babel/core": "^7.5.0",
@@ -38,6 +40,7 @@
     "babel-loader": "^8.0.6",
     "file-loader": "^3.0.1",
     "jest": "^24.1.0",
+    "json-loader": "^0.5.7",
     "metro-react-native-babel-preset": "0.54.1",
     "react-art": "^16.7.0",
     "react-dom": "^16.7.0",

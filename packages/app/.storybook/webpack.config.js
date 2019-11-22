@@ -6,7 +6,7 @@ module.exports = ({config, mode}) => {
     modules: ["node_modules"],
     extensions: [
       ".web.js", ".js", ".json", ".web.jsx", ".jsx",
-      //".web.ts", ".ts", ".web.tsx", ".tsx", 
+      ".web.ts", ".ts", ".web.tsx", ".tsx", 
     ],
     alias: {
       "react-native$": require.resolve("react-native-web")
