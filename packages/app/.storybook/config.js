@@ -28,7 +28,7 @@ addDecorator(
 //configure(require.context('../stories', true, /\.stories\.js$/), module);
 
 configure(() => {
-  require('../src/common/stories/index.story');
+  require('../src/stories/index.story');
 }, module);
 
 

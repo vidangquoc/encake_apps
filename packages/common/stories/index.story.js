@@ -1,2 +1,2 @@
 require('./test.story');
-//require('./Layouts/LoggedLayout.story');
+require('./Layouts/LoggedLayout.story');
