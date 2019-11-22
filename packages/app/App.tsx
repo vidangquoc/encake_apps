@@ -23,7 +23,7 @@ export const App = () => {
   return (
     <SafeAreaView>
       <View>
-        <Text>Welcome To React Native: {count}</Text>
+        <Text>Welcome To Ract Native: {count}</Text>
         
         <Button title="Increase" onPress={() => {setCount(count + 1)}}></Button>
       </View>
@@ -32,5 +32,5 @@ export const App = () => {
 };
 */
 
-import {App} from '@wow/common';
+import {App} from "@wow/common";
 export default App;
