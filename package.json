@@ -1,8 +1,0 @@
-{
-  "private": true,
-  "name": "encake_apps",
-  "license": "ISC",
-  "workspaces": [
-    "app", "web", "common"
-  ]
-}
