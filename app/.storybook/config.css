@@ -1,0 +1,70 @@
+html, body, #root{
+  display: flex;
+  height: 100%; 
+  width: 100%;
+}
+
+@font-face {
+  font-family: 'AntDesign';
+  src: local('AntDesign'), url(../node_modules/react-native-vector-icons/Fonts/AntDesign.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'EvilIcons';
+  src: local('EvilIcons'), url(../node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'FontAwesome5_Brands';
+  src: local('FontAwesome5_Brands'), url(../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Brands.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'FontAwesome5_Solid';
+  src: local('FontAwesome5_Solid'), url(../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Solid.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Fontisto';
+  src: local('Fontisto'), url(../node_modules/react-native-vector-icons/Fonts/Fontisto.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Ionicons';
+  src: local('Ionicons'), url(../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'MaterialIcons';
+  src: local('MaterialIcons'), url(../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'SimpleLineIcons';
+  src: local('SimpleLineIcons'), url(../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Entypo';
+  src: local('Entypo'), url(../node_modules/react-native-vector-icons/Fonts/Entypo.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Feather';
+  src: local('Feather'), url(../node_modules/react-native-vector-icons/Fonts/Feather.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'FontAwesome5_Regular';
+  src: local('FontAwesome5_Regular'), url(../node_modules/react-native-vector-icons/Fonts/FontAwesome5_Regular.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'FontAwesome';
+  src: local('FontAwesome'), url(../node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Foundation';
+  src: local('Foundation'), url(../node_modules/react-native-vector-icons/Fonts/Foundation.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'MaterialCommunityIcons';
+  src: local('MaterialCommunityIcons'), url(../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Octicons';
+  src: local('Octicons'), url(../node_modules/react-native-vector-icons/Fonts/Octicons.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Zocial';
+  src: local('Zocial'), url(../node_modules/react-native-vector-icons/Fonts/Zocial.ttf) format('truetype');
+}

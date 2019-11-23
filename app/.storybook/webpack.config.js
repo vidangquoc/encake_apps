@@ -35,6 +35,7 @@ module.exports = ({config, mode}) => {
     }
   });
 
+  /*
   config.module.rules.unshift({
     test: /\.(woff|woff2|eot|ttf|svg)$/,
     use: [
@@ -45,9 +46,10 @@ module.exports = ({config, mode}) => {
           name: "static/media/[name].[hash:8].[ext]"
         }
       }
-    ]
+    ],
   });
-
+  */
+ 
   config.module.rules.push({
     test: /\.js$/,
     use: [

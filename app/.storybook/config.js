@@ -6,7 +6,7 @@ import { configure, addDecorator } from "@storybook/react";
 import { configureViewport } from "@storybook/addon-viewport";
 import { withOptions } from "@storybook/addon-options";
 import { withKnobs } from "@storybook/addon-knobs";
-
+import './config.css';
 /*
 function loadStories() {
   //const req = require.context("../src", true, /\.story\.jsx?$/);
@@ -30,7 +30,6 @@ addDecorator(
 configure(() => {
   require('../src/stories/index.story');
 }, module);
-
 
 configureViewport({
   defaultViewport: "iphone6p"

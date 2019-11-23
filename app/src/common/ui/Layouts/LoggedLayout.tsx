@@ -1,23 +1,39 @@
-import React from 'react';
-import {SafeAreaView, View, Text, StyleSheet} from 'react-native';
+import React, {Fragment} from 'react';
+import {SafeAreaView, View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import {SideMenu} from './SideMenu';
-import {Header} from 'react-native-elements';
+import {Header, Icon} from 'react-native-elements';
 
-interface Props{}
+interface Props{
+  onIconPress: (path: string) => void;
+}
 
-export const LoggedLayout: React.FC<Props> = () => {
+export const LoggedLayout: React.FC<Props> = ({onIconPress, children}) => {
+  const iconColor = '#fff';
   return (
     <SafeAreaView style={style.container}>
-      <View style={style.sideMenu}>
-      <Header
-  leftComponent={{ icon: 'menu', color: '#fff' }}
-  centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
-  rightComponent={{ icon: 'home', color: '#fff' }}
-/>
-        <SideMenu />
-      </View>
+      <Header>
+        <View style={style.headerSegmentContainer}>
+          <TouchableOpacity onPress={ () => {onIconPress('/')}} style={[style.iconContainer, style.iconContainerLeft]} >
+            <Icon name='home' iconStyle={style.icon} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={ () => {onIconPress('/')}} style={[style.iconContainer, style.iconContainerLeft]} >
+            <Icon name='md-book' type='ionicon' iconStyle={style.icon} />
+          </TouchableOpacity>
+        </View>
+
+        <Fragment>
+        </Fragment>
+
+        <View style={style.headerSegmentContainer}>
+          <TouchableOpacity onPress={ () => {onIconPress('/menu')}} style={[style.iconContainer, style.iconContainerRight]} >
+            <Icon name='menu' iconStyle={style.icon} />
+          </TouchableOpacity>
+        </View>
+
+      </Header>
+      
       <View style={style.mainContent}>
-        <Text>Main Content</Text>
+        {children}
       </View>
     </SafeAreaView>
   );
@@ -25,20 +41,26 @@ export const LoggedLayout: React.FC<Props> = () => {
 
 const style = StyleSheet.create({
   container: {
-    display: 'flex',
     flex: 1,
-    flexDirection: 'row',
-    width: '100%'
-  },
-  sideMenu: {
-    borderColor: 'green',
-    borderWidth: 1,
-    minWidth: 100,
+    flexDirection: 'column',
   },
   mainContent: {
-    display: "flex",
     flex: 1,
-    borderColor: 'blue',
-    borderWidth: 1,
-  }
+  },
+  headerSegmentContainer:{
+    display: "flex",
+    flexDirection: "row"
+  },
+  iconContainer: {
+    paddingHorizontal: 8,
+  },
+  iconContainerRight: {
+    paddingRight: 0
+  },
+  iconContainerLeft: {
+    paddingLeft: 0
+  },
+  icon: {
+    color: '#fff'
+  },
 })
