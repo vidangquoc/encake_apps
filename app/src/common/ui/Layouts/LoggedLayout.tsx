@@ -1,42 +1,46 @@
 import React, {Fragment} from 'react';
 import {SafeAreaView, View, Text, StyleSheet, TouchableOpacity} from 'react-native';
-import {SideMenu} from './SideMenu';
 import {Header, Icon} from 'react-native-elements';
 
-interface Props{
+interface LoggedLayoutProps{
   onIconPress: (path: string) => void;
+  onLogout: () => void;
 }
 
-export const LoggedLayout: React.FC<Props> = ({onIconPress, children}) => {
-  const iconColor = '#fff';
+export const LoggedLayout: React.FC<LoggedLayoutProps> = ({onIconPress, children}) => {
   return (
     <SafeAreaView style={style.container}>
       <Header>
-        <View style={style.headerSegmentContainer}>
-          <TouchableOpacity onPress={ () => {onIconPress('/')}} style={[style.iconContainer, style.iconContainerLeft]} >
-            <Icon name='home' iconStyle={style.icon} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={ () => {onIconPress('/')}} style={[style.iconContainer, style.iconContainerLeft]} >
-            <Icon name='md-book' type='ionicon' iconStyle={style.icon} />
-          </TouchableOpacity>
+        <View style={style.headerSegment}>
+          <HeaderItem onPress={ () => { onIconPress('/')} } iconName='home' extraStyle={style.headerItemLeft} />
+          <HeaderItem onPress={ () => { onIconPress('/point-list')} } iconName='book' iconType='font-awesome' />
+          <HeaderItem onPress={ () => { onIconPress('/profile')} } iconName='person' />
         </View>
-
-        <Fragment>
-        </Fragment>
-
-        <View style={style.headerSegmentContainer}>
-          <TouchableOpacity onPress={ () => {onIconPress('/menu')}} style={[style.iconContainer, style.iconContainerRight]} >
-            <Icon name='menu' iconStyle={style.icon} />
-          </TouchableOpacity>
+        <Fragment/>
+        <View style={style.headerSegment}>
+          <HeaderItem onPress={ () => { onIconPress('/logout')} } iconName='md-log-out' iconType='ionicon' extraStyle={style.headerItemRight} />
         </View>
-
       </Header>
-      
       <View style={style.mainContent}>
         {children}
       </View>
     </SafeAreaView>
   );
+}
+
+interface HeaderItemProps{
+  onPress: () => void;
+  iconName: string; 
+  iconType?: string,
+  extraStyle?: object;
+}
+
+const HeaderItem: React.FC<HeaderItemProps> = ({onPress, iconName, iconType, extraStyle = {}}) => {
+  return (
+    <TouchableOpacity onPress={onPress} style={[style.headerItem, extraStyle]} >
+      <Icon name={iconName} type={iconType} iconStyle={style.icon} />
+    </TouchableOpacity>
+  )
 }
 
 const style = StyleSheet.create({
@@ -47,17 +51,17 @@ const style = StyleSheet.create({
   mainContent: {
     flex: 1,
   },
-  headerSegmentContainer:{
+  headerSegment:{
     display: "flex",
     flexDirection: "row"
   },
-  iconContainer: {
+  headerItem: {
     paddingHorizontal: 8,
   },
-  iconContainerRight: {
+  headerItemRight: {
     paddingRight: 0
   },
-  iconContainerLeft: {
+  headerItemLeft: {
     paddingLeft: 0
   },
   icon: {
