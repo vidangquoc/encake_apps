@@ -3,6 +3,8 @@
 require('../ui-stories/test.story');
 require('../ui-stories/layouts/logged-layout.story');
 require('./common/app-loader.story');
+require('./layouts/app-root.story');
+//require('./layouts/app-error-boundary.story');
 //require('./common/common.story');
 //require('./common/tooltip.story');
 //require('./common/alert.story');
@@ -11,9 +13,6 @@ require('./common/app-loader.story');
 //require('./common/event-manager.story');
 //require('./form/app-input.story');
 //require('./form/app-form.story');
-//require('./layouts/app-root.story');
-//require('./layouts/logged-layout.story');
-//require('./layouts/app-error-boundary.story');
 //require('./sandbox/lifecycle.story');
 //require('./sandbox/lifecycle-hooks.story');
 //require('./sandbox/error-boundary.story');
