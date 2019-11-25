@@ -6,7 +6,7 @@ import {Text} from 'react-native';
 
 storiesOf('Layout.LoggedLayout', module)
 .add('Default', () => (
-  <LoggedLayout onIconPress={action('Icon Pressed')}>
+  <LoggedLayout onIconPress={action('Icon Pressed')} onLogout={action('Log out')}>
     <Text>Main Content</Text>
   </LoggedLayout>
 ))

@@ -1,0 +1,75 @@
+#review_page{
+
+  #feedback_screen{
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+  }
+  
+  .feedback{
+
+    min-width: 300px;
+    max-width: 600px;
+    
+    border-radius: 0.5em;
+    -moz-border-radius: 0.5em;
+    -webkit-border-radius: 0.5em;
+    
+    .title{
+      padding: 0.5em 1em;
+      border: solid pink 1px;
+      border-bottom: 0;
+    }
+    
+    .body{
+      border: solid pink 1px;
+      padding: 1em;
+    }
+    
+    .bottom{
+      padding: 0.2em 0.2em;
+      border: solid pink 1px;
+      border-top: 0;
+      text-align: right;
+      .btn{
+        margin-left: 0.2em;
+      }
+    }
+    
+  }
+
+  .opportunity-section > div{
+    
+    padding-bottom: 1em;
+    
+    .badge-name{
+      padding-top: 0.5em;
+    }
+  }
+
+  .feedback-button{
+    margin-left: 0.2em;
+  }
+
+  .notification-item{
+    padding: 1em;
+    border-bottom: 1px pink solid;
+    a{color:blue;}      /* unvisited link */
+    a:visited {color:blue;}  /* visited link */
+    a:hover {color:green;}  /* mouse over link */
+    a:active {color: blue;}  /* selected link */
+  }
+
+  .notification-item:last-child{
+    border-bottom: 0;
+  }
+
+  .center-align-x{
+    display: inline-block;
+    position: absolute;
+    left: 50%;
+    -webkit-transform: translate(-50%);
+    transform: translate(-50%);
+  }
+
+}

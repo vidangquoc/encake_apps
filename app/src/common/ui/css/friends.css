@@ -1,0 +1,32 @@
+#friends_page li {
+  margin-bottom: 10px; }
+
+#friends_page img.friend_image {
+  vertical-align: top; }
+
+#friends_page .friend_info {
+  padding-left: 0.5em;
+  display: inline-block; }
+
+#friends_page .friend_name {
+  font-size: 0.9em; }
+
+#friends_page #no_friends {
+  padding: 15px; }
+
+#friends_page .level-image {
+  width: 1em;
+  height: 1em;
+  vertical-align: top; }
+
+#friends_page .friend_info div {
+  margin-top: .3em;
+  /*.level {
+      .level-image{
+        display: inline-block;
+      }
+      .position{
+        display: inline-block;
+        padding-bottom: 0.1em;
+      }
+    }*/ }

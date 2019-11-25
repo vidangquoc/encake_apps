@@ -1,0 +1,244 @@
+#review_page {
+  padding: 0px;
+  margin: 0px; }
+  #review_page button {
+    outline: none; }
+  #review_page .full_screen {
+    box-sizing: border-box;
+    height: 100vh;
+    padding-top: 50px; }
+  #review_page #display_screen {
+    position: relative;
+    width: 100%;
+    height: 100%; }
+  #review_page #review_pane {
+    width: 100%;
+    max-width: 600px;
+    padding: 0px 10px; }
+  #review_page #mode {
+    position: absolute;
+    top: 0.2em;
+    right: 0.2em;
+    text-align: right; }
+    #review_page #mode .current_mode {
+      border: solid #ef473a 2px; }
+  #review_page #no-points-left {
+    border-radius: 0.5em;
+    -moz-border-radius: 0.5em;
+    -webkit-border-radius: 0.5em;
+    text-align: center; }
+    #review_page #no-points-left .title {
+      margin-bottom: 0.8em; }
+  #review_page #level_container {
+    position: absolute;
+    top: 5px;
+    left: 3px; }
+    #review_page #level_container #current_level img {
+      height: 1em;
+      width: 1em;
+      vertical-align: top; }
+    #review_page #level_container #level_progress {
+      width: 7em;
+      height: 0.55em;
+      border: solid #bce8f1 1px;
+      border-radius: 4px;
+      -moz-border-radius: 4px;
+      -webkit-border-radius: 4px; }
+    #review_page #level_container #level_progress div {
+      background-color: #bce8f1;
+      border-radius: 2px;
+      -moz-border-radius: 2px;
+      -webkit-border-radius: 2px;
+      height: 100%; }
+  #review_page #added_score, #review_page #number_of_rewarded_lucky_stars {
+    display: none;
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    padding: .6em;
+    border-radius: .3em;
+    -moz-border-radius: .3em;
+    -webkit-border-radius: .3em;
+    background-color: lightgray;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+  #review_page #number_of_rewarded_lucky_stars img {
+    max-width: 2em;
+    height: auto; }
+  #review_page #bottom_navbar form.navbar-form {
+    margin: 0px;
+    border: 0px;
+    padding: 6px 0px;
+    width: 100%; }
+  #review_page #bottom_navbar form.navbar-form .form-group {
+    margin: 0px;
+    text-align: center;
+    display: block; }
+  #review_page #bottom_navbar .btn {
+    vertical-align: middle; }
+  #review_page em.point_type {
+    font-size: 0.7em; }
+  #review_page .grammar_question li.list-group-item.wrong_status {
+    background-color: lightpink; }
+  #review_page .grammar_question li.list-group-item.right_status {
+    background-color: lightgreen; }
+  #review_page .grammar_question ul.list-group {
+    margin: 10px 0px 0px 0px; }
+  #review_page #teasersModal .well {
+    margin-bottom: 0; }
+  #review_page #teasersModal .list-group {
+    margin-bottom: 0; }
+  #review_page #teasersModal .modal-footer {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0; }
+  #review_page .bottom_btns {
+    position: fixed;
+    bottom: 0px;
+    padding-bottom: 3px;
+    width: 100%;
+    background-color: white;
+    text-align: center; }
+    #review_page .bottom_btns .bottom_button {
+      margin-left: 0.2em;
+      width: 7em;
+      max-width: 30%; }
+    #review_page .bottom_btns #more_actions_container {
+      margin-left: 0; }
+  #review_page .recorded ins, #review_page .translating_reminded ins {
+    color: #11c1f3;
+    text-decoration: none; }
+  #review_page .recorded del, #review_page .translating_reminded del {
+    color: #ef473a;
+    font-size: small; }
+  #review_page .section {
+    margin: 0;
+    border-radius: 0;
+    padding: 0.9em;
+    border: none; }
+  #review_page .illustrating_image_section {
+    padding-top: 0.2em; }
+  #review_page .illustrating-images .wrapper {
+    text-align: center; }
+    #review_page .illustrating-images .wrapper .inner-wrapper {
+      display: inline-block;
+      position: relative; }
+      #review_page .illustrating-images .wrapper .inner-wrapper img {
+        margin: 0;
+        vertical-align: top; }
+      #review_page .illustrating-images .wrapper .inner-wrapper button {
+        position: absolute;
+        bottom: 0;
+        opacity: 0.8; }
+      #review_page .illustrating-images .wrapper .inner-wrapper button.left {
+        left: 0; }
+      #review_page .illustrating-images .wrapper .inner-wrapper button.right {
+        right: 0; }
+      #review_page .illustrating-images .wrapper .inner-wrapper button:disabled {
+        opacity: 0.8; }
+  #review_page .point_meaning_section {
+    padding: 0.5em 0.9em;
+    text-align: center; }
+    #review_page .point_meaning_section .pron, #review_page .point_meaning_section .meaning {
+      display: inline-block; }
+  #review_page .review_title {
+    margin: 0;
+    border-radius: 2px;
+    padding: 0.1em 0.5em;
+    padding-left: 0.5em;
+    border: none;
+    display: inline-block; }
+  #review_page #actions .button-container {
+    display: inline-block;
+    padding-top: 0.3em;
+    padding-bottom: 0.4em;
+    padding-left: 0.5em;
+    padding-right: 0.7em;
+    float: right; }
+  #review_page .big_icon i {
+    font-size: 2em;
+    cursor: pointer;
+    vertical-align: text-top; }
+  #review_page #first_listening {
+    text-align: center; }
+  #review_page #first_listening i {
+    font-size: 4em;
+    line-height: 1em;
+    cursor: pointer; }
+  #review_page .content {
+    line-height: 1.7em; }
+  #review_page .answer_in_blank {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    color: #ef473a; }
+  #review_page .question_blank {
+    display: inline-block;
+    min-width: 3em;
+    border-bottom: solid gray 2px; }
+  #review_page #progress-container {
+    width: 100%;
+    height: 0.4em;
+    background-color: lightgray;
+    -webkit-border-radius: 0.2em;
+    -moz-border-radius: 0.2em;
+    border-radius: 0.2em;
+    margin-top: 1px; }
+  #review_page #progress {
+    height: 100%;
+    background-color: #11c1f3;
+    -webkit-border-radius: 0.2em;
+    -moz-border-radius: 0.2em;
+    border-radius: 0.2em; }
+  #review_page #actions_on_skill_container {
+    position: relative;
+    display: inline-block; }
+  #review_page #actions_on_skill {
+    position: absolute;
+    bottom: 110%;
+    left: 0;
+    width: 310%; }
+    #review_page #actions_on_skill .list-group {
+      margin: 0; }
+      #review_page #actions_on_skill .list-group .list-group-item {
+        text-align: left; }
+      #review_page #actions_on_skill .list-group .list-group-item:disabled {
+        color: lightgray; }
+      #review_page #actions_on_skill .list-group .list-group-item:disabled i {
+        color: lightgray;
+        cursor: default; }
+  #review_page #asserting_question {
+    font-size: 1.5em;
+    color: #11c1f3;
+    padding-bottom: 0.5em; }
+  #review_page .point-container span.point-part, #review_page .point-container span.point-part-alternative {
+    font-weight: bold;
+    margin-left: .08em; }
+  #review_page .point-container span.point-part-group span {
+    font-size: 1.6em; }
+  #review_page .point-container span.point-part-group span.point-part {
+    color: green; }
+  #review_page .point-container span.point-part-group span.point-part-alternative {
+    color: blue; }
+  #review_page .point-container span.point-part-group-alternative span {
+    font-size: 1.4em; }
+  #review_page .point-container span.point-part-group-alternative span.point-part {
+    color: red; }
+  #review_page .point-container span.point-part-group-alternative span.point-part-alternative {
+    color: black; }
+  #review_page #pointSearchingModal .modal-body {
+    padding-top: 0;
+    padding-bottom: 0; }
+  #review_page .clickable {
+    display: inline-block;
+    cursor: pointer;
+    border: solid lightgreen 1px;
+    min-width: 2em;
+    text-align: center;
+    border-radius: 0.2em;
+    padding: 0.2em 0.5em; }
+  #review_page .point-searching-result-item {
+    padding: 0.5em 0;
+    border-top: 1px solid #e5e5e5; }
+  #review_page .point-searching-result-item:first-child {
+    border-top: none; }

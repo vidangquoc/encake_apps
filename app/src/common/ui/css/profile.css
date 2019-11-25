@@ -1,0 +1,16 @@
+#profile_page .gender_container div {
+  padding-top: 7px; }
+
+#profile_page .gender_container div label {
+  padding-right: 8px;
+  padding-left: 3px;
+  margin: 0; }
+
+#profile_page .gender_container div input {
+  margin: 0; }
+
+#profile_page .name_part {
+  padding: 0px 1px 0px 0px !important; }
+
+#profile_page .name_part:last-child {
+  padding: 0px !important; }

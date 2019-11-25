@@ -1,0 +1,102 @@
+/*= require 'jquery.powertip/css/jquery.powertip-light' */
+#lesson {
+  padding-bottom: 60px;
+  /*.popover-title{
+    padding: 3px 3px 3px 5px;
+    border: 0
+  }
+  .popover-content{
+    padding: 0px 3px;
+    font-weight: normal;
+    color: #333333;  
+  }*/ }
+  #lesson #video_container {
+    padding: 1em 0;
+    width: 100%;
+    max-width: 600px; }
+    #lesson #video_container iframe {
+      border: 0px; }
+  #lesson .translator {
+    position: relative;
+    display: inline-block;
+    cursor: pointer; }
+  #lesson .translator .mark {
+    position: absolute;
+    top: -1.6em;
+    left: -0.4em;
+    opacity: 0.5;
+    z-index: 1;
+    border: solid green 1px;
+    padding: 0.1em 0.4em;
+    display: inline-block;
+    background-color: lightgray;
+    -webkit-border-radius: 1.5em;
+    -moz-border-radius: 1.5em;
+    border-radius: 1.5em;
+    color: black;
+    font-weight: normal; }
+  #lesson .translator .tooltip-trigger {
+    position: absolute;
+    top: -1.9em;
+    left: -1em;
+    opacity: 0.0;
+    z-index: 2;
+    border: solid green 1px;
+    padding: 0.5em 0.7em;
+    display: inline-block;
+    -webkit-border-radius: 1.5em;
+    -moz-border-radius: 1.5em;
+    border-radius: 1.5em; }
+  #lesson .indent-1 {
+    padding-left: 1em; }
+  #lesson .indent-2 {
+    padding-left: 2em; }
+  #lesson .indent-3 {
+    padding-left: 3em; }
+  #lesson .indent-4 {
+    padding-left: 4em; }
+  #lesson .margin-bottom-1 {
+    margin-bottom: 1em; }
+  #lesson .margin-bottom-2 {
+    margin-bottom: 2em; }
+  #lesson .margin-bottom-3 {
+    margin-bottom: 3em; }
+  #lesson .margin-bottom-4 {
+    margin-bottom: 4em; }
+  #lesson .smaller {
+    font-size: 0.8em; }
+  #lesson .small {
+    font-size: 0.9em; }
+  #lesson .big {
+    font-size: 1.1em; }
+  #lesson .bigger {
+    font-size: 1.2em; }
+  #lesson .line-height-1-5 {
+    line-height: 1.5em; }
+  #lesson .line-height-1-8 {
+    line-height: 1.8em; }
+  #lesson .line-height-2-1 {
+    line-height: 2.1em; }
+  #lesson .line-height-2-4 {
+    line-height: 2.4em; }
+
+#lesson table {
+  border-collapse: collapse;
+  border: none; }
+
+#lesson td, #lesson th {
+  padding-top: 1.5em;
+  padding-bottom: 0.5em;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  border: none;
+  /*border-bottom: solid lightgray 1px*/ }
+
+#lesson .vertical-border td, #lesson .vertical-border th {
+  border-bottom: none;
+  border-left: solid lightgray 1px;
+  /*padding: 0 1em;*/ }
+
+#lesson .vertical-border td:first-child, #lesson .vertical-border th:first-child {
+  border-bottom: none;
+  border-left: none; }

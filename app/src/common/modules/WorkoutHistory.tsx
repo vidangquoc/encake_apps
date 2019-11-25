@@ -8,6 +8,7 @@ interface Props extends RouteComponentProps{}
 
 export const WorkoutHistory: React.FC<Props> = observer( ({history}) => {
   const rootStore = React.useContext(RootStoreContext);
+  console.log('Render History')
   return (
     <View>
       <Text>Workout history Page</Text>
