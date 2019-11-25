@@ -1,7 +1,8 @@
 /* eslint-disable import/no-extraneous-dependencies, import/no-unresolved, import/extensions */
 
 require('../ui-stories/test.story');
-//require('../ui-stories/Layouts/LoggedLayout.story');
+require('../ui-stories/layouts/logged-layout.story');
+require('./common/app-loader.story');
 //require('./common/common.story');
 //require('./common/tooltip.story');
 //require('./common/alert.story');
