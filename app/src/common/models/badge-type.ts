@@ -1,4 +1,4 @@
-import {urlService} from '../';
+import {urlService} from '../services';
 
 class BadgeType{
   constructor(properties){
