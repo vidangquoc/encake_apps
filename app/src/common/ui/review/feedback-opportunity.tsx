@@ -1,7 +1,7 @@
 import React from 'react'
 import PropTypes from 'prop-types';
 import processingImage from '../images/opportunity_processing.gif';
-import {AppImage, AppButton} from '../../ui';
+import {AppImage, AppButton} from '..';
 import {Feedback} from './feedback';
 import {feedbackOpportunityHoc} from '../../logic';
 

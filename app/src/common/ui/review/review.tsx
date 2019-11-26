@@ -10,7 +10,7 @@ import {FeedbackFriendTeaserHoc} from './feedback-friend-teaser';
 import {FeedbackNotifications} from './feedback-notifications';
 import {FeedbackPointSearchHoc} from './feedback-point-search';
 import {FeedbackNoMorePoints} from './feedback-no-more-points';
-import {AppLoader} from '../../ui';
+import {AppLoader} from '..';
 import {ReviewMode} from './review-mode';
 import {utilService} from '../../logic';
 import {functionCaller} from '../../common';

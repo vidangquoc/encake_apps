@@ -1,5 +1,5 @@
 import ClientJS from 'clientjs';
-import {apiService, dateService} from './';
+import {apiService, dateService} from '.';
 
 class UtilService {
   

@@ -4,6 +4,7 @@ import {StyleSheet} from 'react-native';
 import {Icon, Button} from 'react-native-elements';
 import {useHistory} from 'react-router';
 import {AppRootController} from '../../controllers';
+import {functionCallerService as caller} from '../../services';
 //import {eventManager, functionCaller} from '../../common';
 
 class AppErrorBoundary extends React.Component{
@@ -36,11 +37,16 @@ class AppErrorBoundary extends React.Component{
 }
 
 const ReloadButton = () => {
+  const call = caller.setCallerName('error-boundary');
+
   const history = useHistory();
   const reload = () => {
     history.go(0);
   }
-  return <Button title='Tải Lại' onPress={() => {reload()}}/>
+  
+  return <Button title='Tải Lại' onPress={ () => {
+    call('reload', () => { reload() } )
+  } }/>
 }
 
 const style = StyleSheet.create({

@@ -1,6 +1,3 @@
-import AjaxErrorResponse from './http/ajax-error-response';
-import AjaxSuccessResponse from './http/ajax-success-response';
-
 import apiService from './http/api.service';
 import authService from './http/auth.service';
 import reviewHttpService from './http/review.service';
@@ -19,9 +16,11 @@ import dateService from './date.service';
 import logService from './log.service';
 import {soundPlayerService, SoundPlayerService} from './sound-player.howler.service';
 
+export {functionCallerService} from './function-caller.service';
+
 export {
-  AjaxErrorResponse,
-  AjaxSuccessResponse,
+  //AjaxErrorResponse,
+  //AjaxSuccessResponse,
   reviewedSkillBuilderService,
   urlService,
   apiService, 

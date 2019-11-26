@@ -1,6 +1,6 @@
 import React, {useRef} from 'react';
 import { PropTypes } from 'prop-types';
-import {AppButton} from '../';
+import {AppButton} from '..';
 import HtmlToJsx from '../common/html-to-jsx';
 import {IonContent, IonList, IonItem, IonIcon, IonSearchbar, IonButton, IonSpinner} from '@ionic/react';
 import {IonItemSliding, IonNote} from '@ionic/react';

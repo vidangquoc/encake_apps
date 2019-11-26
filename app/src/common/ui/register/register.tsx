@@ -4,7 +4,7 @@ import {useRef} from 'react';
 //import Icon from '../common/icon';
 //import {arrowRoundBack} from 'ionicons/icons';
 import {IonContent, IonGrid, IonRow, IonCol, IonItem, IonLabel} from '@ionic/react';
-import {AppButton, AppCol, AppForm, AppInput} from '../';
+import {AppButton, AppCol, AppForm, AppInput} from '..';
 import {functionCaller} from '../../common/';
 
 function Register(props){

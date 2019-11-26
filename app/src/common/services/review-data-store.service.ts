@@ -1,6 +1,6 @@
 import localStorage from 'store';
 import dateFormat from 'dateformat';
-import {authService} from './';
+import {authService} from '.';
 
 class ReviewDataStoreService {
   

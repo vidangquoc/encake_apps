@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types';
-import {AppButton} from '../../ui';
+import {AppButton} from '..';
 import {Feedback} from './feedback';
 
 function FeedbackNoMorePoints(props){

@@ -1,7 +1,7 @@
 import React, {useRef} from 'react';
 import {PropTypes} from 'prop-types';
 import {IonContent, IonRow, IonItem, IonLabel, IonGrid} from '@ionic/react';
-import {AppForm, AppCol, AppButton, AppInput} from '../';
+import {AppForm, AppCol, AppButton, AppInput} from '..';
 import {functionCaller} from '../../common';
 
 function Login(props){

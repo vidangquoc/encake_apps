@@ -1,7 +1,7 @@
 import React, {useRef} from 'react';
 import {PropTypes} from 'prop-types';
 import {IonContent, IonGrid, IonRow, IonItem, IonLabel} from '@ionic/react';
-import {AppForm, AppButton, AppInput, AppCol} from '../';
+import {AppForm, AppButton, AppInput, AppCol} from '..';
 import {functionCaller} from '../../common';
 
 function RecoverPassword(props){

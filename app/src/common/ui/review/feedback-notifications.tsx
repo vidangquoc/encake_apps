@@ -2,7 +2,7 @@ import React, {useState} from 'react'
 import PropTypes from 'prop-types';
 import luckyStarImage from '../images/lucky_star.png';
 import {Feedback} from './feedback';
-import {AppImage, AppButton} from '../../ui';
+import {AppImage, AppButton} from '..';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faQuestionCircle} from '@fortawesome/free-solid-svg-icons';
 

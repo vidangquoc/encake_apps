@@ -2,9 +2,9 @@ import '../../theme/login.css';
 
 import React from 'react';
 import {PropTypes} from 'prop-types';
-import {AppForm} from '../';
+import {AppForm} from '..';
 import {IonGrid, IonRow, IonCol, IonItem, IonLabel, IonInput} from '@ionic/react';
-import {AppContent, AppButton} from '../../ui';
+import {AppContent, AppButton} from '..';
 import eventManager from '../../common/event-manager';
 
 class Login extends React.Component{

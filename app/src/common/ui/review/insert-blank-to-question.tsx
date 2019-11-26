@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import {HtmlToJsx} from '../../ui'
+import {HtmlToJsx} from '..'
 
 export default function InsertBlankToQuestion(props){
 

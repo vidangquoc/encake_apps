@@ -2,7 +2,7 @@ import React, {useState} from 'react'
 import PropTypes from 'prop-types';
 import {IonList, IonItem, IonLabel, IonSearchbar} from '@ionic/react';
 import {DecoratedPointContent} from './decorated-point-content';
-import {AppButton, HtmlToJsx} from '../../ui';
+import {AppButton, HtmlToJsx} from '..';
 import {Feedback} from './feedback';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faRedo} from '@fortawesome/free-solid-svg-icons';

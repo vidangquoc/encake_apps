@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
-import {AppButton} from '../../ui';
+import {AppButton} from '..';
 import {ActionButtonsOnSkillHoc as ActionButtonsOnSkill} from './action-buttons-on-skill';
 import {IonIcon} from '@ionic/react';
 import {list} from 'ionicons/icons';

@@ -1,6 +1,6 @@
 import React, {useState} from 'react'
 import PropTypes from 'prop-types';
-import {AppButton} from '../../ui';
+import {AppButton} from '..';
 import {Feedback} from './feedback';
 import {IonList, IonItem, IonLabel, IonRadioGroup, IonRadio} from '@ionic/react';
 import {feedbackFriendTeaserHoc} from '../../logic';
