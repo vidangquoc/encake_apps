@@ -52,4 +52,4 @@ decorate(AppRootStore, {
   handleAjaxError: action,
 })
 
-export const AppRootStoreContext = createContext(new AppRootStore());  
+export const AppRootController = createContext(new AppRootStore());  

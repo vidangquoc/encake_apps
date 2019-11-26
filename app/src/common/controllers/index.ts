@@ -1,0 +1,1 @@
+export {AppRootController} from './app-root.controller';
