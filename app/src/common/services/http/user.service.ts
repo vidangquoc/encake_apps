@@ -3,14 +3,14 @@ import {User} from '../../models';
 
 class UserHttpService{
   
-  createUser(user){
+  createUser(user): Promise<any> {
 
     return new Promise( (resolve, reject) => {
 
       const data = {first_name: user.firstName, last_name: user.lastName, email: user.email};
       
       apiService.post("users", {user: data}).then( () => {
-        resolve({});
+        resolve();
       }).catch(error => {
         
         if (error.status === 422) {
@@ -28,12 +28,12 @@ class UserHttpService{
 
   }
 
-  recoverPassword(email){
+  recoverPassword(email): Promise<any>{
 
     return new Promise( (resolve, reject) => {
 
       apiService.put("users/recover_password", {email: email} ).then( () => {
-        resolve({});
+        resolve();
       }).catch(error => {
         
         if (error.status === 422) {
@@ -46,7 +46,7 @@ class UserHttpService{
 
   }
 
-  addPointToBag(pointId){
+  addPointToBag(pointId): Promise<any>{
 
     return new Promise( (resolve, reject) => {
 
@@ -59,7 +59,7 @@ class UserHttpService{
     });
   }
 
-  removePointFromBag(pointId){
+  removePointFromBag(pointId): Promise<any>{
     return new Promise( (resolve, reject) => {
       apiService.put("users/deactivate_point_in_bag", {point_id: pointId} ).then( () => {
         resolve();
@@ -71,7 +71,7 @@ class UserHttpService{
 
   getUserProfile(){
     return new Promise( (resolve, reject) => {
-      apiService.get("users/profile").then( (response) => {
+      apiService.get("users/profile").then( (response: any) => {
         resolve(User.fromApiJson(response.data));
       }).catch(error => {
         reject(error);
@@ -79,7 +79,7 @@ class UserHttpService{
     });
   }
 
-  updateUserProfile(user){
+  updateUserProfile(user): Promise<string>{
     const postData = {
       first_name: user.firstName,
       middle_name: user.middleName,
@@ -89,7 +89,7 @@ class UserHttpService{
       gender: user.gender,
     }
     return new Promise( (resolve, reject) => {
-      apiService.put("users/profile", {user: postData}).then( (response) => {
+      apiService.put("users/profile", {user: postData}).then( (response: any) => {
         resolve(response.data.message);
       }).catch(error => {
         if (error.status === 422) {

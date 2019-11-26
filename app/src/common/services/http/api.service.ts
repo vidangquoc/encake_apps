@@ -7,7 +7,7 @@ import {AjaxSuccessResponse} from '../../classes';
 
 class ApiService{
 
-  post(path, data, config = {}){
+  post(path, data = {}, config = {}){
 
     this._addHeaders(config);
 
@@ -23,7 +23,7 @@ class ApiService{
 
   }
 
-  put(path, data, config = {}){
+  put(path, data = {}, config = {}){
 
     this._addHeaders(config);
     
@@ -91,17 +91,17 @@ class ApiService{
 
     if(user) {
       config.headers['AUTH-USER-ID'] = user.id;
-      config.headers['AUTH-TOKEN'] = user.auth_token; 
+      config.headers['AUTH-TOKEN'] = user.authToken; 
     } else if (anonymousToken) {
       config.headers['AUTH-TOKEN'] = anonymousToken;
     }
   }
 
-  _absUrl(path){
+  _absUrl(path): string{
     return urlService.apiUrl(path);
   }
 
-  _buildAjaxErrorResponse(axiousErrorResponse){
+  _buildAjaxErrorResponse(axiousErrorResponse): AjaxErrorResponse{
     
     const ajaxErrorResponse = new AjaxErrorResponse();
     ajaxErrorResponse.code = axiousErrorResponse.code;
@@ -117,7 +117,7 @@ class ApiService{
     return ajaxErrorResponse;
   }
 
-  _buildAjaxSuccessResponse(axiousSuccessResponse){
+  _buildAjaxSuccessResponse(axiousSuccessResponse): AjaxSuccessResponse{
     
     const ajaxSuccessResponse = new AjaxSuccessResponse();
     ajaxSuccessResponse.status = axiousSuccessResponse.status;

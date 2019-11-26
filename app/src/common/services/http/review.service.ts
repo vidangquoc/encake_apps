@@ -4,13 +4,14 @@ import {reviewedSkillBuilderService} from '..';
 
 class ReviewHttpService{
   
-  init(forcedMode = null){
+  init(forcedMode = null): Promise<any>{
     
     return new Promise((resolve, reject)=> {
       
-      apiService.get('/reviews/init_review', {params: {forced_mode: forcedMode}}).then(function(response){
-      
-        let points = response.data.points.map((json_point) => { return Point.fromApiJson(json_point); });
+      apiService.get('/reviews/init_review', {params: {forced_mode: forcedMode}}).then(function(response: any){
+        
+        const jsonPoints = response.data.points || []; 
+        const points = jsonPoints.map((jsonPoint) => { return Point.fromApiJson(jsonPoint); });
         
         resolve({
           mode: response.data.mode,
@@ -30,14 +31,15 @@ class ReviewHttpService{
     });
   }
 
-  process(forcedMode, remindedTimes){
+  process(forcedMode, remindedTimes): Promise<any>{
 
     return new Promise((resolve, reject)=> {
 
-      apiService.post('/reviews/process_review', {forced_mode: forcedMode, reminded_times: this._prepareRemindedTimes(remindedTimes)}).then(function(response){
+      apiService.post('/reviews/process_review', {forced_mode: forcedMode, reminded_times: this._prepareRemindedTimes(remindedTimes)}).then(function(response: any){
         
-        let processResult = response.data.process_review_result;
-        let points = response.data.points.map((json_point) => { return Point.fromApiJson(json_point); });
+        const processResult = response.data.process_review_result;
+        const jsonPoints = response.data.points || []; 
+        const points = jsonPoints.map((jsonPoint) => { return Point.fromApiJson(jsonPoint); });
 
         resolve({
           mode: response.data.mode,
@@ -64,13 +66,14 @@ class ReviewHttpService{
     });
   }
 
-  loadPointsBeingReviewed(mode, skills){
+  loadPointsBeingReviewed(mode, skills): Promise<any>{
 
     return new Promise((resolve, reject)=> {
       
-      apiService.post('reviews/load_points_being_reivewed', {mode: mode, skills: skills}).then(function(response){
+      apiService.post('reviews/load_points_being_reivewed', {mode: mode, skills: skills}).then(function(response: any){
 
-        let points = response.data.points.map((json_point) => { return Point.fromApiJson(json_point); });
+        const jsonPoints = response.data.points || [];
+        const points = jsonPoints.map((jsonPoint) => { return Point.fromApiJson(jsonPoint); });
         
         resolve({
           points: reviewedSkillBuilderService.build(points),
@@ -89,12 +92,12 @@ class ReviewHttpService{
     apiService.post('/reviews/detect_linked_skills_of_example_and_mark_as_reminded', {example_id: exampleId,point_ids: pointIds});
   }
   
-  resetEffectivelyReviewedTimes(pointId){
+  resetEffectivelyReviewedTimes(pointId): Promise<any>{
     
-    return new Promise((resolve, reject)=> {
+    return new Promise((resolve, reject) => {
       
       apiService.put('/reviews/reset_effectively_reviewed_times', {point_id: pointId}).then(function(){
-        resolve({});
+        resolve();
       }).catch(error => {
         reject(error);
       });
@@ -104,10 +107,10 @@ class ReviewHttpService{
 
   _prepareRemindedTimes(remindedTimes){
 
-    let preparedRemindedTimes = [];
+    const preparedRemindedTimes = [];
 
-    for(let remindedTime of remindedTimes){
-      let preparedRemindedTime = {};
+    for(const remindedTime of remindedTimes){
+      const preparedRemindedTime: any = {};
       preparedRemindedTime.is_mastered = remindedTime.isMastered;
       preparedRemindedTime.point_id = remindedTime.pointId;
       preparedRemindedTime.skill_id = remindedTime.skillId;

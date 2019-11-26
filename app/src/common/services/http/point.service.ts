@@ -3,7 +3,7 @@ import {Point} from '../../models';
 
 class PointHttpService {
 
-  search(key, numberOfItems, page) {
+  search(key: string, numberOfItems: number, page: number): Promise<Point[]> {
 
     key = key.trim();
 
@@ -16,10 +16,12 @@ class PointHttpService {
           number_of_items: numberOfItems,
           page: page
         }
-      }).then(function (response) {
+      }).then(function (response: any) {
 
-        let returnedPoints = response.data.map((json_point) => {
-          return Point.fromApiJson(json_point)
+        const jsonPoints = response.data || [];
+        
+        const returnedPoints: Point[] = jsonPoints.map((jsonPoint) => {
+          return Point.fromApiJson(jsonPoint)
         });
 
         resolve(returnedPoints);
@@ -31,7 +33,7 @@ class PointHttpService {
 
   }
 
-  searchIncludingVariations(searchedKey) {
+  searchIncludingVariations(searchedKey: string): Promise<Point[]> {
 
     return new Promise((resolve, reject) => {
 
@@ -39,10 +41,12 @@ class PointHttpService {
         params: {
           key: searchedKey
         }
-      }).then(function (response) {
+      }).then(function (response: any) {
 
-        let returnedPoints = response.data.map((json_point) => {
-          return Point.fromApiJson(json_point)
+        const jsonPoints = response.data || [];
+
+        const returnedPoints: Point[] = jsonPoints.map((jsonPoint) => {
+          return Point.fromApiJson(jsonPoint)
         });
 
         resolve(returnedPoints);
@@ -54,11 +58,11 @@ class PointHttpService {
 
   }
 
-  getPoint(pointId) {
+  getPoint(pointId: number): Promise<Point>{
 
     return new Promise((resolve, reject) => {
 
-      apiService.get("points/" + pointId + "/edit").then((response) => {
+      apiService.get("points/" + pointId + "/edit").then((response: any) => {
 
         resolve(Point.fromApiJson(response.data));
 
@@ -68,15 +72,15 @@ class PointHttpService {
     });
   }
 
-  createPoint(point) {
+  createPoint(point): Promise<string> {
 
-    let postedPoint = this._postedDataFromFormData(point);
+    const postedPoint = this._postedDataFromFormData(point);
 
     return new Promise((resolve, reject) => {
 
       apiService.post('points', {
         point: postedPoint
-      }).then(function (response) {
+      }).then(function (response: any) {
         resolve(response.data.message);
       }).catch(error => {
 
@@ -89,15 +93,15 @@ class PointHttpService {
     });
   }
 
-  updatePoint(pointId, point) {
+  updatePoint(pointId, point): Promise<string> {
 
-    let postedPoint = this._postedDataFromFormData(point);
+    const postedPoint = this._postedDataFromFormData(point);
 
     return new Promise((resolve, reject) => {
 
       apiService.put('points/' + pointId, {
         point: postedPoint
-      }).then(function (response) {
+      }).then(function (response: any) {
         resolve(response.data.message);
       }).catch(error => {
 
@@ -112,12 +116,12 @@ class PointHttpService {
 
   }
 
-  deletePoint(pointId) {
+  deletePoint(pointId): Promise<any> {
 
     return new Promise((resolve, reject) => {
 
-      apiService.delete('points/' + pointId).then(function (response) {
-        resolve(response);
+      apiService.delete('points/' + pointId).then(function () {
+        resolve();
       }).catch(error => {
         reject(error);
       });
@@ -126,17 +130,16 @@ class PointHttpService {
 
   }
 
-  getTypes() {
+  getTypes(): Promise<any> {
     return new Promise((resolve, reject) => {
-      apiService.get('points/types').then((response) => {
+      apiService.get('points/types').then((response: any) => {
         resolve(response.data);
       });
     });
   }
 
-  _postedDataFromFormData(point) {
-
-    let postedPoint = {
+  _postedDataFromFormData(point){
+    return {
       content: point.content || '',
       split_content: point.splitContent || '',
       point_type: point.pointType || '',
@@ -148,21 +151,17 @@ class PointHttpService {
         meaning: point.mainExample ? point.mainExample.meaning || '' : '',
       }
     }
-
-    return postedPoint;
   }
 
-  _errorMessagesFromResponse(responseMessages) {
+  _errorMessagesFromResponse(responseMessages){
 
-    let errorMessages = {
+    return {
       content: responseMessages.content ? responseMessages.content[0] : null,
       meaning: responseMessages.meaning ? responseMessages.meaning[0] : null,
       pointType: responseMessages.point_type ? responseMessages.point_type[0] : null,
       mainExampleContent: responseMessages['main_example.content'] ? responseMessages['main_example.content'][0] : null,
       mainExampleMeaning: responseMessages['main_example.meaning'] ? responseMessages['main_example.meaning'][0] : null,
     };
-
-    return errorMessages;
   }
 
 }

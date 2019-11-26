@@ -3,16 +3,16 @@ import {FriendTeaser} from '../../models';
 
 class FriendTeaserHttpService{
   
-  list(){
+  list(): Promise<FriendTeaser[]>{
 
     return new Promise((resolve, reject)=> {
       
-      apiService.get( "friend_teasers" ).then(function(response){
+      apiService.get( "friend_teasers" ).then(function(response: any){
         
-        let json_teasers = response.data;
+        const jsonTeasers = response.data || [];
         
-        let teasers = json_teasers.map( (json_teaser)=> {
-          return FriendTeaser.fromApiJson(json_teaser);
+        const teasers: FriendTeaser[] = jsonTeasers.map( (jsonTeaser)=> {
+          return FriendTeaser.fromApiJson(jsonTeaser);
         })
         
         resolve(teasers);
@@ -25,7 +25,7 @@ class FriendTeaserHttpService{
 
   }
 
-  updateTeaserForAction(actionId, teaserId){
+  updateTeaserForAction(actionId: number, teaserId: number){
     return apiService.put( "user_actions/" + actionId + "/update_teaser" , {teaser_id: teaserId});
   }
 

@@ -1,18 +1,16 @@
 class FriendTeaser{
-  constructor(properties){
-    this.id = properties.id;
-    this.teasingPhase = properties.teasingPhase;
+  id: number;
+  teasingPhrase: string;
+
+  static fromApiJson(json): FriendTeaser{
+  
+    if( json == null){ return null; }
+    
+    const friendTeaser = new FriendTeaser();
+    friendTeaser.id = json.id;
+    friendTeaser.teasingPhrase = json.teasing_phase;
+    return friendTeaser;
   }
-}
 
-FriendTeaser.fromApiJson = (json) => {
-  
-  if( json == null){ return null; }
-  
-  return new FriendTeaser({
-    id: json.id,
-    teasingPhase: json.teasing_phase,
-  });
 }
-
 export {FriendTeaser}

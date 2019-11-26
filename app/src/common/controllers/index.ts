@@ -1,1 +1,1 @@
-export {appRootController} from './app-root.controller';
+export {appRootController} from './app-root.ctl';

@@ -18,5 +18,7 @@ module.exports = {
     //"@typescript-eslint/no-use-before-define": ["error", { "variables": false }],
     "@typescript-eslint/no-use-before-define": 0,
     "@typescript-eslint/no-unused-vars": 0,
+    "@typescript-eslint/no-explicit-any": 0,
+    "@typescript-eslint/camelcase": 0,
   },
 };

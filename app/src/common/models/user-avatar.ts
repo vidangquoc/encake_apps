@@ -1,22 +1,19 @@
 class UserAvatar{
-  constructor(properties){
-    this.url = properties.url;
-    this.tinyUrl = properties.tinyUrl;
-    this.thumbUrl = properties.thumbUrl;
-    this.teaserUrl = properties.teaserUrl;
-  }
-}
+  url: string;
+  tinyUrl: string;
+  thumbUrl: string;
+  teaserUrl: string;
 
-UserAvatar.fromApiJson = (json) => {
-  
-  if( json == null){ return null; }
-  
-  return new UserAvatar({
-    url: json.url,
-    tinyUrl: json.tiny.url,
-    thumbUrl: json.thumb.url,
-    teaserUrl: json.teaser.url,
-  });
+  static fromApiJson(json): UserAvatar{
+    if( json == null){ return null; }
+    
+    const a = new UserAvatar();
+    a.url = json.url;
+    a.tinyUrl = json.tiny.url;
+    a.thumbUrl = json.thumb.url;
+    a.teaserUrl = json.teaser.url;
+    return a;
+  }
 }
 
 export {UserAvatar}

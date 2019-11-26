@@ -2,21 +2,17 @@ import localStorage from 'store';
 import {Constants} from '../config/constants';
 
 class LogService{
-
-  constructor(){
-    this.logCount = 0;
-  }
+  logCount = 0;
   
-  log(){
+  log(...args: any[]){
     if(Constants.environment !== "production"){
-      const args = arguments;
-      for(var i=0; i<args.length; i++){
+      for(let i=0; i<args.length; i++){
         console.log(args[i]);
       }
     }
   }
 
-  logToStorage(message){
+  logToStorage(message: string){
     if(Constants.environment !== "production"){
       localStorage.set(this.logCount.toString(), message);
       this.logCount ++;

@@ -4,30 +4,26 @@ import {Example} from './example';
 import {Question} from './question';
 
 class Point{
-
-  constructor(properties){
-
-    this.id = properties.id;
-    this.skillId = properties.skillId;
-    this.content = properties.content;
-    this.googleSearchKey = properties.googleSearchKey;
-    this.meaningInEnglish = properties.meaningInEnglish;
-    this.meaning = properties.meaning;
-    this.pronunciation = properties.pronunciation;
-    this.splitContent = properties.splitContent;
-    this.pointType = properties.pointType;
-    this.isPrivate = properties.isPrivate;
-    this.isValid = properties.isValid;
-    this.effectivelyReviewedTimes = properties.effectivelyReviewedTimes;
-    this.reviewedSkill = properties.reviewedSkill;
-
-    this.sound = properties.sound;
-    this.images = properties.images;
-    this.mainExample = properties.mainExample;
-    this.question = properties.question;
-    this.isInBag = properties.isInBag;
-    this.addingUserId = properties.addingUserId;
-  }
+  id: number;
+  content: string;
+  googleSearchKey: string;
+  meaningInEnglish: string;
+  meaning: string;
+  pronunciation: string;
+  splitContent: string;
+  pointType: string;
+  isPrivate: boolean;
+  isValid: boolean;
+  isInBag: boolean;
+  addingUserId: number;
+  sound: Sound;
+  images: PointImage[];
+  mainExample: Example;
+  question: Question;
+  //review skill
+  skillId: number;
+  effectivelyReviewedTimes: number;
+  reviewedSkill: string;
 
   hasSound(){
     return !!(this.sound && this.sound.url);
@@ -44,35 +40,38 @@ class Point{
   isNotSkill(skill){
     return this.reviewedSkill !== skill;
   }
-}
 
-Point.fromApiJson = (json)=>{
+  static fromApiJson(json): Point{
 
-  if( json == null){ return null; }
+    if( json == null){ return null; }
+    
+    const jsonImages = json.images || [];
   
-  let images = json.images || [];
+    const p = new Point();
+    p.id = json.id;
+    p.content = json.content;
+    p.googleSearchKey = json.google_search_key;
+    p.meaningInEnglish = json.meaning_in_english;
+    p.meaning = json.meaning;
+    p.pronunciation = json.pronunciation;
+    p.splitContent = json.split_content;
+    p.pointType = json.point_type;
+    p.isPrivate = json.is_private;
+    p.isValid = json.is_valid;
+    p.sound = Sound.fromApiJson(json.sound);
+    p.images = jsonImages.map( (jsonImage) => { return PointImage.fromApiJson(jsonImage); });
+    p.mainExample = Example.fromApiJson(json.main_example);
+    p.question = Question.fromApiJson(json.question);
+    p.isInBag = json.is_in_bag;
+    p.addingUserId = json.adding_user_id;
+    //review skill
+    p.skillId = json.skill_id;
+    p.reviewedSkill = json.reviewed_skill;
+    p.effectivelyReviewedTimes = json.effectively_reviewed_times;
 
-  return new Point({
-    id: json.id,
-    skillId: json.skill_id,
-    content: json.content,
-    googleSearchKey: json.google_search_key,
-    meaningInEnglish: json.meaning_in_english,
-    meaning: json.meaning,
-    pronunciation: json.pronunciation,
-    splitContent: json.split_content,
-    pointType: json.point_type,
-    isPrivate: json.is_private,
-    isValid: json.is_valid,
-    effectivelyReviewedTimes: json.effectively_reviewed_times,
-    reviewedSkill: json.reviewed_skill,
-    sound: Sound.fromApiJson(json.sound),
-    images: images.map( (json_image) => { return PointImage.fromApiJson(json_image); }),
-    mainExample: Example.fromApiJson(json.main_example),
-    question: Question.fromApiJson(json.question),
-    isInBag: json.is_in_bag,
-    addingUserId: json.adding_user_id,
-  });     
+    return p;
+  }
+
 }
 
 export {Point}

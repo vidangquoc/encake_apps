@@ -1,26 +1,23 @@
 import {Sound} from './sound';
 
 class Example{
-  constructor(properties){
-    this.id = properties.id;
-    this.pointId = properties.pointId;
-    this.content = properties.content;
-    this.meaning = properties.meaning;
-    this.sound = properties.sound;
+  id: number;
+  pointId: number;
+  content: string;
+  meaning: string;
+  sound: Sound;
+
+  static fromApiJson(json): Example{
+
+    if( json == null){ return null; }
+    
+    const example = new Example();
+    example.id = json.id;
+    example.pointId = json.point_id;
+    example.content = json.content;
+    example.sound = Sound.fromApiJson(json.sound);
+    return example;
   }
-}
-
-Example.fromApiJson = (json)=> {
-
-  if( json == null){ return null; }
-
-  return new Example({
-    id: json.id,
-    pointId: json.point_id,
-    content: json.content,
-    meaning: json.meaning,
-    sound: Sound.fromApiJson(json.sound),
-  });
 }
 
 export {Example}

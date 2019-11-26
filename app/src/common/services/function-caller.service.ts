@@ -1,17 +1,18 @@
 import {logService as logger} from './log.service';
 
 class FunctionCallerService{
+  callerName = '';
+
   constructor(){
-    this.callerName='';
     this._call = this._call.bind(this);
   }
 
-  setCallerName(callerName){
+  setCallerName(callerName: string){
     this.callerName = callerName;
     return this._call;
   }
 
-  _call(eventName, callback, data){
+  _call(eventName: string, callback: Function, data: any){
     logger.log(`${this.callerName} CALLS ${eventName}`)
     logger.log(data);
     callback(data);

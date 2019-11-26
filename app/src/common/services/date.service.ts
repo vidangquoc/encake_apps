@@ -1,6 +1,6 @@
 class DateService{
   
-  currentTimestamp() { return Date.now(); }
+  currentTimestamp(): number{ return Date.now(); }
     
   addDays(timestamp, days) {
   

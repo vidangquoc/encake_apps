@@ -1,23 +1,20 @@
 import {Constants} from '../config/constants';
 
 class PointImage{
-  
-  constructor(properties){
-    this.smallUrl = properties.smallUrl;
-    this.mediumUrl = properties.mediumUrl;
-    this.bigUrl = properties.bigUrl;
+  smallUrl: string;
+  mediumUrl: string;
+  bigUrl: string;
+
+  static fromApiJson(json): PointImage{
+    if( json == null){ return null; }
+
+    const pi = new PointImage();
+    pi.smallUrl = Constants.assetHost + json.small_url;
+    pi.mediumUrl = Constants.assetHost + json.medium_url;
+    pi.bigUrl = Constants.assetHost + json.big_url;
+ 
+    return pi; 
   }
-}
-
-PointImage.fromApiJson = (json) => {
-
-  if( json == null){ return null; }
-  
-  return new PointImage({
-    smallUrl: Constants.assetHost + json.small_url,
-    mediumUrl: Constants.assetHost + json.medium_url,
-    bigUrl: Constants.assetHost + json.big_url,
-  });
 }
 
 export {PointImage}

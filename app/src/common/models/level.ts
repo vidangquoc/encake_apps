@@ -1,20 +1,16 @@
 class Level{
-  constructor(properties){
-    this.position = properties.position;
-    this.highestScore = properties.highestScore;
-  }
-}
+  position: number;
+  highestScore: number;
 
-Level.fromApiJson = (json) => {
-  
-  if(!json){
-    return null;
-  }
-
-  return new Level({
-    position: json.position,
-    highestScore: json.highest_score,
-  });
+  static fromApiJson(json): Level{
+    if(!json) return null;
+    
+    const level = new Level();
+    level.position = json.position;
+    level.highestScore = json.highest_score;
+    
+    return level;
+  } 
 }
 
 export {Level}

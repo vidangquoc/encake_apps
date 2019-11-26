@@ -1,25 +1,24 @@
 import {urlService} from '../services';
 
 class BadgeType{
-  constructor(properties){
-    this.badgeType = properties.badgeType;
-    this.name = properties.name;
-    this.numberOfEffortsToGet = properties.numberOfEffortsToGet;
-    this.imageUrl = properties.imageUrl;
-  }
-}
-
-BadgeType.fromApiJson = (json) => {
-
-  if( json == null){ return null; }
   
-  return new BadgeType({
-    badgeType: json.badge_type,
-    name: json.name,
-    numberOfEffortsToGet: json.number_of_efforts_to_get,
-    imageUrl: urlService.assetUrl(json.image_url),
-  });
+  badgeType: string;
+  name: string;
+  numberOfEffortsToGet: number;
+  imageUrl: string;
 
+  static fromApiJson(json): BadgeType{
+
+    if( json == null){ return null; }
+    
+    const badgeType = new BadgeType();
+    badgeType.badgeType = json.badge_type;
+    badgeType.name = json.name;
+    badgeType.numberOfEffortsToGet = json.number_of_efforts_to_get;
+    badgeType.imageUrl = urlService.assetUrl(json.image_url)
+    
+    return badgeType;
+  }
 }
 
 export{BadgeType}

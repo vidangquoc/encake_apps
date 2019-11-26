@@ -1,21 +1,19 @@
 import {Constants} from '../config/constants';
 
 export default class Sound{
+  id: number;
+  url: string;
   
-  constructor(properties){
-    this.id = properties.id;
-    this.url = properties.url;
+  static fromApiJson = (json) => {
+
+    if( json == null){ return null; }
+
+    const sound = new Sound();
+    sound.id = json.id;
+    sound.url = (json.url === null ? null : (Constants.apiEndpoint + json.url.replace(/^\/+/, '')));
+
+    return sound;
   }
-}
-
-Sound.fromApiJson = (json) => {
-
-  if( json == null){ return null; }
-
-  return new Sound({
-    id: json.id,
-    url: (json.url === null ? null : (Constants.apiEndpoint + json.url.replace(/^\/+/, ''))),
-  });
 }
 
 export {Sound}
