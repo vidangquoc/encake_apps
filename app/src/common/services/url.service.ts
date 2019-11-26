@@ -1,4 +1,4 @@
-import Constants from '../../config/constants';
+import {Constants} from '../config/constants';
 import queryStringParser from 'query-string';
 
 class UrlService {
@@ -23,5 +23,4 @@ class UrlService {
   
 }
 
-const urlService = new UrlService();
-export default urlService;
+export const urlService = new UrlService();

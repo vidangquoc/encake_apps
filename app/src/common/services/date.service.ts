@@ -9,4 +9,4 @@ class DateService{
 
 }
 
-export default new DateService();
+export const dateService = new DateService();

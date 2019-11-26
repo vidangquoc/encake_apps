@@ -1,9 +1,9 @@
 import axios from 'axios';
-import urlService from '../url.service';
-import Constants from '../../../config/constants';
-import authService from './auth.service';
-import AjaxErrorResponse from './ajax-error-response';
-import AjaxSuccessResponse from './ajax-success-response';
+import {urlService} from '../url.service';
+import {Constants} from '../../config/constants';
+import {authService} from './auth.service';
+import {AjaxErrorResponse} from '../../classes';
+import {AjaxSuccessResponse} from '../../classes';
 
 class ApiService{
 
@@ -86,8 +86,8 @@ class ApiService{
       'API-VERSION': Constants.apiVersion,
     });
 
-    let user = authService.currentUser();
-    let anonymousToken = authService.currentAnonymousToken();
+    const user = authService.currentUser();
+    const anonymousToken = authService.currentAnonymousToken();
 
     if(user) {
       config.headers['AUTH-USER-ID'] = user.id;
@@ -103,7 +103,7 @@ class ApiService{
 
   _buildAjaxErrorResponse(axiousErrorResponse){
     
-    var ajaxErrorResponse = new AjaxErrorResponse();
+    const ajaxErrorResponse = new AjaxErrorResponse();
     ajaxErrorResponse.code = axiousErrorResponse.code;
     ajaxErrorResponse.message = axiousErrorResponse.message;
     
@@ -119,7 +119,7 @@ class ApiService{
 
   _buildAjaxSuccessResponse(axiousSuccessResponse){
     
-    var ajaxSuccessResponse = new AjaxSuccessResponse();
+    const ajaxSuccessResponse = new AjaxSuccessResponse();
     ajaxSuccessResponse.status = axiousSuccessResponse.status;
     ajaxSuccessResponse.statusText = axiousSuccessResponse.statusText;
     ajaxSuccessResponse.data = axiousSuccessResponse.data;
@@ -129,6 +129,4 @@ class ApiService{
   
 }
 
-const apiService = new ApiService();
-
-export default apiService;
+export const apiService = new ApiService();

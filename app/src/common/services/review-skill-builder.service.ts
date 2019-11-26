@@ -122,5 +122,4 @@ class ReviewedSkillBuilderService {
 
 }
 
-const reviewedSkillBuilderService = new ReviewedSkillBuilderService();
-export default reviewedSkillBuilderService;
+export const reviewedSkillBuilderService = new ReviewedSkillBuilderService();

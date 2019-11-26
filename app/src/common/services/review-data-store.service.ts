@@ -54,4 +54,4 @@ class ReviewDataStoreService {
 
 }
 
-export default new ReviewDataStoreService();
+export const reviewDataStoreService = new ReviewDataStoreService();

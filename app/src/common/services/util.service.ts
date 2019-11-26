@@ -1,5 +1,6 @@
 import ClientJS from 'clientjs';
-import {apiService, dateService} from '.';
+import {apiService} from './http/api.service';
+import {dateService} from './date.service';
 
 class UtilService {
   
@@ -109,5 +110,4 @@ class UtilService {
   
 }
 
-const utilService = new UtilService();
-export default utilService;
+export const utilService = new UtilService();

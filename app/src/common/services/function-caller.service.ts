@@ -1,4 +1,4 @@
-import {logService as logger} from '../logic';
+import {logService as logger} from './log.service';
 
 class FunctionCallerService{
   constructor(){

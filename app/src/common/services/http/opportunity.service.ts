@@ -1,4 +1,4 @@
-import apiService from './api.service';
+import {apiService} from './api.service';
 
 class OpportunityHttpService{
   
@@ -29,5 +29,4 @@ class OpportunityHttpService{
 
 }
 
-const opportunityHttpService = new OpportunityHttpService();
-export default opportunityHttpService;
+export const opportunityHttpService = new OpportunityHttpService();

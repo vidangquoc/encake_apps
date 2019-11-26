@@ -204,5 +204,4 @@ class ReviewTrackerService{
    
 }
 
-const reviewTrackerService = new ReviewTrackerService();
-export default reviewTrackerService;
+export const reviewTrackerService = new ReviewTrackerService();

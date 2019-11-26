@@ -1,5 +1,5 @@
 import localStorage from 'store';
-import apiService from './api.service';
+import {apiService} from './api.service';
 
 export class AuthService{
   
@@ -98,6 +98,4 @@ export class AuthService{
 
 }
 
-const authService = new AuthService();
-
-export default authService;
+export const authService = new AuthService();

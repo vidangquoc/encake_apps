@@ -1,5 +1,5 @@
-import apiService from './api.service';
-import {User} from '../../../logic';
+import {apiService} from './api.service';
+import {User} from '../../models';
 
 class UserHttpService{
   
@@ -14,7 +14,7 @@ class UserHttpService{
       }).catch(error => {
         
         if (error.status === 422) {
-          let messages = error.data;
+          const messages = error.data;
           error.errorMessages = {
             firstName: messages.first_name ? messages.first_name[0] : null ,
             lastName: messages.last_name ? messages.last_name[0] : null ,
@@ -108,5 +108,4 @@ class UserHttpService{
   }
 }
 
-const userHttpService = new UserHttpService();
-export default userHttpService;
+export const userHttpService = new UserHttpService();

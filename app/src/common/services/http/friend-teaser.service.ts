@@ -1,4 +1,4 @@
-import apiService from './api.service';
+import {apiService} from './api.service';
 import {FriendTeaser} from '../../models';
 
 class FriendTeaserHttpService{
@@ -31,5 +31,4 @@ class FriendTeaserHttpService{
 
 }
 
-const friendTeaserHttpService = new FriendTeaserHttpService();
-export default friendTeaserHttpService;
+export const friendTeaserHttpService = new FriendTeaserHttpService();

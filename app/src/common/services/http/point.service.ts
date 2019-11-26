@@ -1,7 +1,5 @@
-import apiService from './api.service';
-import {
-  Point
-} from '../../';
+import {apiService} from './api.service';
+import {Point} from '../../models';
 
 class PointHttpService {
 
@@ -169,5 +167,4 @@ class PointHttpService {
 
 }
 
-const pointHttpService = new PointHttpService();
-export default pointHttpService;
+export const pointHttpService = new PointHttpService();

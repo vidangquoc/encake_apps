@@ -1,5 +1,5 @@
 import localStorage from 'store';
-import Constants from '../../config/constants';
+import {Constants} from '../config/constants';
 
 class LogService{
 
@@ -25,4 +25,4 @@ class LogService{
 
 }
 
-export default new LogService();
+export const logService = new LogService();

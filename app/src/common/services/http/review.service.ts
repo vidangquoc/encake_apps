@@ -1,6 +1,6 @@
-import apiService from './api.service';
-import { Point, Level, Opportunity } from '../../models';
-import { reviewedSkillBuilderService } from '../';
+import {apiService} from './api.service';
+import {Point, Level, Opportunity} from '../../models';
+import {reviewedSkillBuilderService} from '..';
 
 class ReviewHttpService{
   
@@ -120,5 +120,4 @@ class ReviewHttpService{
 
 }
 
-const reviewHttpService = new ReviewHttpService();
-export default reviewHttpService;
+export const reviewHttpService = new ReviewHttpService();

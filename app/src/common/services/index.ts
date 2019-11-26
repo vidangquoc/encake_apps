@@ -1,40 +1,16 @@
-import apiService from './http/api.service';
-import authService from './http/auth.service';
-import reviewHttpService from './http/review.service';
-import reviewTracker from './review-tracker.service';
-
-import opportunityHttpService from './http/opportunity.service';
-import friendTeaserHttpService from './http/friend-teaser.service';
-import pointHttpService from './http/point.service';
-import userHttpService from './http/user.service';
-
-import reviewedSkillBuilderService from './review-skill-builder.service';
-import reviewDataStoreService from './review-data-store.service';
-import utilService from './util.service';
-import urlService from './url.service';
-import dateService from './date.service';
-import logService from './log.service';
-import {soundPlayerService, SoundPlayerService} from './sound-player.howler.service';
-
+export {apiService} from './http/api.service';
+export {authService} from './http/auth.service';
+export {reviewHttpService} from './http/review.service';
+export {reviewTrackerService} from './review-tracker.service';
+export {opportunityHttpService} from './http/opportunity.service';
+export {friendTeaserHttpService} from './http/friend-teaser.service';
+export {pointHttpService} from './http/point.service';
+export {userHttpService} from './http/user.service';
+export {reviewedSkillBuilderService} from './review-skill-builder.service';
+export {reviewDataStoreService} from './review-data-store.service';
+export {utilService} from './util.service';
+export {urlService} from './url.service';
+export {dateService} from './date.service';
+export {logService} from './log.service';
+export {soundPlayerService, SoundPlayerService} from './sound-player.howler.service';
 export {functionCallerService} from './function-caller.service';
-
-export {
-  //AjaxErrorResponse,
-  //AjaxSuccessResponse,
-  reviewedSkillBuilderService,
-  urlService,
-  apiService, 
-  authService, 
-  reviewHttpService,
-  reviewTracker,
-  opportunityHttpService,
-  friendTeaserHttpService,
-  pointHttpService,
-  userHttpService,
-  reviewDataStoreService,
-  utilService,
-  dateService,
-  logService,
-  soundPlayerService,
-  SoundPlayerService
-};

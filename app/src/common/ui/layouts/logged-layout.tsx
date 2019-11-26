@@ -1,7 +1,7 @@
 import React, {Fragment} from 'react';
 import {SafeAreaView, View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import {Header, Icon} from 'react-native-elements';
-import {AppLoader} from '../../ui';
+import {AppLoader, AppErrorBoundary} from '../../ui';
 
 interface LoggedLayoutProps{
   onIconPress?: (path: string) => void;
@@ -30,7 +30,9 @@ export const LoggedLayout: React.FC<LoggedLayoutProps> = ({onIconPress, onLogout
         </View>
       </Header>
       <View style={style.mainContent}>
-        {children}
+        <AppErrorBoundary>
+          {children}
+        </AppErrorBoundary>
       </View>
     </SafeAreaView>
   );
