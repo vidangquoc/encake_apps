@@ -1,6 +1,5 @@
-/* eslint-disable import/no-extraneous-dependencies, import/no-unresolved, import/extensions */
-
 require('../ui-stories/test.story');
+require('./decorators.story');
 require('../ui-stories/layouts/logged-layout.story');
 require('./common/app-loader.story');
 require('./layouts/app-root.story');
@@ -49,7 +48,6 @@ require('./layouts/app-root.story');
 //require('./review/review-feedback-no-more-points.story');
 //require('./review/review.story');
 //require('./review/review.story.hoc');
-//require('./decorators.story');
 //require('./login.story');
 //require('./register.story');
 //require('./profile.story');

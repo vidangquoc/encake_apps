@@ -1,15 +1,14 @@
-import React, {useRef, useContext, useState} from 'react';
+import React, {useContext, useState} from 'react';
 import {storiesOf} from '@storybook/react';
 import {Button, TextInput} from 'react-native';
 
 import {AppRoot} from '../../common/ui';
 import {AppRootStoreContext} from '../../common/stores/app-root.store';
 import {AjaxErrorResponse} from '../../common/classes';
-//import {eventManager} from '../../common/';
-//import {AppDecorator} from '../decorators/decorators.deco';
+import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Layout', module)
-//.addDecorator(AppDecorator)
+.addDecorator(AppRootDecorator)
 .add('App Root', () => <AppRootTest/>)
 ;
 
@@ -31,18 +30,14 @@ const  AppRootTest = () => {
 
   const handleAjaxError = () => {
     const error = new AjaxErrorResponse("Network Error");
-    var duration = parseInt(state.toastDuration);
+    const duration = parseInt(state.toastDuration);
     appRootStore.handleAjaxError({error, duration})
   }
 
   const logError = () => {
-    //const error = new Error('A test Error');
-    //const info = {info: 'some extra info'};
-    //eventManager.emitGlobal('LOG_ERROR', {error, info});
-  }
-
-  const reload = () => {
-    //eventManager.emitGlobal('RELOAD');
+    const error = new Error('A test Error');
+    const info = {info: 'some extra info'};
+    appRootStore.logError({error, info});
   }
 
   const handleChangeText = (inputName: string, inputValue: string) => {
@@ -57,7 +52,7 @@ const  AppRootTest = () => {
         <Button onPress={showToast} title="Show Toast"></Button>
         <Button onPress={handleAjaxError} title="Show Ajax Error"></Button>
         <Button onPress={logError} title="Log Error"></Button>
-        <Button onPress={reload} title="Reload"></Button>
+        {/*<Button onPress={reload} title="Reload"></Button>*/}
     </AppRoot>
   );
 }

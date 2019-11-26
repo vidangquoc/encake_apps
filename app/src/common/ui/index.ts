@@ -1,5 +1,6 @@
 export * from './layouts';
 export * from './common';
+export * from './router';
 //export * from './form';
 
 //export {Login} from './login/login';

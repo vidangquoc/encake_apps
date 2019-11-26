@@ -3,9 +3,9 @@ import {createContext} from 'react';
 
 class AppRootStore{
   
-  isToastOpen: boolean = false;
-  toastMessage: string = '';
-  toastDuration: number = 0;
+  isToastOpen = false;
+  toastMessage = '';
+  toastDuration = 0;
   toastColor;
   
   openToast = ({message, duration, color}) => {
@@ -36,6 +36,12 @@ class AppRootStore{
     }
     this.openToast({message, duration, color: 'error'});
   }
+
+  logError = ({error, info}) => {
+    console.log(error);
+    console.log(info);
+  }
+
 }
 
 decorate(AppRootStore, {

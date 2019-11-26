@@ -1,0 +1,57 @@
+import React from 'react';
+import {Router, AppRoot, LoggedLayout} from '../../common/ui/';
+
+function AppRootDecorator(story){
+  return(
+    <Router basename='app'>
+      <AppRoot>
+        {story()}
+      </AppRoot>
+    </Router>
+  )
+}
+
+/*
+function AnonymousLayoutDecorator(story){
+  return(
+    <Router basename='app'>
+      <AppRoot>
+        <AnonymousLayout>
+          {story()}
+        </AnonymousLayout>
+      </AppRoot>
+    </Router>
+  )
+}
+*/
+
+function LoggedLayoutDecorator(story){
+  return(
+    <Router basename='app'>
+      <AppRoot>
+        <LoggedLayout isAuthenticating={false} isLoggingOut={false}>
+          {story()}
+        </LoggedLayout>
+      </AppRoot>
+    </Router>
+  )
+}
+
+function ReviewPageDecorator(story){
+  return(
+    <Router basename='app'>
+      <AppRoot>
+        <LoggedLayout isAuthenticating={false} isLoggingOut={false}>
+          {story()}
+        </LoggedLayout>
+      </AppRoot>
+    </Router>
+  )
+}
+
+export {
+  AppRootDecorator,
+  //AnonymousLayoutDecorator,
+  LoggedLayoutDecorator,
+  ReviewPageDecorator
+}
