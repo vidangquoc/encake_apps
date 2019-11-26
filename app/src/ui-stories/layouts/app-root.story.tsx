@@ -3,7 +3,7 @@ import {storiesOf} from '@storybook/react';
 import {Button, TextInput} from 'react-native';
 
 import {AppRoot} from '../../common/ui';
-import {AppRootController} from '../../common/controllers/';
+import {appRootController} from '../../common/controllers/';
 import {AjaxErrorResponse} from '../../common/classes';
 import {AppRootDecorator} from '../decorators/decorators.deco';
 
@@ -13,7 +13,7 @@ storiesOf('Layout', module)
 
 const  AppRootTest = () => {
   
-  const appRootStore = useContext(AppRootController);
+  const appRootStore = useContext(appRootController);
   const [state, setState] = useState({
     toastMessage: 'The message',
     toastDuration: "1000",

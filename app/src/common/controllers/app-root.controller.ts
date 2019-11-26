@@ -1,26 +1,26 @@
-import {observable, action, decorate} from 'mobx';
+import {observable, action} from 'mobx';
 import {createContext} from 'react';
 
 class AppRootStore{
   
-  isToastOpen = false;
-  toastMessage = '';
-  toastDuration = 0;
-  toastColor;
+  @observable isToastOpen = false;
+  @observable toastMessage = '';
+  @observable toastDuration = 0;
+  @observable toastColor;
   
-  openToast = ({message, duration, color}) => {
+  @action openToast = ({message, duration, color}) => {
     this.toastMessage = message;
     this.isToastOpen = true;
     this.toastDuration = duration;
     this.toastColor = color;
   }
 
-  closeToast = () => {
+  @action closeToast = () => {
     this.isToastOpen = false;
     this.toastMessage = '';
   }
 
-  handleAjaxError = ({error, duration}) => {
+  @action handleAjaxError = ({error, duration}) => {
     
     duration = (duration === 0 ? 0 : (parseInt(duration) || 5000));
     let message = '';
@@ -44,12 +44,4 @@ class AppRootStore{
 
 }
 
-decorate(AppRootStore, {
-  isToastOpen: observable,
-  toastMessage: observable,
-  openToast: action,
-  closeToast: action,
-  handleAjaxError: action,
-})
-
-export const AppRootController = createContext(new AppRootStore());  
+export const appRootController = createContext(new AppRootStore());  

@@ -1,10 +1,10 @@
 export class AjaxErrorResponse{
-  code:string = '';
-  message:string = '';
-  name:string = 'AjaxErrorResponse';
-  status: number = 0;
-  statusText: string = '';
-  data: object = {};
+  code = '';
+  message = '';
+  name = 'AjaxErrorResponse';
+  status = 0;
+  statusText = '';
+  data = {};
   response: object = null;
 
   constructor(message = ''){
