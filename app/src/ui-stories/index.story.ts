@@ -3,7 +3,7 @@ require('./decorators.story');
 require('../ui-stories/layouts/logged-layout.story');
 require('./common/app-loader.story');
 require('./layouts/app-root.story');
-//require('./layouts/app-error-boundary.story');
+require('./layouts/app-error-boundary.story');
 //require('./common/common.story');
 //require('./common/tooltip.story');
 //require('./common/alert.story');

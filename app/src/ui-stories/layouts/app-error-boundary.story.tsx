@@ -1,12 +1,12 @@
 import React, {useState} from 'react';
 import {storiesOf} from '@storybook/react';
-import {IonButton} from '@ionic/react';
+import {Button} from 'react-native';
 
-import {AppErrorBoundary} from '../../ui';
-import {AppDecorator} from '../decorators/decorators.deco';
+import {AppErrorBoundary} from '../../common/ui/';
+import {AppRootDecorator} from '../decorators';
 
 storiesOf('Layout', module)
-.addDecorator(AppDecorator)
+.addDecorator(AppRootDecorator)
 .add('App Error Boundary', () => <AppErrorBoundaryTest/>)
 ;
 
@@ -25,9 +25,7 @@ function AppErrorBoundaryTest(){
   return (
     <AppErrorBoundary>
       <div style={{padding: '2em'}}>
-        <IonButton onClick={throwError}>
-          Throw Error
-        </IonButton>
+        <Button onPress={throwError} title="Throw Error" />
         {showErroneousComponent && <AnErrorComponent/> }
       </div>
     </AppErrorBoundary>
