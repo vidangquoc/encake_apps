@@ -1,6 +1,6 @@
 import React, {useEffect, useCallback, useContext} from 'react';
 import {useHistory} from 'react-router';
-import {SafeAreaView} from 'react-native';
+import {SafeAreaView, Text} from 'react-native';
 import {observer} from 'mobx-react-lite';
 import {appRootController} from '../../controllers/';
 import {Toast} from './toast';
@@ -19,7 +19,8 @@ export const AppRoot: React.FC = observer( ({children}) => {
   }, [history, handleRouteChange]);
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView>
+      {children}
       <Toast 
         isOpen={ctl.isToastOpen}
         message={ctl.toastMessage}
@@ -27,7 +28,6 @@ export const AppRoot: React.FC = observer( ({children}) => {
         duration={ctl.toastDuration}
         color = {ctl.toastColor}
       />
-        {children}
     </SafeAreaView>
   );
 })

@@ -1,5 +1,5 @@
 import React, {useEffect, useContext} from 'react';
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import {View, Text, StyleSheet, TouchableOpacity, Platform} from 'react-native';
 import {ThemeContext} from 'react-native-elements';
 
 type colors = 'primary' | 'secondary' | 'success' | 'error' | 'warning';
@@ -44,7 +44,6 @@ export const Toast: React.FC<ToastProps> = ({isOpen = false, message='', duratio
 const style = StyleSheet.create({
   toastContainer: {
     position: 'absolute',
-    flex: 1,
     width: '100%',
     backgroundColor: 'transparent',
     padding: 5,

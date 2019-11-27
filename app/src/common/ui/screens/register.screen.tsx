@@ -1,21 +1,20 @@
-import React, {useRef} from 'react';
-//import Icon from '../common/icon';
-//import {arrowRoundBack} from 'ionicons/icons';
-//import {IonContent, IonGrid, IonRow, IonCol, IonItem, IonLabel} from '@ionic/react';
-//import {AppButton, AppCol, AppForm, AppInput} from '..';
-import {Input, Button} from 'react-native-elements';
+import React, {useState, useCallback, useContext} from 'react';
+import {Button} from 'react-native-elements';
 import {functionCallerService} from '../../services';
-import { View } from 'react-native';
-
+import {View, Text} from 'react-native';
+import {registerStyle as style} from './register.style';
+import {AppInput} from '../../ui';
+import { observer } from 'mobx-react-lite';
+import {registerScreenController} from '../../controllers';
 
 interface Props{
   isRegisteredSuccessfully: boolean;
   isRegistering: boolean;
   registeredEmail: string;
   errorMessages: any;
-  onSubmit: (event: any) => void;
-  onInputChange: (event: any) => void;
-  onLoginButtonClick: (event: any) => void;
+  onSubmit: (data: any) => void;
+  //onInputChange: (data: any) => void;
+  onLoginButtonClick: (data: any) => void;
 }
 
 const RegisterScreen: React.FC<Props> = ({
@@ -24,30 +23,27 @@ const RegisterScreen: React.FC<Props> = ({
   registeredEmail, 
   errorMessages, 
   onSubmit, 
-  onInputChange, 
+  //onInputChange, 
   onLoginButtonClick
 }) => {
   
-  const firstNameRef = useRef();
-  const lastNameRef = useRef();
-  const emailRef = useRef();
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+  });
 
   const call = functionCallerService.setCallerName('register-screen');
   
-  function handleSubmit(event){
-    event.preventDefault();
-    call('submit', onSubmit, {
-      firstName: firstNameRef.current.value,
-      lastName: lastNameRef.current.value,
-      email: emailRef.current.value,
-    })
+  function handleSubmit(){
+    call('submit', onSubmit, formData)
   }
 
-  function handleInputChange(event){
-    call("input-change", onInputChange, {
-      inputName: event.target.name
+  const handleInputChange = useCallback( (inputName, inputValue) => {
+    setFormData((s) => {
+      return {...s, [inputName]: inputValue }
     });
-  }
+  }, [])
 
   function handleLoginButtonClick(){
     call('login-button-click', onLoginButtonClick, {
@@ -55,23 +51,18 @@ const RegisterScreen: React.FC<Props> = ({
     })
   }
 
-  function Error({message}){
-    if(message){
-      return (
-        <div className="error-message ion-padding-start" >{message}</div>
-      )
-    }
-    return null;
-  }
-
   const errors = errorMessages || {};
 
   function RegisterSuccessfully()
   {
     return(
-      <View>
-        Thông tin tài khoản đã được gửi đến email của bạn. <br/><br/>
-        <Button onPress={handleLoginButtonClick} title="Đăng Nhập" />  
+      <View style={style.successNotification }>
+        <Text style={style.successNotificationText} >
+          Thông tin tài khoản đã được gửi đến email của bạn.
+        </Text>
+        <View>
+          <Button onPress={handleLoginButtonClick} title="Đăng Nhập" />
+        </View>
       </View>
     )
   }
@@ -79,33 +70,45 @@ const RegisterScreen: React.FC<Props> = ({
   function RegisterForm(){
     return(
       <View>
-        <Input placeholder='Họ' label='Họ' onChangeText={(value) => {handleInputChange('')}} />
-        {/* 
-        <IonRow>
-          <IonCol size-md="6">
-            <IonItem>
-              <IonLabel position="floating">Họ</IonLabel>
-              <AppInput ref={lastNameRef} onIonChange={handleInputChange} name="lastName" type="text"></AppInput>
-            </IonItem>
-            <Error message={errors.lastName} />
-          </IonCol>
-          <IonCol size-md="6">
-            <IonItem>
-              <IonLabel position="floating">Tên</IonLabel>
-              <AppInput ref={firstNameRef} onIonChange={handleInputChange} name="firstName" type="text" ></AppInput>
-            </IonItem>
-            <Error message={errors.firstName} />
-          </IonCol>
-        </IonRow>
-        <IonItem>
-          <IonLabel position="floating">Email</IonLabel>
-          <AppInput ref={emailRef} onIonChange={handleInputChange} name="email" type="email"></AppInput>
-        </IonItem>
-        <Error message={errors.email} />
-        <div className="ion-padding-top">
-          <AppButton showProgress={props.isRegistering} size="large" type="submit" >Đăng Kí</AppButton>
-        </div>
-        */}
+
+        <View style={[style.namePartContainer, style.formPart]}>
+          <View style={style.namePart}>
+            <AppInput 
+              label='Họ' 
+              errorMessage={errors.lastName} 
+              value={formData.lastName} 
+              onChangeText={(val) => {handleInputChange('lastName', val)}} 
+            />
+          </View>
+          <View style={style.namePart}>
+            <AppInput 
+              label='Tên'
+              errorMessage = {errors.firstName} 
+              value={formData.firstName} 
+              onChangeText={(val) => {handleInputChange('firstName', val)}} 
+            />
+          </View>
+        </View>
+
+        <View style={style.formPart}>
+          <AppInput 
+              label='Email'
+              errorMessage = {errors.email} 
+              value={formData.email} 
+              onChangeText={(val) => {handleInputChange('email', val)}} 
+          />
+        </View>
+
+        <View style={[style.formPart]} >
+          <View style={style.buttonContainer}>
+            <Button 
+              title='Đăng Kí'
+              onPress={handleSubmit}
+              disabled={isRegistering}
+              loading={isRegistering}
+            />
+          </View>
+        </View>
       </View>
     );
   }
@@ -121,4 +124,18 @@ const RegisterScreen: React.FC<Props> = ({
   );
 }
 
-export {RegisterScreen};
+const RegisterScreenHoc: React.FC = observer(({}) => {
+  const ctl = useContext(registerScreenController);
+  return (
+    <RegisterScreen
+      isRegisteredSuccessfully = {ctl.isRegisteredSuccessfully}
+      isRegistering = {ctl.isRegistering}
+      registeredEmail = {ctl.registeredEmail}
+      errorMessages = {ctl.errorMessages}
+      onSubmit = {ctl.handleSubmit}
+      onLoginButtonClick = {ctl.handleLoginButtonClick}
+    />
+  );
+})
+
+export {RegisterScreen, RegisterScreenHoc};

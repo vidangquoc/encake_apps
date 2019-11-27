@@ -2,7 +2,7 @@ export * from './layouts';
 export * from './common';
 export * from './router';
 export * from './form';
-export * from './screens';
+export {RegisterScreen} from './screens';
 
 //export {Login} from './login/login';
 //export {RegisterScreen} from './screens/register';

@@ -1,1 +1,1 @@
-export {RegisterScreen} from './register.screen';
+export * from './register.screen';

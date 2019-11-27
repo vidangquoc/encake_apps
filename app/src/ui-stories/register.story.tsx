@@ -17,7 +17,7 @@ const initProps = ()=> {
   }
 }
 
-storiesOf('Register', module)
+storiesOf('Screens.Register', module)
 .addDecorator(story => AnonymousLayoutDecorator(story))
 .add('Default', () => {
   return <RegisterScreen {...initProps()} />
