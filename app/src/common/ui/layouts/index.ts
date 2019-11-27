@@ -1,4 +1,4 @@
-//export {AnonymousLayout} from './anonymous-layout';
+export {AnonymousLayout} from './anonymous-layout';
 //export {AnonymousRoute} from './anonymous-route';
 export {LoggedLayout} from './logged-layout';
 //export {LoggedRoute} from './logged-route';

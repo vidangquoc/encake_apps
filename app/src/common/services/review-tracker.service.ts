@@ -1,5 +1,15 @@
+import {Point} from '../models';
+import { number } from 'prop-types';
+
 class ReviewTrackerService{
-  
+  points: Point[];
+  turn: number;
+  bigTurn: number;
+  remindedIndexes: any;
+  onFinish: Function;
+  maxBigTurns: number;
+  currentIndex: number;
+
   setup(data, onFinish, maxBigTurns) {
     this.points = data.points;
     this.turn = data.turn || 1;
@@ -34,8 +44,8 @@ class ReviewTrackerService{
   }
 
   nextPoint(){
-    let previousPoint = this.currentPoint();
-    let previousBigTurn = this.bigTurn;
+    const previousPoint = this.currentPoint();
+    const previousBigTurn = this.bigTurn;
     this._next();
     if (this.currentPoint().id === previousPoint.id && 
         this.currentPoint().reviewedSkill === previousPoint.reviewedSkill && 
@@ -68,8 +78,8 @@ class ReviewTrackerService{
   clearReminding(){
 
     if( this.remindedIndexes[this.turn] != null){
-      let remainingIndexes = [];
-      for( let index of this.remindedIndexes[this.turn] ){
+      const remainingIndexes = [];
+      for( const index of this.remindedIndexes[this.turn] ){
         if( index !== this.currentIndex ){
           remainingIndexes.push(index);
         }
@@ -81,14 +91,14 @@ class ReviewTrackerService{
   remindedTimes(){
       
     let key, point;
-    let remindedTimes = {};
+    const remindedTimes = {};
   
-    for (let turn in this.remindedIndexes) {
+    for (const turn in this.remindedIndexes) {
   
-      let indexes = this.remindedIndexes[turn];
-      for (let index of Array.from(indexes)) {
+      const indexes = this.remindedIndexes[turn];
+      for (const index of Array.from(indexes)) {
       
-        point = this.points[index];
+        point = this.points[index as number];
       
         key = point.id + "---" + point.reviewedSkill + ((point.skillId != null) ? `---${point.skillId}` : "");
       
@@ -105,16 +115,16 @@ class ReviewTrackerService{
       if ((remindedTimes[key] == null)) { remindedTimes[key] = 0; }
     }
   
-    let remindedTimeArray = [];
+    const remindedTimeArray = [];
   
     for (key in remindedTimes) {
     
-      let times = remindedTimes[key];
-      let splits = key.split('---');
+      const times = remindedTimes[key];
+      const splits = key.split('---');
     
-      let pointId = parseInt(splits[0], 10);
-      let reviewedSkill = splits[1];
-      let skillId = parseInt(splits[2], 10);
+      const pointId = parseInt(splits[0], 10);
+      const reviewedSkill = splits[1];
+      const skillId = parseInt(splits[2], 10);
     
       remindedTimeArray.push({pointId, skillSymbol: reviewedSkill, skillId, remindedTimes: times});
     }
@@ -132,13 +142,13 @@ class ReviewTrackerService{
   
   progress() {
 
-    let total = this.points.length;
+    const total = this.points.length;
 
-    let activeIndexes = this._activeIndexes();
+    const activeIndexes = this._activeIndexes();
 
-    let numberOfRemindedIndexes = this.remindedIndexes[this.turn] ? this.remindedIndexes[this.turn].length : 0;
+    const numberOfRemindedIndexes = this.remindedIndexes[this.turn] ? this.remindedIndexes[this.turn].length : 0;
 
-    let passed = (total - activeIndexes.length) + (activeIndexes.indexOf(this.currentIndex) - numberOfRemindedIndexes);  
+    const passed = (total - activeIndexes.length) + (activeIndexes.indexOf(this.currentIndex) - numberOfRemindedIndexes);  
 
     return (passed*100)/total;
   }
@@ -175,7 +185,7 @@ class ReviewTrackerService{
 
   _previous() {
     
-    let activeIndexes = this._activeIndexes();
+    const activeIndexes = this._activeIndexes();
     let index = this.currentIndex;
 
     while (index > 0) {  

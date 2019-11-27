@@ -1,15 +1,13 @@
 import React from 'react'
-import {IonPage} from '@ionic/react';
+import {SafeAreaView} from 'react-native';
 import {AppErrorBoundary} from './app-error-boundary';
 
-function AnonymousLayout(props){
+export const AnonymousLayout: React.FC = ({children}) => {
     return (
-      <IonPage>
+      <SafeAreaView>
         <AppErrorBoundary>
-          {props.children}
+          {children}
         </AppErrorBoundary>
-      </IonPage>    
+      </SafeAreaView>    
     )
 }
-
-export {AnonymousLayout}

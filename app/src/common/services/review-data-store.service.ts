@@ -18,7 +18,7 @@ class ReviewDataStoreService {
     
     if (this.localStorageSupported()) {
       
-      let storedData = localStorage.get(this.storageKey());
+      const storedData = localStorage.get(this.storageKey());
 
       if( !storedData || !storedData.validDate || storedData.validDate !== this.formatDate( new Date() ) ||
           !storedData.reviewData.pointIds || storedData.reviewData.pointIds.length <= 0 ){
@@ -43,8 +43,8 @@ class ReviewDataStoreService {
   }
   
   storageKey() {
-    let currentUser = authService.currentUser();
-    let userId = currentUser ? currentUser.id : ''; 
+    const currentUser = authService.currentUser();
+    const userId = currentUser ? currentUser.id : ''; 
     return `review_data_of_user_${userId}`; 
   }
   

@@ -1,47 +1,57 @@
 import React, {useRef, useState} from 'react';
 import { storiesOf } from '@storybook/react';
-import {IonRow, IonItem, IonButton, IonLabel} from '@ionic/react';
-import {AppInput} from '../../ui';
-import {AppDecorator} from '../decorators/decorators.deco';
+import {AppInput} from '../../common/ui';
+import {View, Button} from 'react-native';
+import {AppRootDecorator} from '../decorators';
 
-storiesOf('Form', module)
-.addDecorator(story => AppDecorator(story))
-.add('App Input Default Value', DefaultValue)
-.add('App Input On Change', OnChange)
+storiesOf('Form.AppInput', module)
+.addDecorator(AppRootDecorator)
+.add('Default Value', DefaultValue)
+.add('Reference', Reference)
+.add('OnChange', OnChange)
 ;
 
 function DefaultValue(props){
-  const [defaultValue, setDefaultValue] = useState(1000);
+  const [defaultValue, setDefaultValue] = useState("1000");
   return (
-    <IonRow>
-      <IonItem>
-        <IonLabel position="floating">Current Default: {defaultValue}</IonLabel>
-        <AppInput defaultValue={defaultValue}/>
-      </IonItem>
-      <IonButton onClick={()=>{ setDefaultValue((Math.random()*10000).toFixed())}}>Change Default</IonButton>
-    </IonRow>
+    <View>
+      <View style={{marginBottom: 10}} >
+        <AppInput defaultValue={defaultValue} label={"Current Default: " + defaultValue} />
+      </View>
+      <Button onPress={()=>{ setDefaultValue(  (Math.random()*10000).toFixed() )}} title="Change Default" />
+    </View>
+  );
+}
+
+function Reference(props){
+  const inputRef = useRef();
+
+  function shake(){
+      inputRef?.current?.shake();
+  }
+  return (
+    <View>
+      <View style={{marginBottom: 10}} >
+        <AppInput ref={inputRef} />
+      </View>
+      <Button onPress={shake} title="Shake" />
+    </View>
   );
 }
 
 function OnChange(props){
-  const [value, setValue] = useState();
+  const [value, setValue] = useState('Change Me');
   const inputRef = useRef();
 
-  function handleChange(event){
-  //  console.log(event.target.value);
-  }
-
-  function getValue(){
-    setValue(inputRef.current.value)
+  function handleChange(newValue){
+    setValue(newValue);
   }
 
   return (
-    <IonRow>
-      <IonItem>
-        <IonLabel position="floating">Value: ({value})</IonLabel>
-        <AppInput ref={inputRef}  debounce={2000}/>
-      </IonItem>
-      <IonButton onClick={getValue}>Get Value</IonButton>
-    </IonRow>
+    <View>
+      <View style={{marginBottom: 10}} >
+        <AppInput ref={inputRef} label={"Current: " + value} value={value} onChangeText={(v) => {handleChange(v)}} />
+      </View>
+    </View>
   );
 }

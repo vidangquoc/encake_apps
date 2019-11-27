@@ -4,9 +4,9 @@ class ReviewedSkillBuilderService {
   
   build(points) {
     
-    let pointsWithReviewedSkill = [];
+    const pointsWithReviewedSkill = [];
     
-    for (var point of points) {
+    for (const point of points) {
       
       if (point.reviewedSkill) { //reviewed
         
@@ -49,11 +49,11 @@ class ReviewedSkillBuilderService {
       }
     }
         
-    let pointsGroupedBySkill = [];
+    const pointsGroupedBySkill = [];
     
-    for (let reviewedSkill of ['interpret', 'grammar', 'sentence_dictate', 'sentence_listen_and_repeat']) {    
+    for (const reviewedSkill of ['interpret', 'grammar', 'sentence_dictate', 'sentence_listen_and_repeat']) {    
       
-      for (point of pointsWithReviewedSkill) {
+      for (const point of pointsWithReviewedSkill) {
         if (point.reviewedSkill === reviewedSkill) { pointsGroupedBySkill.push(point); }
       }
     }
@@ -71,16 +71,16 @@ class ReviewedSkillBuilderService {
     
     } else {
 
-      let skills = [];
-      for( let split of skillsToBuild.split(',')){
+      const skills = [];
+      for(const split of skillsToBuild.split(',')){
         skills.push( split.replace(/^ +/).replace(/ $/) );
       }
       skillsToBuild = skills;
     }
     
-    let pointsWithReviewedSkill = [];
+    const pointsWithReviewedSkill = [];
     
-    for (var point of points) {                            
+    for (const point of points) {                            
       
       for (skill of skillsToBuild) {
         
@@ -102,10 +102,10 @@ class ReviewedSkillBuilderService {
       }
     }
           
-    let pointsGroupedBySkill = [];
+    const pointsGroupedBySkill = [];
     
-    for (let reviewedSkill of ['interpret', 'grammar', 'sentence_listen_and_repeat', 'sentence_dictate']) {
-      for (point of pointsWithReviewedSkill) {
+    for (const reviewedSkill of ['interpret', 'grammar', 'sentence_listen_and_repeat', 'sentence_dictate']) {
+      for (const point of pointsWithReviewedSkill) {
         if (point.reviewedSkill === reviewedSkill) { pointsGroupedBySkill.push(point); }
       }
     }
@@ -115,7 +115,7 @@ class ReviewedSkillBuilderService {
   
 
   clonePointForSkill(point, skill) {
-    let newPoint = new Point(point);
+    const newPoint = {...point} as Point;
     newPoint.reviewedSkill = skill;
     return newPoint;
   }

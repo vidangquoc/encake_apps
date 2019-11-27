@@ -1,10 +1,7 @@
 import {Howl} from 'howler';
 
 class SoundPlayerService{
-
-  constructor(){
-    this._sounds = {};
-  }
+  sounds: any = {};
     
   playSound(sound, options = {}) {
     this._createSound(sound, options).play();
@@ -17,13 +14,13 @@ class SoundPlayerService{
     }
   }
 
-  _createSound(sound, options){
+  _createSound(sound, options = {}){
     const opts = { ...{
       src: sound.url,
       autoplay: false,
       loop: false,
       volume: 1,
-      onend: function(){}
+      onend: () => {}
     }, options}
 
     return new Howl(opts);

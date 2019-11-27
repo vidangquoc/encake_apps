@@ -2,10 +2,10 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {AnonymousLayoutDecorator} from './decorators/decorators.deco';
 
-import {Register} from '../ui/';
+import {RegisterScreen} from '../common/ui/';
 import { action } from '@storybook/addon-actions';
 
-let initProps = ()=> {
+const initProps = ()=> {
   return{
     isRegistering: false,
     registeredEmail: '',
@@ -20,7 +20,7 @@ let initProps = ()=> {
 storiesOf('Register', module)
 .addDecorator(story => AnonymousLayoutDecorator(story))
 .add('Default', () => {
-  return <Register {...initProps()} />
+  return <RegisterScreen {...initProps()} />
 })
 .add('With error messages', () => {
   const errorMessages = {
@@ -28,11 +28,11 @@ storiesOf('Register', module)
     lastName: 'Hãy nhập họ',
     email: 'Hãy nhập email'
   }
-  return <Register {...initProps()} errorMessages={errorMessages} />
+  return <RegisterScreen {...initProps()} errorMessages={errorMessages} />
 })
 .add('Registering', () => {
-  return <Register {...initProps()} isRegistering={true} />
+  return <RegisterScreen {...initProps()} isRegistering={true} />
 })
 .add('Registered Successfully', () => {
-  return <Register {...initProps()} isRegisteredSuccessfully={true} registeredEmail='dangquocvi@gmail.com' />
+  return <RegisterScreen {...initProps()} isRegisteredSuccessfully={true} registeredEmail='dangquocvi@gmail.com' />
 })

@@ -1,7 +1,7 @@
 import React, {useRef, forwardRef} from 'react';
 import { PropTypes } from 'prop-types';
 import {IonRow, IonItem, IonLabel, IonSelect} from '@ionic/react';
-import {AppForm, AppInput} from '../';
+import {AppForm, AppInput} from '..';
 
 function PointForm(props){
 

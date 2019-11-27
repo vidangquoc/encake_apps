@@ -1,6 +1,9 @@
-let soundManager = require('soundmanager2/script/soundmanager2.js').soundManager;
+const soundManager = require('soundmanager2/script/soundmanager2.js').soundManager;
 
 class SoundPlayer {
+  isReady: boolean;
+  onReadyCallbacks: Function[];
+  playingSoundKey: string;
     
   constructor() {
     
@@ -19,7 +22,7 @@ class SoundPlayer {
         if(!soundManager.supported()){ 
           throw new Error('SoundManager2: Sound is not supported');
         }else{
-          for( let callback of this.onReadyCallbacks ){
+          for(const callback of this.onReadyCallbacks ){
             callback();
           }
           this.onReadyCallbacks = [];
@@ -34,7 +37,7 @@ class SoundPlayer {
       
       if (this.playingSoundKey != null) { soundManager.stop(this.playingSoundKey); }       
       
-      let soundM = soundManager.getSoundById(this._soundKey(sound)); 
+      const soundM = soundManager.getSoundById(this._soundKey(sound)); 
       if( soundM ){
         soundM.play({volume: 100})
       }
@@ -50,8 +53,8 @@ class SoundPlayer {
 
     let index = 0;
     
-    let register = ()=> {
-      let sound = sounds[index];
+    const register = ()=> {
+      const sound = sounds[index];
       if( sound ){
         this._registerSound(sound, false, ()=> {
           index += 1;

@@ -1,5 +1,5 @@
 import React from 'react';
-import {Router, AppRoot, LoggedLayout} from '../../common/ui/';
+import {Router, AppRoot, LoggedLayout, AnonymousLayout} from '../../common/ui/';
 
 function AppRootDecorator(story){
   return(
@@ -11,7 +11,6 @@ function AppRootDecorator(story){
   )
 }
 
-/*
 function AnonymousLayoutDecorator(story){
   return(
     <Router basename='app'>
@@ -23,7 +22,6 @@ function AnonymousLayoutDecorator(story){
     </Router>
   )
 }
-*/
 
 function LoggedLayoutDecorator(story){
   return(
@@ -51,7 +49,7 @@ function ReviewPageDecorator(story){
 
 export {
   AppRootDecorator,
-  //AnonymousLayoutDecorator,
+  AnonymousLayoutDecorator,
   LoggedLayoutDecorator,
   ReviewPageDecorator
 }

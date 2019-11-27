@@ -1,23 +1,42 @@
-import React from 'react';
-import { PropTypes } from 'prop-types';
-import {useRef} from 'react';
+import React, {useRef} from 'react';
 //import Icon from '../common/icon';
 //import {arrowRoundBack} from 'ionicons/icons';
-import {IonContent, IonGrid, IonRow, IonCol, IonItem, IonLabel} from '@ionic/react';
-import {AppButton, AppCol, AppForm, AppInput} from '..';
-import {functionCaller} from '../../common/';
+//import {IonContent, IonGrid, IonRow, IonCol, IonItem, IonLabel} from '@ionic/react';
+//import {AppButton, AppCol, AppForm, AppInput} from '..';
+import {Input, Button} from 'react-native-elements';
+import {functionCallerService} from '../../services';
+import { View } from 'react-native';
 
-function Register(props){
+
+interface Props{
+  isRegisteredSuccessfully: boolean;
+  isRegistering: boolean;
+  registeredEmail: string;
+  errorMessages: any;
+  onSubmit: (event: any) => void;
+  onInputChange: (event: any) => void;
+  onLoginButtonClick: (event: any) => void;
+}
+
+const RegisterScreen: React.FC<Props> = ({
+  isRegisteredSuccessfully, 
+  isRegistering, 
+  registeredEmail, 
+  errorMessages, 
+  onSubmit, 
+  onInputChange, 
+  onLoginButtonClick
+}) => {
   
   const firstNameRef = useRef();
   const lastNameRef = useRef();
   const emailRef = useRef();
 
-  const call = functionCaller.setCallerName('register-ui');
+  const call = functionCallerService.setCallerName('register-screen');
   
   function handleSubmit(event){
     event.preventDefault();
-    call('submit', props.onSubmit, {
+    call('submit', onSubmit, {
       firstName: firstNameRef.current.value,
       lastName: lastNameRef.current.value,
       email: emailRef.current.value,
@@ -25,14 +44,14 @@ function Register(props){
   }
 
   function handleInputChange(event){
-    call("input-change", props.onInputChange, {
+    call("input-change", onInputChange, {
       inputName: event.target.name
     });
   }
 
   function handleLoginButtonClick(){
-    call('login-button-click', props.onLoginButtonClick, {
-      registeredEmail: props.registeredEmail
+    call('login-button-click', onLoginButtonClick, {
+      registeredEmail: registeredEmail
     })
   }
 
@@ -45,21 +64,23 @@ function Register(props){
     return null;
   }
 
-  const errors = props.errorMessages || {};
+  const errors = errorMessages || {};
 
   function RegisterSuccessfully()
   {
     return(
-      <div className="ion-text-center ion-padding-top">
+      <View>
         Thông tin tài khoản đã được gửi đến email của bạn. <br/><br/>
-        <AppButton onClick={handleLoginButtonClick} size="large" >Đăng Nhập</AppButton>  
-      </div>
+        <Button onPress={handleLoginButtonClick} title="Đăng Nhập" />  
+      </View>
     )
   }
 
   function RegisterForm(){
     return(
-      <AppForm onSubmit={handleSubmit} noValidate>
+      <View>
+        <Input placeholder='Họ' label='Họ' onChangeText={(value) => {handleInputChange('')}} />
+        {/* 
         <IonRow>
           <IonCol size-md="6">
             <IonItem>
@@ -84,35 +105,20 @@ function Register(props){
         <div className="ion-padding-top">
           <AppButton showProgress={props.isRegistering} size="large" type="submit" >Đăng Kí</AppButton>
         </div>
-      </AppForm>
+        */}
+      </View>
     );
   }
 
   return (
-    <IonContent>
-      <IonGrid>
-        <IonRow color="primary" className="ion-justify-content-center">
-          <AppCol>
-            {props.isRegisteredSuccessfully ? (
-              RegisterSuccessfully()
-            ) : (
-              RegisterForm()
-            )}
-          </AppCol>
-        </IonRow>
-      </IonGrid>
-    </IonContent>
+    <View>
+      {isRegisteredSuccessfully ? (
+        RegisterSuccessfully()
+      ) : (
+        RegisterForm()
+      )}
+    </View>
   );
 }
 
-Register.propTypes = {
-  isRegisteredSuccessfully: PropTypes.bool.isRequired,
-  isRegistering: PropTypes.bool.isRequired,
-  registeredEmail: PropTypes.string.isRequired,
-  errorMessages: PropTypes.object.isRequired,
-  onSubmit: PropTypes.func.isRequired,
-  onInputChange: PropTypes.func.isRequired,
-  onLoginButtonClick: PropTypes.func.isRequired,
-}
-
-export {Register};
+export {RegisterScreen};

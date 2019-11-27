@@ -1,10 +1,11 @@
 export * from './layouts';
 export * from './common';
 export * from './router';
-//export * from './form';
+export * from './form';
+export * from './screens';
 
 //export {Login} from './login/login';
-//export {Register} from './register/register';
+//export {RegisterScreen} from './screens/register';
 //export {RecoverPassword} from './recover-password/recover-password';
 //export {PointForm} from './add-or-edit-point/point-form';
 //export {AddPoint} from './add-or-edit-point/add-point';

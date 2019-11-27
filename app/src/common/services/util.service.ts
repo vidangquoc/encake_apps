@@ -3,6 +3,7 @@ import {apiService} from './http/api.service';
 import {dateService} from './date.service';
 
 class UtilService {
+  lastContent: string;
   
   detectInvalidPoint(point) {
       
@@ -58,7 +59,7 @@ class UtilService {
 
   logToServer(content) {
 
-    let deviceInfo = this._deviceInfo();
+    const deviceInfo = this._deviceInfo();
 
     if (content !== this.lastContent) {
     
@@ -74,7 +75,7 @@ class UtilService {
 
   logAction(action_name, data){
     
-    let action = {};
+    const action: any = {};
     action.action = action_name;
     action.action_data = JSON.stringify(data);
     action.action_time =  dateService.currentTimestamp();
@@ -98,7 +99,7 @@ class UtilService {
 
   _deviceInfo(){
 
-    let clientJs = new ClientJS();
+    const clientJs = new ClientJS();
     let deviceInfo = '';
     
     deviceInfo += ` | OS: ${clientJs.getOS().name}`;

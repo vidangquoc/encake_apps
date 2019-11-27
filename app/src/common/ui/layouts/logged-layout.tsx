@@ -1,5 +1,5 @@
 import React, {Fragment} from 'react';
-import {SafeAreaView, View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import {SafeAreaView, View, StyleSheet, TouchableOpacity} from 'react-native';
 import {Header, Icon} from 'react-native-elements';
 import {AppLoader, AppErrorBoundary} from '../../ui';
 
@@ -41,7 +41,7 @@ export const LoggedLayout: React.FC<LoggedLayoutProps> = ({onIconPress, onLogout
 interface HeaderItemProps{
   onPress: () => void;
   iconName: string; 
-  iconType?: string,
+  iconType?: string;
   extraStyle?: object;
 }
 
