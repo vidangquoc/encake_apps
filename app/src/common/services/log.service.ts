@@ -1,4 +1,4 @@
-import localStorage from 'store';
+import {localStorage} from './local-storage';
 import {Constants} from '../config/constants';
 
 class LogService{

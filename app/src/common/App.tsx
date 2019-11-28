@@ -5,7 +5,8 @@ import {View, Text, StyleSheet, Button, ScrollView} from "react-native";
 import {AppLoader} from './ui';
 import {AppRoot} from './ui';
 import {Router, Route} from './ui';
-import {RegisterScreen} from './ui';
+//import {RegisterScreen} from './ui';
+import {RegisterScreen} from './ui/screens/register.screen';
 //console.log(RegisterScreen);
 
 /*
@@ -23,7 +24,7 @@ const Com1 = () => {
   }
 */
 
-const Com2 = () => { return <View><Text>Com2</Text></View>}
+const Com2 = () => { return <View><Text>Com23</Text></View>}
 
 const App = () => {
   
@@ -35,6 +36,14 @@ const App = () => {
     </Router>
   )
 
+  /*
+
+  return (
+    <View>
+      <AppLoader />
+    </View>
+  )
+*/
   /*
   return (
     <View>
@@ -79,5 +88,4 @@ const style = StyleSheet.create({
 })
 */
 
-export default App;
 export {App};

@@ -1,12 +1,21 @@
 import React, {useState, useCallback, useContext} from 'react';
-import {Button} from 'react-native-elements';
-import {functionCallerService} from '../../services';
+//import {Button} from 'react-native-elements';
+//import {functionCallerService} from '../../services';
 import {View, Text} from 'react-native';
-import {registerStyle as style} from './register.style';
-import {AppInput} from '../../ui';
-import { observer } from 'mobx-react-lite';
-import {registerScreenController} from '../../controllers';
+//import {registerStyle as style} from './register.style';
+//import {AppInput} from '../../ui';
+//import { observer } from 'mobx-react-lite';
+//import {registerScreenController} from '../../controllers';
 
+export const RegisterScreen = () => {
+  return (
+    <View>
+      <Text style={{fontSize: 20}}>Register Screen</Text>
+    </View>
+  );
+}
+
+/*
 interface Props{
   isRegisteredSuccessfully: boolean;
   isRegistering: boolean;
@@ -26,6 +35,12 @@ const RegisterScreen: React.FC<Props> = ({
   //onInputChange, 
   onLoginButtonClick
 }) => {
+
+  return (
+    <View>
+      <Text>Register Screen</Text>
+    </View>
+  );
   
   const [formData, setFormData] = useState({
     firstName: '',
@@ -139,3 +154,4 @@ const RegisterScreenHoc: React.FC = observer(({}) => {
 })
 
 export {RegisterScreen, RegisterScreenHoc};
+*/

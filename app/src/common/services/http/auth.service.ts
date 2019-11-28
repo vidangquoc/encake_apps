@@ -1,4 +1,4 @@
-import localStorage from 'store';
+import {localStorage} from '../local-storage';
 import {apiService} from './api.service';
 import {User} from '../../models';
 
