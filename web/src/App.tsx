@@ -1,7 +1,6 @@
-
 /*
 import React from 'react';
-import { View,Text } from 'react-native';
+import {View,Text} from 'react-native';
 
 const App: React.FC = () => {
   return (
@@ -15,4 +14,4 @@ const App: React.FC = () => {
 */
 
 import {App} from './common/App';
-export default App;
+export {App}

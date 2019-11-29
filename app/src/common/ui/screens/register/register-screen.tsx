@@ -1,21 +1,27 @@
 import React, {useState, useCallback, useContext} from 'react';
-//import {Button} from 'react-native-elements';
-//import {functionCallerService} from '../../services';
+import {Button} from 'react-native-elements';
+import {functionCallerService} from '../../../services';
 import {View, Text} from 'react-native';
-//import {registerStyle as style} from './register.style';
-//import {AppInput} from '../../ui';
-//import { observer } from 'mobx-react-lite';
-//import {registerScreenController} from '../../controllers';
+import {AppText} from '../../common';
+import {registerStyle as style} from './register-style';
+import {AppInput} from '../../form';
 
-export const RegisterScreen = () => {
+/*
+import {Dimensions, PixelRatio} from 'react-native';
+const RegisterScreen = () => {
+  const {height, width} = Dimensions.get('screen');
+
   return (
-    <View>
-      <Text style={{fontSize: 20}}>Register Screen</Text>
+    <View style={{width: 350, height: 300, backgroundColor: 'red'}}>
+      <AppText>Register Screen Is  Here OK</AppText>
+      <AppText> Width: {width}, height: {height}</AppText>
+      <AppText>Pixel Ratio {PixelRatio.get()}</AppText>
+      <AppInput />
     </View>
   );
 }
+*/
 
-/*
 interface Props{
   isRegisteredSuccessfully: boolean;
   isRegistering: boolean;
@@ -32,16 +38,9 @@ const RegisterScreen: React.FC<Props> = ({
   registeredEmail, 
   errorMessages, 
   onSubmit, 
-  //onInputChange, 
   onLoginButtonClick
 }) => {
 
-  return (
-    <View>
-      <Text>Register Screen</Text>
-    </View>
-  );
-  
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -139,19 +138,4 @@ const RegisterScreen: React.FC<Props> = ({
   );
 }
 
-const RegisterScreenHoc: React.FC = observer(({}) => {
-  const ctl = useContext(registerScreenController);
-  return (
-    <RegisterScreen
-      isRegisteredSuccessfully = {ctl.isRegisteredSuccessfully}
-      isRegistering = {ctl.isRegistering}
-      registeredEmail = {ctl.registeredEmail}
-      errorMessages = {ctl.errorMessages}
-      onSubmit = {ctl.handleSubmit}
-      onLoginButtonClick = {ctl.handleLoginButtonClick}
-    />
-  );
-})
-
-export {RegisterScreen, RegisterScreenHoc};
-*/
+export {RegisterScreen};

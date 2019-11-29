@@ -2,7 +2,7 @@
 //import ReactDOM from 'react-dom';
 //import './index.css';
 import {AppRegistry} from 'react-native';
-import App from './App';
+import {App} from './App';
 import * as serviceWorker from './serviceWorker';
 
 // register the app

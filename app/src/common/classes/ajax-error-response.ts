@@ -5,7 +5,7 @@ export class AjaxErrorResponse{
   status = 0;
   statusText = '';
   data = {};
-  response: object = null;
+  response: any = null;
 
   constructor(message = ''){
     this.message = message;
