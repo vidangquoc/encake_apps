@@ -1,26 +1,11 @@
 import React, {useState, useCallback, useContext} from 'react';
-import {Button} from 'react-native-elements';
-import {functionCallerService} from '../../../services';
 import {View, Text} from 'react-native';
-import {AppText} from '../../common';
+import {Button} from 'react-native-elements';
+import {functionCallerService} from '../../../services/function-caller.service';
+import {AppText} from '../../common/app-text';
 import {registerStyle as style} from './register-style';
-import {AppInput} from '../../form';
-
-/*
-import {Dimensions, PixelRatio} from 'react-native';
-const RegisterScreen = () => {
-  const {height, width} = Dimensions.get('screen');
-
-  return (
-    <View style={{width: 350, height: 300, backgroundColor: 'red'}}>
-      <AppText>Register Screen Is  Here OK</AppText>
-      <AppText> Width: {width}, height: {height}</AppText>
-      <AppText>Pixel Ratio {PixelRatio.get()}</AppText>
-      <AppInput />
-    </View>
-  );
-}
-*/
+import {AppInput} from '../../form/app-input';
+//import {Dimensions, PixelRatio} from 'react-native';
 
 interface Props{
   isRegisteredSuccessfully: boolean;
@@ -36,7 +21,7 @@ const RegisterScreen: React.FC<Props> = ({
   isRegisteredSuccessfully, 
   isRegistering, 
   registeredEmail, 
-  errorMessages, 
+  errorMessages,
   onSubmit, 
   onLoginButtonClick
 }) => {
@@ -66,6 +51,20 @@ const RegisterScreen: React.FC<Props> = ({
   }
 
   const errors = errorMessages || {};
+
+
+  /*
+  const {height, width} = Dimensions.get('screen');
+
+  return (
+    <View style={{width: 350, height: 300, backgroundColor: 'red'}}>
+      <AppText>Register Screen Is  Here OK</AppText>
+      <AppText> Width: {width}, height: {height}</AppText>
+      <AppText>Pixel Ratio {PixelRatio.get()}</AppText>
+      <AppInput />
+    </View>
+  );
+*/
 
   function RegisterSuccessfully()
   {
@@ -136,6 +135,7 @@ const RegisterScreen: React.FC<Props> = ({
       )}
     </View>
   );
+  
 }
 
 export {RegisterScreen};

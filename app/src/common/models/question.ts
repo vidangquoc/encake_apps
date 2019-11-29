@@ -16,7 +16,7 @@ class Question{
     const jsonAnswers = json.answers || [];
 
     const q = new Question();
-    q.id = json.id,
+    q.id = json.id;
     q.pointId = json.pointId;
     q.questionType = json.question_type;
     q.content = json.content;

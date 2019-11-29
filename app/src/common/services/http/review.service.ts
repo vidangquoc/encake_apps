@@ -1,6 +1,6 @@
 import {apiService} from './api.service';
 import {Point, Level, Opportunity} from '../../models';
-import {reviewedSkillBuilderService} from '..';
+import {reviewedSkillBuilderService} from '../review-skill-builder.service';
 
 class ReviewHttpService{
   

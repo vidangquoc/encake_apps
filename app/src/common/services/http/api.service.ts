@@ -1,9 +1,9 @@
 import axios from 'axios';
 import {urlService} from '../url.service';
 import {Constants} from '../../config/constants';
-import {authService} from './auth.service';
-import {AjaxErrorResponse} from '../../classes';
-import {AjaxSuccessResponse} from '../../classes';
+//import {authService} from './auth.service';
+import {AjaxErrorResponse} from '../../classes/ajax-error-response';
+import {AjaxSuccessResponse} from '../../classes/ajax-success-response';
 
 class ApiService{
 

@@ -6,9 +6,9 @@ class AppRootStore{
   @observable isToastOpen = false;
   @observable toastMessage = '';
   @observable toastDuration = 0;
-  @observable toastColor;
+  @observable toastColor = 'primary';
   
-  @action openToast = ({message, duration = 0, color = 'primary'}) => {
+  @action openToast = ({message = '', duration = 0, color = 'primary'}) => {
     this.toastMessage = message;
     this.isToastOpen = true;
     this.toastDuration = duration;

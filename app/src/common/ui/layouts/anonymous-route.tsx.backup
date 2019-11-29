@@ -1,17 +1,21 @@
+export const ABC = 1;
+
+/*
 import React from 'react';
 import {Route} from 'react-router-dom';
-import {LoggedLayoutHoc} from '../../logic/'
+import {AnonymousLayoutHoc} from '../../logic/'
 
-function LoggedRoute(props){
+function AnonymousRoute(props){
   const {component: Component, ...rest} = props;
 
     return (
       <Route {...rest} render={matchProps => (
-        <LoggedLayoutHoc>
+        <AnonymousLayoutHoc>
           <Component {...matchProps} />
-        </LoggedLayoutHoc>
+        </AnonymousLayoutHoc>
       )} />    
     )
 }
 
-export{LoggedRoute}
+export{AnonymousRoute}
+*/

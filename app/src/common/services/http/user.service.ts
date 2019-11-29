@@ -1,8 +1,8 @@
 import {apiService} from './api.service';
-import {User} from '../../models';
+import {User} from '../../models/user';
 
 class UserHttpService{
-  
+
   createUser(user): Promise<any> {
 
     return new Promise( (resolve, reject) => {

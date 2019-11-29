@@ -1,14 +1,16 @@
 import React from "react"
-import {AppRoot} from './ui';
-import {Router, Route} from './ui';
-import {RegisterScreen, RegisterScreenHoc} from './ui';
+import {AppRoot} from './ui/layouts/app-root';
+import {Router, Route} from './ui/router';
+import {Text} from 'react-native';
+import {RegisterScreen} from './ui/screens/register/register-screen';
+import {RegisterScreenHoc} from './ui/screens/register/register-screen-hoc';
 
 const App = () => {
   
   return (
     <Router>
       <AppRoot>
-        <Route path='/' component={RegisterScreenHoc} />
+        <Route path="/" component={RegisterScreenHoc} />
       </AppRoot>
     </Router>
   )

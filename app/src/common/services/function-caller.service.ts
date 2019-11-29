@@ -12,7 +12,7 @@ class FunctionCallerService{
     return this._call;
   }
 
-  _call(eventName: string, callback: Function, data: any){
+  _call(eventName: string, callback: Function, data: any  = null){
     logger.log(`${this.callerName} CALLS ${eventName}`)
     logger.log(data);
     callback(data);
