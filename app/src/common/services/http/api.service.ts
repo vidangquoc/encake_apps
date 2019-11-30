@@ -1,7 +1,7 @@
 import axios from 'axios';
 import {urlService} from '../url.service';
 import {Constants} from '../../config/constants';
-//import {authService} from './auth.service';
+import {authDataService} from './auth-data.service';
 import {AjaxErrorResponse} from '../../classes/ajax-error-response';
 import {AjaxSuccessResponse} from '../../classes/ajax-success-response';
 
@@ -86,8 +86,8 @@ class ApiService{
       'API-VERSION': Constants.apiVersion,
     });
 
-    const user = authService.currentUser();
-    const anonymousToken = authService.currentAnonymousToken();
+    const user = authDataService.currentUser;
+    const anonymousToken = authDataService.currentAnonymousToken;
 
     if(user) {
       config.headers['AUTH-USER-ID'] = user.id;

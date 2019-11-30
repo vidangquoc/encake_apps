@@ -109,6 +109,7 @@ const RegisterScreen: React.FC<Props> = ({
               errorMessage = {errors.email} 
               value={formData.email} 
               onChangeText={(val) => {handleInputChange('email', val)}} 
+              keyboardType='email-address'
           />
         </View>
 

@@ -2,21 +2,35 @@ import React, {useEffect, useCallback, useContext} from 'react';
 import {useHistory} from 'react-router';
 import {SafeAreaView, Text} from 'react-native';
 import {observer} from 'mobx-react-lite';
-import {appRootController} from '../../controllers/';
+import {appRootController} from '../../controllers/app-root.ctl';
 import {Toast} from './toast';
+import {eventManager} from '../../services/event-manager';
+import {logService as logger} from '../../services/log.service';
 
 export const AppRoot: React.FC = observer( ({children}) => {
   
-  const ctl = useContext(appRootController)
+  logger.log("Render App Root");
 
-  const handleRouteChange = useCallback(()=>{
-    ctl.closeToast();
-  }, [ctl]);
+  const ctl = useContext(appRootController)
 
   const history = useHistory();
   useEffect(() => {
-    history.listen(handleRouteChange)
-  }, [history, handleRouteChange]);
+    history.listen(ctl.closeToast);
+  });
+
+  useEffect(()=>{
+    eventManager.bindGlobal('OPEN_TOAST', ctl.openToast);
+    eventManager.bindGlobal('HANDLE_AJAX_ERROR', ctl.handleAjaxError);
+    eventManager.bindGlobal('LOG_ERROR', ctl.logError);
+    eventManager.bindGlobal('RELOAD', () => { history.go(0) });
+
+    return () => {
+      eventManager.unbindGlobal('CLOSE_TOAST');
+      eventManager.unbindGlobal('HANDLE_AJAX_ERROR');
+      eventManager.unbindGlobal('LOG_ERROR');
+      eventManager.unbindGlobal('RELOAD');
+    }
+  });
 
   return (
     <SafeAreaView>

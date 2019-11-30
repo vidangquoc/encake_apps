@@ -1,7 +1,7 @@
 import {observable, action} from 'mobx';
 import {createContext} from 'react';
 
-class AppRootStore{
+class AppRootController{
   
   @observable isToastOpen = false;
   @observable toastMessage = '';
@@ -44,4 +44,4 @@ class AppRootStore{
 
 }
 
-export const appRootController = createContext(new AppRootStore());  
+export const appRootController = createContext(new AppRootController());  

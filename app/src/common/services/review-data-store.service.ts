@@ -1,6 +1,6 @@
 import localStorage from 'store';
 import dateFormat from 'dateformat';
-import {authService} from './http/auth.service';
+import {authDataService} from './http/auth-data.service';
 
 class ReviewDataStoreService {
   
@@ -43,7 +43,7 @@ class ReviewDataStoreService {
   }
   
   storageKey() {
-    const currentUser = authService.currentUser();
+    const currentUser = authDataService.currentUser;
     const userId = currentUser ? currentUser.id : ''; 
     return `review_data_of_user_${userId}`; 
   }

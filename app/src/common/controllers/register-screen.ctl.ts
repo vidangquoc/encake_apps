@@ -14,9 +14,6 @@ class RegisterScreenController{
     this.isRegistering = true;
     this.errorMessages = {};
 
-    console.log('submit');
-
-    /*
     userHttpService.createUser(formData).then( ()=> {
       this.isRegistering = false;
       this.isRegisteredSuccessfully = true; 
@@ -28,10 +25,10 @@ class RegisterScreenController{
       }else{
         this.isRegistering = false;
         this.errorMessages = {};
+        console.log(error);
         //eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error});
       }
     });
-    */
   }
 
   @action handleLoginButtonClick = ({registeredEmail}) => {
