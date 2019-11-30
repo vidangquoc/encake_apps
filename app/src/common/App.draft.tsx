@@ -2,10 +2,10 @@ import React, { useContext } from "react"
 import {View, Text, StyleSheet, Button, ScrollView} from "react-native";
 //import {Routes} from './Routes';
 
-import {AppLoader} from './ui';
-import {AppRoot} from './ui';
-import {Router, Route} from './ui';
-import {RegisterScreen} from './ui';
+import {AppLoader} from './ui/common/app-loader';
+import {AppRoot} from './ui/layouts/app-root';
+import {Router, Route} from './ui/router';
+import {RegisterScreen} from './ui/screens/register';
 
 /*
 import {appRootController} from './controllers';

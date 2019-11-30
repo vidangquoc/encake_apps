@@ -1,6 +1,6 @@
 import {apiService} from './api.service';
 import {authDataService} from './auth-data.service';
-import {User} from '../../models';
+import {User} from '../../models/user';
 
 export class AuthService{
 

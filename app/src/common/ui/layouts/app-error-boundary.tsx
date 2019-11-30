@@ -4,7 +4,7 @@ import {StyleSheet} from 'react-native';
 import {Icon, Button} from 'react-native-elements';
 import {useHistory} from 'react-router';
 //import {AppRootController} from '../../controllers';
-import {functionCallerService as caller} from '../../services';
+import {functionCallerService as caller} from '../../services/function-caller.service';
 //import {eventManager, functionCaller} from '../../common';
 
 class AppErrorBoundary extends React.Component{

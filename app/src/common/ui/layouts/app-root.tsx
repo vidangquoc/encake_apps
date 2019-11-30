@@ -1,11 +1,11 @@
-import React, {useEffect, useCallback, useContext} from 'react';
+import React, {useEffect, useContext} from 'react';
 import {useHistory} from 'react-router';
 import {SafeAreaView, Text} from 'react-native';
 import {observer} from 'mobx-react-lite';
 import {appRootController} from '../../controllers/app-root.ctl';
-import {Toast} from './toast';
 import {eventManager} from '../../services/event-manager';
 import {logService as logger} from '../../services/log.service';
+import {Toast} from './toast';
 
 export const AppRoot: React.FC = observer( ({children}) => {
   

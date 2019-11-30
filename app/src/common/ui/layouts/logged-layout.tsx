@@ -1,7 +1,8 @@
 import React, {Fragment} from 'react';
 import {SafeAreaView, View, StyleSheet, TouchableOpacity} from 'react-native';
 import {Header, Icon} from 'react-native-elements';
-import {AppLoader, AppErrorBoundary} from '../../ui';
+import {AppLoader} from '../../ui/common/app-loader';
+import {AppErrorBoundary} from '../../ui/layouts/app-error-boundary';
 
 interface LoggedLayoutProps{
   onIconPress?: (path: string) => void;

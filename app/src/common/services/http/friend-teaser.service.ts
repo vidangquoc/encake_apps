@@ -1,5 +1,5 @@
 import {apiService} from './api.service';
-import {FriendTeaser} from '../../models';
+import {FriendTeaser} from '../../models/friend-teaser';
 
 class FriendTeaserHttpService{
   

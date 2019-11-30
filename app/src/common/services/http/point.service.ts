@@ -1,5 +1,5 @@
 import {apiService} from './api.service';
-import {Point} from '../../models';
+import {Point} from '../../models/point';
 
 class PointHttpService {
 

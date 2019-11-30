@@ -6,7 +6,16 @@ import {RegisterScreen} from './ui/screens/register/register-screen';
 import {RegisterScreenHoc} from './ui/screens/register/register-screen-hoc';
 
 const App = () => {
+
+  return (
+    <Router>
+      <AppRoot>
+        <Text>Hello</Text>
+      </AppRoot>
+    </Router>
+  );
   
+  /*
   return (
     <Router>
       <AppRoot>
@@ -14,6 +23,8 @@ const App = () => {
       </AppRoot>
     </Router>
   )
+  */
+
   }
 
 export {App};

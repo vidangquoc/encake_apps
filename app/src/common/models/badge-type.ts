@@ -1,4 +1,4 @@
-import {urlService} from '../services';
+import {urlService} from '../services/url.service';
 
 class BadgeType{
   
