@@ -1,9 +1,8 @@
 import React, {useState} from 'react';
-import {action} from '@storybook/addon-actions';
+import {Text, Button} from 'react-native';
 import {storiesOf} from '@storybook/react';
 import {AppRootDecorator} from '../decorators/';
-import {LoggedLayout} from '../../common/ui';
-import {Text, Button} from 'react-native';
+import {LoggedLayout} from '../../common/ui/layouts/logged-layout';
 
 const props = {
   isLoggingOut: false,

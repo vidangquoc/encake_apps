@@ -2,9 +2,9 @@ import React, {useContext, useState} from 'react';
 import {storiesOf} from '@storybook/react';
 import {Button, TextInput} from 'react-native';
 
-import {AppRoot} from '../../common/ui';
-import {appRootController} from '../../common/controllers/';
-import {AjaxErrorResponse} from '../../common/classes';
+import {AppRoot} from '../../common/ui/layouts/app-root';
+import {appRootController} from '../../common/controllers/app-root.ctl';
+import {AjaxErrorResponse} from '../../common/classes/ajax-error-response';
 import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Layout', module)

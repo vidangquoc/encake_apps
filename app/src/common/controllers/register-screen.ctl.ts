@@ -1,6 +1,7 @@
 import {observable, action} from 'mobx';
 import {createContext} from 'react';
 import {userHttpService} from '../services/http/user.service';
+import {eventManager} from '../services/event-manager';
 
 class RegisterScreenController{
   @observable isRegisteredSuccessfully = false;
@@ -26,7 +27,7 @@ class RegisterScreenController{
         this.isRegistering = false;
         this.errorMessages = {};
         console.log(error);
-        //eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error});
+        eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error});
       }
     });
   }

@@ -1,9 +1,8 @@
 import React, {useState} from 'react';
 import {storiesOf} from '@storybook/react';
 import {Button} from 'react-native';
-
-import {AppErrorBoundary} from '../../common/ui/';
-import {AppRootDecorator} from '../decorators';
+import {AppErrorBoundary} from '../../common/ui/layouts/app-error-boundary';
+import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Layout', module)
 .addDecorator(AppRootDecorator)

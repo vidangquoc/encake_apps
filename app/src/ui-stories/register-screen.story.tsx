@@ -1,9 +1,8 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
-import {AnonymousLayoutDecorator} from './decorators/decorators.deco';
-
-import {RegisterScreen} from '../common/ui/';
 import { action } from '@storybook/addon-actions';
+import {AnonymousLayoutDecorator} from './decorators/decorators.deco';
+import {RegisterScreen} from '../common/ui/screens/register/register-screen';
 
 const initProps = ()=> {
   return{

@@ -1,5 +1,9 @@
 import React from 'react';
-import {Router, AppRoot, LoggedLayout, AnonymousLayout} from '../../common/ui/';
+import {Router} from '../../common/ui/router';
+import {AppRoot} from '../../common/ui/layouts/app-root';
+import {LoggedLayout} from '../../common/ui/layouts/logged-layout';
+import {AnonymousLayout} from '../../common/ui/layouts/anonymous-layout';
+
 
 function AppRootDecorator(story){
   return(

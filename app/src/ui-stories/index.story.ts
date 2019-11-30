@@ -19,7 +19,7 @@ require('./form/app-input.story');
 //require('./sandbox/ion-input.story');
 //require('./sandbox/infinite-scroll.story');
 //require('./sandbox/howler.story');
-require('./register.story');
+require('./register-screen.story');
 //require('./login.story');
 //require('./recover-password.story');
 //require('./profile.story');

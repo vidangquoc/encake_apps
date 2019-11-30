@@ -1,8 +1,8 @@
 import React, {useRef, useState} from 'react';
 import { storiesOf } from '@storybook/react';
-import {AppInput} from '../../common/ui';
 import {View, Button} from 'react-native';
-import {AppRootDecorator} from '../decorators';
+import {AppInput} from '../../common/ui/form/app-input';
+import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Form.AppInput', module)
 .addDecorator(AppRootDecorator)

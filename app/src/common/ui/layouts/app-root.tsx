@@ -33,7 +33,7 @@ export const AppRoot: React.FC = observer( ({children}) => {
   });
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={{flex: 1}}>
       {children}
       <Toast 
         isOpen={ctl.isToastOpen}
