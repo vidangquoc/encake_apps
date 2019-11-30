@@ -7,8 +7,9 @@ module.exports = {
   extends: [
     //"@react-native-community",
     "plugin:@typescript-eslint/recommended",
+    //"tslint-no-circular-imports",
     //"prettier",
-    //"prettier/@typescript-eslint"
+    //"prettier/@typescript-eslint",
   ],
   plugins: ["@typescript-eslint", "react-hooks"],
   rules: {

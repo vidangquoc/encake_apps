@@ -23,24 +23,6 @@ module.exports = function override(config, env) {
       }
     }
   })
-
-  /*
-  config.module.rules.push({
-    test: /\.js$/,
-    use: [
-      {
-        loader: require.resolve("babel-loader"),
-        options: {
-          plugins: [
-            ["@babel/plugin-proposal-decorators", { "legacy": true }],
-            ["@babel/plugin-proposal-class-properties",{ "loose": true }]
-          ]
-          //presets: ["module:metro-react-native-babel-preset"]
-        }
-      }
-    ]
-  });
-  */
-
+  
   return config;
 }

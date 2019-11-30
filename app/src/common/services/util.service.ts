@@ -1,4 +1,4 @@
-import ClientJS from 'clientjs';
+//import ClientJS from 'clientjs';
 import {apiService} from './http/api.service';
 import {dateService} from './date.service';
 
@@ -98,7 +98,8 @@ class UtilService {
   }
 
   _deviceInfo(){
-
+    return {task: "Not yet implemented"}
+    /*
     const clientJs = new ClientJS();
     let deviceInfo = '';
     
@@ -107,6 +108,7 @@ class UtilService {
     deviceInfo += ` | Browser: ${clientJs.getBrowser().name}`;
     deviceInfo += ` | Browser Version: ${clientJs.getBrowser().version}`;
     return deviceInfo;
+    */
   }
   
 }

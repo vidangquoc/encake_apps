@@ -8,10 +8,10 @@ import {logService as logger} from '../../services/log.service';
 import {Toast} from './toast';
 
 export const AppRoot: React.FC = observer( ({children}) => {
-  
+
   logger.log("Render App Root");
 
-  const ctl = useContext(appRootController)
+  const ctl = useContext(appRootController);
 
   const history = useHistory();
   useEffect(() => {
@@ -44,4 +44,5 @@ export const AppRoot: React.FC = observer( ({children}) => {
       />
     </SafeAreaView>
   );
+
 })

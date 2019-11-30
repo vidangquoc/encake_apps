@@ -1,9 +1,10 @@
 import NanoEvents from 'nanoevents';
 import unbindAll from 'nanoevents/unbind-all';
+import {Constants} from '../config/constants';
 import {logService as logger} from '../services/log.service';
 import {utilService as util} from '../services/util.service';
-import {Constants} from '../config/constants';
 
+class EventManagerError extends Error {}
 
 class EventManager{
   globalBindings: any;
@@ -14,6 +15,10 @@ class EventManager{
     this.globalBindings = {};
     this.nanoEvents = new NanoEvents();
     this.enableLogging = Constants.eventManagerLogging || false;
+  }
+  
+  abc(){
+    console.log('ABC');
   }
   
   bindGlobal(eventName, callback){
@@ -29,6 +34,7 @@ class EventManager{
     this.globalBindings[eventName].push(this.nanoEvents.on(eventName, callback))
   }
 
+  
   emitGlobal(eventName, data = null){
     this._log(`EMIT GLOBAL: ${eventName}`);
     this._log(data);
@@ -39,6 +45,7 @@ class EventManager{
     this.nanoEvents.emit(eventName, data);
   }
 
+  
   unbindGlobal(eventName){
     this._log("UNBIND GLOBAL: " + eventName);
 
@@ -60,11 +67,21 @@ class EventManager{
     this.globalBindings = {};
   }
   
+  
   clearAll(){
     unbindAll(this.nanoEvents);
     this.globalBindings = {};
   }
 
+  _stripWhiteSpaces(str){
+    return str.replace(/\s+/g, "");
+  }
+  
+  _log(message){
+    if(this.enableLogging) logger.log(message);
+  }
+
+  
   _throwErrorIfNotStringOrBlank(name, value){
     this._throwErrorIfNotString(name, value);
     if(value === ""){
@@ -77,17 +94,7 @@ class EventManager{
       throw new EventManagerError(name + " must be a string.");
     }
   }
-
-  _stripWhiteSpaces(str){
-    return str.replace(/\s+/g, "");
-  }
-
-  _log(message){
-    if(this.enableLogging) logger.log(message);
-  }
-
+  
 }
-
-class EventManagerError extends Error {}
 
 export const eventManager = new EventManager();
