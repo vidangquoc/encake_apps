@@ -8,28 +8,25 @@ class RegisterScreenController{
   @observable isRegistering = false;
   @observable registeredEmail = '';
   @observable errorMessages = {};
-  //onLoginButtonClick: (data: any) => void;
 
-  @action handleSubmit = (formData: {firstName: string; lastName: string; email: string}) => {
+  @action handleSubmit = async (formData: {firstName: string; lastName: string; email: string}) => {
     
     this.isRegistering = true;
     this.errorMessages = {};
 
-    userHttpService.createUser(formData).then( ()=> {
+    try{
+      await userHttpService.createUser(formData);
       this.isRegistering = false;
       this.isRegisteredSuccessfully = true; 
       this.registeredEmail = formData.email;
-    }).catch( error => {
+    }catch(error){
+      this.isRegistering = false;
       if (error.status === 422) {
-        this.isRegistering = false;
         this.errorMessages = error.errorMessages;
       }else{
-        this.isRegistering = false;
-        this.errorMessages = {};
-        console.log(error);
         eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error});
       }
-    });
+    }
   }
 
   @action handleLoginButtonClick = ({registeredEmail}) => {

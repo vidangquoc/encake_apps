@@ -3,29 +3,21 @@ import {User} from '../../models/user';
 
 class UserHttpService{
 
-  createUser(user): Promise<any> {
-
-    return new Promise( (resolve, reject) => {
-
+  async createUser(user): Promise<any> {
+    try{
       const data = {first_name: user.firstName, last_name: user.lastName, email: user.email};
-      
-      apiService.post("users", {user: data}).then( () => {
-        resolve();
-      }).catch(error => {
-        
-        if (error.status === 422) {
-          const messages = error.data;
-          error.errorMessages = {
-            firstName: messages.first_name ? messages.first_name[0] : null ,
-            lastName: messages.last_name ? messages.last_name[0] : null ,
-            email: messages.email ? messages.email[0] : null ,
-          };
-        }
-        
-        reject(error);
-      });
-    });
-
+      await apiService.post("users", {user: data})  
+    }catch(error){
+      if (error.status === 422) {
+        const messages = error.data;
+        error.errorMessages = {
+          firstName: messages.first_name ? messages.first_name[0] : null ,
+          lastName: messages.last_name ? messages.last_name[0] : null ,
+          email: messages.email ? messages.email[0] : null ,
+        };
+      }
+      throw(error);
+    }
   }
 
   recoverPassword(email): Promise<any>{
