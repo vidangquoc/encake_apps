@@ -1,10 +1,11 @@
-import React, {useState, useCallback, useContext} from 'react';
+import React, {useState, useCallback, useContext, useEffect} from 'react';
 import {View, Text} from 'react-native';
 import {Button} from 'react-native-elements';
 import {functionCallerService} from '../../../services/function-caller.service';
 import {AppText} from '../../common/app-text';
 import {registerStyle as style} from './register-style';
 import {AppInput} from '../../form/app-input';
+import {logService as logger} from '../../../services/log.service';
 //import {Dimensions, PixelRatio} from 'react-native';
 
 interface Props{
@@ -26,11 +27,18 @@ const RegisterScreen: React.FC<Props> = ({
   onLoginButtonClick
 }) => {
 
+  logger.log("RENDER: RegisterScreen")
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
   });
+
+  const [errors, setErrors] = useState(errorMessages)
+  useEffect(() => {
+    setErrors(() => { return errorMessages; })
+  }, [errorMessages]);
 
   const call = functionCallerService.setCallerName('register-screen');
   
@@ -42,6 +50,7 @@ const RegisterScreen: React.FC<Props> = ({
     setFormData((s) => {
       return {...s, [inputName]: inputValue }
     });
+    setErrors((e) => { return {...e, [inputName]: null} })
   }, [])
 
   function handleLoginButtonClick(){
@@ -49,22 +58,6 @@ const RegisterScreen: React.FC<Props> = ({
       registeredEmail: registeredEmail
     })
   }
-
-  const errors = errorMessages || {};
-
-
-  /*
-  const {height, width} = Dimensions.get('screen');
-
-  return (
-    <View style={{width: 350, height: 300, backgroundColor: 'red'}}>
-      <AppText>Register Screen Is  Here OK</AppText>
-      <AppText> Width: {width}, height: {height}</AppText>
-      <AppText>Pixel Ratio {PixelRatio.get()}</AppText>
-      <AppInput />
-    </View>
-  );
-*/
 
   function RegisterSuccessfully()
   {

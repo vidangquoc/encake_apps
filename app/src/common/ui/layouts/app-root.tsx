@@ -9,7 +9,7 @@ import {Toast} from './toast';
 
 export const AppRoot: React.FC = observer( ({children}) => {
 
-  logger.log("Render App Root");
+  logger.log("RENDER: AppRoot");
 
   const ctl = useContext(appRootController);
 
@@ -19,18 +19,11 @@ export const AppRoot: React.FC = observer( ({children}) => {
   });
 
   useEffect(()=>{
-    eventManager.bindGlobal('OPEN_TOAST', ctl.openToast);
-    eventManager.bindGlobal('HANDLE_AJAX_ERROR', ctl.handleAjaxError);
-    eventManager.bindGlobal('LOG_ERROR', ctl.logError);
     eventManager.bindGlobal('RELOAD', () => { history.go(0) });
-
     return () => {
-      eventManager.unbindGlobal('CLOSE_TOAST');
-      eventManager.unbindGlobal('HANDLE_AJAX_ERROR');
-      eventManager.unbindGlobal('LOG_ERROR');
       eventManager.unbindGlobal('RELOAD');
     }
-  });
+  }, [history]);
 
   return (
     <SafeAreaView style={{flex: 1}}>
