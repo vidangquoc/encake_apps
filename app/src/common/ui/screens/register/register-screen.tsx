@@ -1,12 +1,11 @@
-import React, {useState, useCallback, useContext, useEffect} from 'react';
-import {View, Text} from 'react-native';
+import React, {useState, useCallback, useEffect} from 'react';
+import {View} from 'react-native';
 import {Button} from 'react-native-elements';
 import {functionCallerService} from '../../../services/function-caller.service';
-import {AppText} from '../../common/app-text';
+import {TextNormal} from '../../common/texts';
 import {registerStyle as style} from './register-style';
 import {AppInput} from '../../form/app-input';
 import {logService as logger} from '../../../services/log.service';
-//import {Dimensions, PixelRatio} from 'react-native';
 
 interface Props{
   isRegisteredSuccessfully: boolean;
@@ -63,9 +62,9 @@ const RegisterScreen: React.FC<Props> = ({
   {
     return(
       <View style={style.successNotification }>
-        <Text style={style.successNotificationText} >
+        <TextNormal style={style.successNotificationText} >
           Thông tin tài khoản đã được gửi đến email của bạn.
-        </Text>
+        </TextNormal>
         <View>
           <Button onPress={handleLoginButtonClick} title="Đăng Nhập" />
         </View>

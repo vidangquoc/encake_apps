@@ -2,7 +2,7 @@ require('../ui-stories/test.story');
 require('./decorators.story');
 require('../ui-stories/layouts/logged-layout.story');
 require('./common/app-loader.story');
-require('./common/app-text.story');
+require('./common/texts.story');
 require('./layouts/app-root.story');
 require('./layouts/app-error-boundary.story');
 //require('./common/common.story');

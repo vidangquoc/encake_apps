@@ -32,7 +32,6 @@ class RegisterScreenController{
   @action handleLoginButtonClick = ({registeredEmail}) => {
     console.log(registeredEmail);
   }
-
 }
 
 export const registerScreenController = createContext(new RegisterScreenController());  
