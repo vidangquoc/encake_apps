@@ -2,10 +2,12 @@ import React, {useState, useCallback, useEffect} from 'react';
 import {View} from 'react-native';
 import {Button} from 'react-native-elements';
 import {functionCallerService} from '../../../services/function-caller.service';
-import {TextNormal} from '../../common/texts';
+import {TextNormal} from '../../common/app-texts';
 import {registerStyle as style} from './register-style';
-import {AppInput} from '../../form/app-input';
+import {AppInput} from '../../common/app-input';
+import {ButtonNormal} from '../../common/app-buttons';
 import {logService as logger} from '../../../services/log.service';
+import {formStyle} from '../../styles/form';
 
 interface Props{
   isRegisteredSuccessfully: boolean;
@@ -66,7 +68,7 @@ const RegisterScreen: React.FC<Props> = ({
           Thông tin tài khoản đã được gửi đến email của bạn.
         </TextNormal>
         <View>
-          <Button onPress={handleLoginButtonClick} title="Đăng Nhập" />
+          <ButtonNormal onPress={handleLoginButtonClick} title="Đăng Nhập" />
         </View>
       </View>
     )
@@ -76,7 +78,7 @@ const RegisterScreen: React.FC<Props> = ({
     return(
       <View>
 
-        <View style={[style.namePartContainer, style.formPart]}>
+        <View style={[formStyle.group]}>
           <View style={style.namePart}>
             <AppInput 
               label='Họ' 
@@ -95,7 +97,7 @@ const RegisterScreen: React.FC<Props> = ({
           </View>
         </View>
 
-        <View style={style.formPart}>
+        <View style={formStyle.group}>
           <AppInput 
               label='Email'
               errorMessage = {errors.email} 
@@ -105,15 +107,14 @@ const RegisterScreen: React.FC<Props> = ({
           />
         </View>
 
-        <View style={[style.formPart]} >
-          <View style={style.buttonContainer}>
-            <Button 
+        <View style={[formStyle.group, formStyle.leftPadding]} >
+            <ButtonNormal 
               title='Đăng Kí'
               onPress={handleSubmit}
               disabled={isRegistering}
               loading={isRegistering}
+              buttonStyle={{width: 100}}
             />
-          </View>
         </View>
       </View>
     );

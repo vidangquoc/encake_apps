@@ -1,7 +1,7 @@
 import React, {useRef, useState} from 'react';
 import { storiesOf } from '@storybook/react';
 import {View, Button} from 'react-native';
-import {AppInput} from '../../common/ui/form/app-input';
+import {AppInput} from '../../common/ui/common/app-input';
 import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Form.AppInput', module)

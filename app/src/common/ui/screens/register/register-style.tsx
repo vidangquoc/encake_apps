@@ -9,13 +9,7 @@ export const registerStyle = StyleSheet.create({
   successNotificationText: {
     padding: 10,
   },
-  formPart: {
-    paddingTop: 15,
-  },
-  namePartContainer: {
-    display: "flex",
-    flexDirection: 'row',
-  },
+  
   namePart: {
     flex: 1
   },
