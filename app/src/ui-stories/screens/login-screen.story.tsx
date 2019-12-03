@@ -4,27 +4,28 @@ import { action } from '@storybook/addon-actions';
 import {AnonymousLayoutDecorator} from '../decorators/decorators.deco';
 import {LoginScreen} from '../../common/ui/screens/login/login-screen';
 
-const initProps = ()=> {
-  return{
+function initProps(){
+  return {
+    errorMessage: '',
+    isLogging: false,
+    initialEmail: '',
+    onSubmit: action('Submit'),
+    onRegisterButtonClick: action('Register Button Clicked'),
+    onForgotPasswordButtonClick: action('Forgot Password Button Click')
   }
-}
+};
 
-storiesOf('Screens.Login', module)
+storiesOf('Screens.LoginScreen', module)
 .addDecorator(story => AnonymousLayoutDecorator(story))
 .add('Default', () => {
-  return <LoginScreen {...initProps()} />
+  return <LoginScreen {...initProps()} errorMessage='' />
 })
-.add('With error messages', () => {
-  const errorMessages = {
-    firstName: 'Hãy nhập tên',
-    lastName: 'Hãy nhập họ',
-    email: 'Hãy nhập email'
-  }
-  return <LoginScreen {...initProps()} errorMessages={errorMessages} />
+.add('With Error Message  ', () => {
+  return <LoginScreen {...initProps()} errorMessage='Invalid email or password' />
 })
-.add('Registering', () => {
-  return <LoginScreen {...initProps()} isRegistering={true} />
+.add('With Initial Email ', () => {
+  return <LoginScreen {...initProps()} initialEmail = "email@example.com" />
 })
-.add('Registered Successfully', () => {
-  return <LoginScreen {...initProps()} isRegisteredSuccessfully={true} registeredEmail='dangquocvi@gmail.com' />
-})
+.add('Logging In', () => {
+  return <LoginScreen {...initProps()} isLogging={true} />
+});

@@ -4,6 +4,7 @@ export const formStyle = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     paddingTop: 15,
+    alignItems: 'center'
   },
   leftPadding: {
     paddingLeft: 10,

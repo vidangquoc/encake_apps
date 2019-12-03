@@ -1,5 +1,6 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import {Text as NativeText, TextProps} from 'react-native';
+import {ThemeContext} from 'react-native-elements';
 
 interface AppTextProps extends TextProps{
   fontSize?: number;
@@ -7,21 +8,10 @@ interface AppTextProps extends TextProps{
 }
 
 export const AppText: React.FC<AppTextProps> = ({fontSize, style, children, ...otherProps}) => {
+  const fontSizeStyle = fontSize ? {fontSize: fontSize} : {};
   
-  const fontSizeInPixel = fontSize;
-  const fontSizeStyle = fontSize ? {fontSize: fontSizeInPixel} : {};
-  let textStyle: any = fontSizeStyle;
-  
-  if(style){
-    if(Array.isArray(style)){
-      textStyle = style.push(fontSizeStyle)
-    }else{
-      textStyle = [style, fontSizeStyle]
-    }
-  }
-
   return (
-    <NativeText style={textStyle} {...otherProps} >
+    <NativeText style={[style, fontSizeStyle]} {...otherProps} >
       {children}
     </NativeText>
   );
@@ -69,4 +59,13 @@ export const TextSmall3: React.FC<TextProps> = ({children, ...otherProps}) => {
 
 export const TextSmall4: React.FC<TextProps> = ({children, ...otherProps}) => {
   return <AppText fontSize={9} {...otherProps}>{children}</AppText>
+}
+
+export const TextError: React.FC<AppTextProps> = ({fontSize, style, children, ...otherProps}) => {
+  const {theme} = useContext(ThemeContext);
+  return (
+    <AppText fontSize={fontSize || 14} style={[style, {color: theme.colors['error']}]} {...otherProps}>
+      {children}
+    </AppText>
+  );
 }

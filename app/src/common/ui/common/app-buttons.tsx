@@ -9,18 +9,8 @@ interface AppButtonProps extends ButtonProps{
 
 export const AppButton: React.FC<AppButtonProps> = ({height, title, buttonStyle, ...otherProps}) => {
   const heightStyle = height ? {height: height} : {};
-  let newButtonStyle: any = heightStyle;
-  
-  if(buttonStyle){
-    if(Array.isArray(buttonStyle)){
-      newButtonStyle = buttonStyle.push(heightStyle)
-    }else{
-      newButtonStyle = [buttonStyle, heightStyle]
-    }
-  }
-
   return (
-    <Button  {...otherProps} title={title} buttonStyle={newButtonStyle} />
+    <Button  {...otherProps} title={title} buttonStyle={[buttonStyle, heightStyle]} />
   );
 }
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
-import {TextNormal, TextBig, TextBig1, TextBig2, TextBig3, TextBig4, TextSmall, TextSmall1, TextSmall2, TextSmall3, TextSmall4 } from '../../common/ui/common/app-texts';
+import {TextNormal, TextBig, TextBig1, TextBig2, TextBig3, TextBig4, TextSmall, TextSmall1, TextSmall2, TextSmall3, TextSmall4, TextError } from '../../common/ui/common/app-texts';
 import {View} from 'react-native';
 
 storiesOf('Common', module)
@@ -18,6 +18,7 @@ storiesOf('Common', module)
       <TextSmall2>Small2</TextSmall2>
       <TextSmall3>Small3</TextSmall3>
       <TextSmall4>Small4</TextSmall4>
+      <TextError>This is an error message</TextError>
     </View>
   )
 });

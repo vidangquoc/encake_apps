@@ -7,7 +7,7 @@ import {registerStyle as style} from './register-style';
 import {AppInput} from '../../common/app-input';
 import {ButtonNormal} from '../../common/app-buttons';
 import {logService as logger} from '../../../services/log.service';
-import {formStyle} from '../../styles/form';
+import {formStyle} from '../../styles/form.style';
 
 interface Props{
   isRegisteredSuccessfully: boolean;
