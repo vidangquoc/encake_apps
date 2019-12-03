@@ -1,19 +1,19 @@
 import React, {useContext} from 'react';
 import {observer} from 'mobx-react-lite';
-//import {registerScreenController} from '../../../controllers/register-screen.ctl';
+import {loginScreenController} from '../../../controllers/login.screen.ctl';
 import {LoginScreen} from './login.screen';
 
 const LoginScreenHoc: React.FC = observer(({}) => {
-  //const ctl = useContext(registerScreenController);
+  const ctl = useContext(loginScreenController);
 
   return (
     <LoginScreen
-      isLogging={false} 
-      errorMessage={''} 
-      initialEmail={''}
-      onSubmit={() => {}}
-      onRegisterButtonClick={() => {}} 
-      onForgotPasswordButtonClick={() => {}}
+      isLogging={ctl.isLogging} 
+      errorMessage={ctl.errorMessage} 
+      initialEmail={ctl.initialEmail}
+      onSubmit={ctl.handleSubmit}
+      onRegisterButtonClick={ctl.handleRegisterButtonClick} 
+      onForgotPasswordButtonClick={ctl.handleForgotPasswordButtonClick}
     />
   );
 })

@@ -9,7 +9,7 @@ import {LoginScreenHoc} from './ui/screens/login/login.screen.hoc';
 const App = () => {
 
   return (
-    <Router>
+    <Router basename='app'>
       <AppRoot>
         <Route path="/register" component={RegisterScreenHoc} />
         <Route path="/login" component={LoginScreenHoc} />

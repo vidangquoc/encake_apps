@@ -13,6 +13,10 @@ export const AppRoot: React.FC = observer( ({children}) => {
 
   const ctl = useContext(appRootController);
 
+  const goTo = (path, pushState = {}) => {
+    history.push(path, pushState);
+  }
+
   const history = useHistory();
   useEffect(() => {
     history.listen(ctl.closeToast);
@@ -20,8 +24,13 @@ export const AppRoot: React.FC = observer( ({children}) => {
 
   useEffect(()=>{
     eventManager.bindGlobal('RELOAD', () => { history.go(0) });
+    eventManager.bindGlobal('GO_TO', ({path, state = {}}) => {
+      history.push(path, state);
+    });
+
     return () => {
       eventManager.unbindGlobal('RELOAD');
+      eventManager.unbindGlobal('GO_TO');
     }
   }, [history]);
 

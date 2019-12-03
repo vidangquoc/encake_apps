@@ -4,18 +4,24 @@ import {User} from '../../models/user';
 
 export class AuthService{
 
-  logIn(credentials){
-    return new Promise((resolve, reject)=> {
-      apiService.post('sessions', {user: credentials}).then((response: any) => {
-        authDataService.setCurrentUser(this.userFromJson(response.data))
-        resolve()    
-      }).catch(error => {
-        reject(error);
-      });
-    });
+  async logIn(credentials){
+    try{
+      const response: any = await apiService.post('sessions', {user: credentials});
+      authDataService.setCurrentUser(this.userFromJson(response.data));
+    }catch(error){
+      if(error.status === 422){
+        error.message = error.data.message;
+      }
+      throw(error);
+    }
   }
 
-  logOut(){
+  async logOut(){
+    //await this.findCurrentUser();
+    authDataService.unsetCurrentUser(); 
+  }
+
+  logOut_Old(){
     return new Promise((resolve, reject) => {
       this.findCurrentUser().then( user => {
         authDataService.unsetCurrentUser();
