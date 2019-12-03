@@ -2,7 +2,7 @@ import React, {useEffect, useState, Fragment} from 'react';
 import {View, Text} from 'react-native';
 import {ButtonNormal, ButtonSmall} from '../../common/app-buttons';
 import {functionCallerService} from '../../../services/function-caller.service';
-import {TextNormal} from '../../common/app-texts';
+import {TextError} from '../../common/app-texts';
 import {AppInput} from '../../common/app-input';
 import {logService as logger} from '../../../services/log.service';
 import {formStyle} from '../../styles/form.style';
@@ -31,11 +31,17 @@ const LoginScreen: React.FC<Props> = ({
     email: '',
     password: ''
   });
+  const [error, setError] = useState('')
 
-  const [error, setError] = useState(errorMessage)
+  //Update states from props
   useEffect(() => {
     setError(() => { return errorMessage; })
   }, [errorMessage]);
+  
+  useEffect(() => {
+    setFormData((data) => { return {...data, email: initialEmail} })
+  }, [initialEmail]);
+  //
 
   const call = functionCallerService.setCallerName('login-ui');
 
@@ -63,6 +69,7 @@ const LoginScreen: React.FC<Props> = ({
       <View style={formStyle.group} >
         <AppInput 
           label='Email'
+          defaultValue={initialEmail}
           value={formData.email} 
           onChangeText={(val) => {handleInputChange('email', val)}} 
           keyboardType='email-address'
@@ -81,9 +88,9 @@ const LoginScreen: React.FC<Props> = ({
       <Fragment>
         {errorMessage &&
           <View style={[formStyle.group, formStyle.leftPadding]} >
-            <TextNormal>
-              {errorMessage}
-            </TextNormal>
+            <TextError>
+              {error}
+            </TextError>
           </View>
         }
       </Fragment>
@@ -95,6 +102,7 @@ const LoginScreen: React.FC<Props> = ({
             onPress={handleSubmit}
             disabled={isLogging}
             loading={isLogging}
+            style={{minWidth: 110}}
           />
         </Text>
         <Text style={{paddingLeft: 20}}>
