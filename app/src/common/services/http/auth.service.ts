@@ -17,7 +17,6 @@ export class AuthService{
   }
 
   logOut(){
-    //await this.findCurrentUser();
     authDataService.unsetCurrentUser(); 
   }
 
