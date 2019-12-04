@@ -16,7 +16,7 @@ export class AuthService{
     }
   }
 
-  async logOut(){
+  logOut(){
     //await this.findCurrentUser();
     authDataService.unsetCurrentUser(); 
   }
@@ -32,24 +32,20 @@ export class AuthService{
     });
   }
 
-  findCurrentUser(){
-    return new Promise((resolve, reject) => {
-      if(authDataService.currentUser){
-        resolve(authDataService.currentUser);
-      }else if(authDataService.currentUserFromLocalStorage){
-        const user = authDataService.currentUserFromLocalStorage;
-        const credentials = {user_id: user.id, auth_token: user.authToken};
-        apiService.post('sessions/authenticate_by_token', {user: credentials}).then( (response: any) => {
-          const user = this.userFromJson(response.data);
-          authDataService.setCurrentUser(user);
-          resolve(user)    
-        }).catch(error => {
-          reject(error);
-        });
-      }else{
-        resolve(null)
-      }
-    });
+  async findCurrentUser(){
+
+    if(authDataService.currentUser){
+      return authDataService.currentUser;
+    }else if(authDataService.currentUserFromLocalStorage){
+      let user = authDataService.currentUserFromLocalStorage;
+      const credentials = {user_id: user.id, auth_token: user.authToken};
+      const response: any = await apiService.post('sessions/authenticate_by_token', {user: credentials});
+      user = this.userFromJson(response.data);
+      authDataService.setCurrentUser(user);
+      return user;
+    }else{
+      return null;
+    }
   }
 
   async requestAnonymousToken(){
@@ -71,6 +67,7 @@ export class AuthService{
 
   private userFromJson(json: any): User{
     const user = new User();
+    user.id = json.id;
     user.firstName = json.first_name;
     user.lastName = json.last_name;
     user.authToken = json.auth_token;

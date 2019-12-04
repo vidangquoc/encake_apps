@@ -5,10 +5,10 @@ import {AppLoader} from '../../ui/common/app-loader';
 import {AppErrorBoundary} from '../../ui/layouts/app-error-boundary';
 
 interface LoggedLayoutProps{
-  onIconPress?: (path: string) => void;
-  onLogout?: () => void;
   isLoggingOut: boolean;
   isAuthenticating: boolean;
+  onIconPress?: (path: string) => void;
+  onLogout?: () => void;
 }
 
 export const LoggedLayout: React.FC<LoggedLayoutProps> = ({onIconPress, onLogout, isLoggingOut, isAuthenticating, children}) => {

@@ -1,7 +1,6 @@
-/*
 import React from 'react';
 import {Route} from 'react-router-dom';
-import {LoggedLayoutHoc} from '../../logic/'
+import {LoggedLayoutHoc} from './logged-layout.hoc'
 
 function LoggedRoute(props){
   const {component: Component, ...rest} = props;
@@ -16,4 +15,3 @@ function LoggedRoute(props){
 }
 
 export{LoggedRoute}
-*/

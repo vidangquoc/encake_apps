@@ -4,7 +4,7 @@ import {AnonymousLayout} from './anonymous-layout';
 import {authService} from '../../services/http/auth.service';
 import {eventManager} from '../../services/event-manager';
 
-const AnonymousLayoutHoc: React.FC = observer(({children}) => {
+const AnonymousLayoutHoc: React.FC = ({children}) => {
 
   useEffect(()=>{
     authService.requestAnonymousToken()
@@ -18,6 +18,6 @@ const AnonymousLayoutHoc: React.FC = observer(({children}) => {
       {children}
     </AnonymousLayout>
   );
-})
+}
 
 export {AnonymousLayoutHoc}
