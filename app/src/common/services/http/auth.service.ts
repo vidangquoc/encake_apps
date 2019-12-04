@@ -52,25 +52,21 @@ export class AuthService{
     });
   }
 
-  requestAnonymousToken(){
-    return new Promise((resolve, reject)=> {
-      if(authDataService.currentUser){
-        resolve("Active User");
+  async requestAnonymousToken(){
+    if(authDataService.currentUser || authDataService.currentUserFromLocalStorage){
+      authDataService.unsetCurrentAnonymousToken();
+      return "Active User";
+    }else{
+      const anonymousToken = authDataService.currentAnonymousToken || authDataService.currentAnonymousTokenFromLocalStorage;
+      if(anonymousToken){
+        authDataService.setCurrentAnonymousToken(anonymousToken);
+        return anonymousToken;
       }else{
-        const anonymousToken = authDataService.currentAnonymousToken || authDataService.currentAnonymousTokenFromLocalStorage;
-        if(anonymousToken){
-          authDataService.setCurrentAnonymousToken(anonymousToken);
-          resolve(anonymousToken)
-        }else{
-          apiService.post('sessions/create_anonymous').then((response: any) => {
-            authDataService.setCurrentAnonymousToken(response.data.auth_token);
-            resolve(response.data.auth_token);
-          }).catch(error => {
-            reject(error);
-          });
-        }
-      }  
-    });
+        const response: any = await apiService.post('sessions/create_anonymous');
+        authDataService.setCurrentAnonymousToken(response.data.auth_token);
+        return response.data.auth_token;
+      }
+    }  
   }
 
   private userFromJson(json: any): User{

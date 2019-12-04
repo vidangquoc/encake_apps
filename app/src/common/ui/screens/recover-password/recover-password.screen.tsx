@@ -6,6 +6,7 @@ import {AppInput} from '../../common/app-input';
 import {View} from 'react-native';
 import {formStyle} from '../../styles/form.style';
 import {recoverPasswordStyle as style} from './recover-password.style';
+import {logService as logger} from '../../../services/log.service';
 
 interface Props{
   isRecovering: boolean;
@@ -26,6 +27,8 @@ const RecoverPasswordScreen: React.FC<Props> = ({
   onSubmit,
   onLoginButtonClick
 }) => {
+
+  logger.log("RENDER: RecoverPasswordScreen")
     
   const call = functionCallerService.setCallerName('recover-password-ui');
   const [email, setEmail] = useState('');

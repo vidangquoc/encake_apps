@@ -13,26 +13,29 @@ export const AppRoot: React.FC = observer( ({children}) => {
 
   const ctl = useContext(appRootController);
 
-  const goTo = (path, pushState = {}) => {
-    history.push(path, pushState);
-  }
-
   const history = useHistory();
   useEffect(() => {
     history.listen(ctl.closeToast);
   });
 
   useEffect(()=>{
+    
+    eventManager.bindGlobal('OPEN_TOAST', ctl.openToast);
+    eventManager.bindGlobal('HANDLE_AJAX_ERROR', ctl.handleAjaxError);
+    eventManager.bindGlobal('LOG_ERROR', ctl.logError);
     eventManager.bindGlobal('RELOAD', () => { history.go(0) });
     eventManager.bindGlobal('GO_TO', ({path, state = {}}) => {
       history.push(path, state);
     });
 
     return () => {
+      eventManager.unbindGlobal('OPEN_TOAST');
+      eventManager.unbindGlobal('HANDLE_AJAX_ERROR');
+      eventManager.unbindGlobal('LOG_ERROR');
       eventManager.unbindGlobal('RELOAD');
       eventManager.unbindGlobal('GO_TO');
     }
-  }, [history]);
+  }, [ctl, history]);
 
   return (
     <SafeAreaView style={{flex: 1}}>

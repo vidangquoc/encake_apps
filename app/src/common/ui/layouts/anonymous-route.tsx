@@ -1,9 +1,6 @@
-export const ABC = 1;
-
-/*
-import React from 'react';
+import React, {useContext} from 'react';
 import {Route} from 'react-router-dom';
-import {AnonymousLayoutHoc} from '../../logic/'
+import {AnonymousLayoutHoc} from './anonymous-layout.hoc';
 
 function AnonymousRoute(props){
   const {component: Component, ...rest} = props;
@@ -18,4 +15,3 @@ function AnonymousRoute(props){
 }
 
 export{AnonymousRoute}
-*/

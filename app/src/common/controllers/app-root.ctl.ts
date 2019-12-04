@@ -9,12 +9,6 @@ class AppRootController{
   @observable toastDuration = 0;
   @observable toastColor = 'primary';
 
-  constructor(){
-    eventManager.bindGlobal('OPEN_TOAST', this.openToast);
-    eventManager.bindGlobal('HANDLE_AJAX_ERROR', this.handleAjaxError);
-    eventManager.bindGlobal('LOG_ERROR', this.logError);
-  }
-  
   @action openToast = ({message = '', duration = 0, color = 'primary'}) => {
     this.toastMessage = message;
     this.isToastOpen = true;
