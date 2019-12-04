@@ -1,8 +1,8 @@
 import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
-import {AnonymousLayoutDecorator} from './decorators/decorators.deco';
-import {RecoverPassword} from '../ui';
+import {AnonymousLayoutDecorator} from '../decorators/decorators.deco';
+import {RecoverPasswordScreen} from '../../common/ui/screens/recover-password/recover-password.screen';
 
 const initProps = function()
 {
@@ -18,20 +18,20 @@ const initProps = function()
   }
 };
 
-storiesOf('RecoverPassword', module)
+storiesOf('Screens.RecoverPassword', module)
 .addDecorator(story => AnonymousLayoutDecorator(story))
 .add('Default', () => {
-  return <RecoverPassword {...initProps()} />
+  return <RecoverPasswordScreen {...initProps()} />
 })
 .add('Init Email', () => {
-  return <RecoverPassword {...initProps()} initialEmail = 'example@email.com' />
+  return <RecoverPasswordScreen {...initProps()} initialEmail = 'example@email.com' />
 })
 .add('Error Message', () => {
-  return <RecoverPassword {...initProps()} errorMessage="Hãy nhập email" />
+  return <RecoverPasswordScreen {...initProps()} errorMessage="Hãy nhập email" />
 })
 .add('Recovering', () => {
-  return <RecoverPassword {...initProps()} isRecovering={true} />
+  return <RecoverPasswordScreen {...initProps()} isRecovering={true} />
 })
 .add('Password sent', () => {
-  return <RecoverPassword {...initProps()} isPasswordSent={true} recoveredEmail='recovered@email.com' />
+  return <RecoverPasswordScreen {...initProps()} isPasswordSent={true} recoveredEmail='recovered@email.com' />
 });

@@ -22,7 +22,7 @@ require('./form/app-input.story');
 //require('./sandbox/howler.story');
 require('./screens/register-screen.story');
 require('./screens/login-screen.story');
-//require('./recover-password.story');
+require('./screens/recover-password-screen.story');
 //require('./profile.story');
 //require('./point-form.story');
 //require('./add-point.story');
