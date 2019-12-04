@@ -2,6 +2,7 @@ import {observable, action} from 'mobx';
 import {createContext} from 'react';
 import {userHttpService} from '../services/http/user.service';
 import {eventManager} from '../services/event-manager';
+import {User} from '../models/user';
 
 class RegisterScreenController{
   @observable isRegisteredSuccessfully = false;
@@ -15,7 +16,7 @@ class RegisterScreenController{
     this.errorMessages = {};
 
     try{
-      await userHttpService.createUser(formData);
+      await userHttpService.createUser(formData as User);
       this.isRegistering = false;
       this.isRegisteredSuccessfully = true; 
       this.registeredEmail = formData.email;
@@ -30,7 +31,7 @@ class RegisterScreenController{
   }
 
   @action handleLoginButtonClick = ({registeredEmail}) => {
-    console.log(registeredEmail);
+    eventManager.emitGlobal('GO_TO',{path: '/login', state: {initialEmail: registeredEmail}});
   }
 }
 

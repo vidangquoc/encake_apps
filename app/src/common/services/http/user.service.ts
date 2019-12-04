@@ -3,7 +3,7 @@ import {User} from '../../models/user';
 
 class UserHttpService{
 
-  async createUser(user): Promise<any> {
+  async createUser(user: User){
     try{
       const data = {first_name: user.firstName, last_name: user.lastName, email: user.email};
       await apiService.post("users", {user: data})  
@@ -20,22 +20,15 @@ class UserHttpService{
     }
   }
 
-  recoverPassword(email): Promise<any>{
-
-    return new Promise( (resolve, reject) => {
-
-      apiService.put("users/recover_password", {email: email} ).then( () => {
-        resolve();
-      }).catch(error => {
-        
-        if (error.status === 422) {
-          error.errorMessage = error.data.message;
-        }
-        
-        reject(error);
-      });
-    });
-
+  async recoverPassword(email: string){
+    try{
+      await apiService.put("users/recover_password", {email: email} ); 
+    }catch(error){
+      if (error.status === 422) {
+        error.message = error.data.message;
+      }
+      throw(error);
+    }
   }
 
   addPointToBag(pointId): Promise<any>{

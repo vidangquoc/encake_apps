@@ -69,7 +69,6 @@ const LoginScreen: React.FC<Props> = ({
       <View style={formStyle.group} >
         <AppInput 
           label='Email'
-          defaultValue={initialEmail}
           value={formData.email} 
           onChangeText={(val) => {handleInputChange('email', val)}} 
           keyboardType='email-address'
