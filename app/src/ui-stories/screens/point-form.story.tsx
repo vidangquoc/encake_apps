@@ -1,13 +1,14 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import {action} from '@storybook/addon-actions';
-import {LoggedLayoutDecorator, AnonymousLayoutDecorator} from '../decorators/decorators.deco';
+import {LoggedLayoutDecorator} from '../decorators/decorators.deco';
 import {PointForm} from '../../common/ui/screens/add-point/point-form';
 import {interpret} from '../test-data/point.data';
+import {Point} from '../../common/models/point';
 
 const initProps = () => {
   return {
-    point: {},
+    point: {} as Point,
     errorMessages: {},
     successMessage: '',
     pointTypes: {
@@ -18,22 +19,22 @@ const initProps = () => {
     isEditing: false,
     isReady:true,
     reset: false,
-    onChange: (point) => {console.log(point)},
+    onChange: action('Change'),
   }
 };
 
 storiesOf('Screens.PointForm', module)
 .addDecorator(LoggedLayoutDecorator)
 .add('Empty Point', () => {
-  return <PointForm {...initProps()} point={{}} />
+  return <PointForm {...initProps()} point={{} as Point} />
 })
 .add('With Errors', () => {
   const errorMessages = {
     content: 'Hay nhap noi dung',
     pointType: 'Hay chon tu loai',
     meaning: 'Hay nhap nghia tieng Viet',
-    mainExampleContent: 'Hay nhap vi du',
-    mainExampleMeaning: 'Hay nhap nghia vi du',
+    'mainExample.content': 'Hay nhap vi',
+    'mainExample.meaning': 'Hay nhap nghia vi du',
   }
   return <PointForm {...initProps()} errorMessages={errorMessages} />
 })

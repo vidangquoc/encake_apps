@@ -22,55 +22,56 @@ let questionId = 1;
 
 const buildPoint = (params) => 
 {
-  return new Point({
-    id: pointId++,
-    content: params.content,
-    pronunciation: params.pronunciation,
-    splitContent: params.splitContent,
-    pointType: params.pointType,
-    meaning: params.meaning,
-    meaningInEnglish: params.meaningInEnglish,
+  const point = new Point();
+  point.id = pointId ++ ;
+  point.content = params.content;
+  point.pronunciation = params.pronunciation;
+  point.splitContent = params.splitContent;
+  point.pointType = params.pointType;
+  point.meaning = params.meaning;
+  point.meaningInEnglish = params.meaningInEnglish;
+  point.sound = new Sound();
+  point.sound.id = soundId++;
+  point.sound.url = params.soundUrl;
+
+  point.reviewedSkill = params.reviewedSkill,
+  point.images = images,
+  point.mainExample = new Example({
+    id: exampleId++,
+    content: params.exampleContent,
+    meaning: params.exampleMeaning,
     sound:new Sound({
       id: soundId++, 
-      url: params.soundUrl,
+      url: params.exampleSoundUrl,
     }),
-    reviewedSkill: params.reviewedSkill,
-    images: images,
-    mainExample: new Example({
-      id: exampleId++,
-      content: params.exampleContent,
-      meaning: params.exampleMeaning,
-      sound:new Sound({
-        id: soundId++, 
-        url: params.exampleSoundUrl,
+  }),
+
+  point.question = new Question({
+    id: questionId++,
+    questionType: params.questionType,
+    content: params.question,
+    answer: params.answer,
+    rightAnswerId: params.rightAnswerId,
+    answers: [
+      new Answer({
+        id: 1,
+        content: params.answers[0],
       }),
-    }),
-    question: new Question({
-      id: questionId++,
-      questionType: params.questionType,
-      content: params.question,
-      answer: params.answer,
-      rightAnswerId: params.rightAnswerId,
-      answers: [
-        new Answer({
-          id: 1,
-          content: params.answers[0],
-        }),
-        new Answer({
-            id: 2,
-          content: params.answers[1],
-        }),
-        new Answer({
-          id: 3,
-          content: params.answers[2],
-        })
-      ]
-    })
-  });
+      new Answer({
+          id: 2,
+        content: params.answers[1],
+      }),
+      new Answer({
+        id: 3,
+        content: params.answers[2],
+      })
+    ]
+  })
+
 };
 
-let changeReviewedSkillOfPoints = (points, reviewedSkill, grammarQuestionType) => {
-  for( let point of points ){
+const changeReviewedSkillOfPoints = (points, reviewedSkill, grammarQuestionType) => {
+  for( const point of points ){
     if( !reviewedSkill && point.originalReviewedSkill ){
       point.reviewedSkill = point.originalReviewedSkill;
     }else{
@@ -225,7 +226,7 @@ const pointTypes = {
   adv: 'Gioi Tu',
 }
 
-let points = [interpret, expression, grammar_choosing, grammar_filling_in, grammar_filling_in_right_form, sentence_dictate, sentence_listen_and_repeat];
+const points = [interpret, expression, grammar_choosing, grammar_filling_in, grammar_filling_in_right_form, sentence_dictate, sentence_listen_and_repeat];
 
 export default interpret;
 

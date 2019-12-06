@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {ScrollView, View} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
 import {PointForm} from './point-form';
@@ -8,38 +8,37 @@ import {ButtonNormal} from '../../common/app-buttons';
 import {formStyle} from '../../styles/form.style';
 
 interface AddPointProps{
-  errorMessages?: any;
-  pointTypes?: any;
-  isReady?: boolean;
-  isSubmitting?: boolean;
-  onSubmit?: (point: Point) => void;
-  //onBackButtonClick?: () => void;
+  point: Point;
+  errorMessages: any;
+  pointTypes: any;
+  isReady: boolean;
+  isSubmitting: boolean;
+  onSubmit: (point: Point) => void;
 }
 
-const AddPoint: React.FC<AddPointProps> = ({
-  errorMessages = {}, 
-  pointTypes = {}, 
+const AddPointScreen: React.FC<AddPointProps> = ({
+  point,
+  errorMessages, 
+  pointTypes, 
   isReady, 
   isSubmitting, 
-  onSubmit, 
-  //onBackButtonClick
+  onSubmit,
 }) => {
   
   const call = functionCallerService.setCallerName('add-point-ui');
-  const [point, setPoint] = useState({} as Point)
-  
-  /*
-  function handleBackButtonClick(){
-    call('back-button-click', onBackButtonClick);
-  }
-  */
+  const [ownPoint, setOwnPoint] = useState(point);
+
+  //Update states on props
+  useEffect( () => {
+    setOwnPoint(point);
+  }, [point]);
 
   function handleSubmit(){
-    call('submit', onSubmit, point);
+    call('submit', onSubmit, ownPoint);
   }
 
   function handlePointChange(newPoint: Point){
-    setPoint(newPoint);
+    setOwnPoint(newPoint);
   }
 
   if( !isReady ){
@@ -49,7 +48,7 @@ const AddPoint: React.FC<AddPointProps> = ({
   return (
     <ScrollView>
       <PointForm 
-        point={point}
+        point={ownPoint}
         errorMessages = {errorMessages}
         pointTypes = {pointTypes}
         onChange = {handlePointChange}
@@ -67,4 +66,4 @@ const AddPoint: React.FC<AddPointProps> = ({
   );
 }
 
-export {AddPoint};
+export {AddPointScreen};

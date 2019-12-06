@@ -159,8 +159,8 @@ class PointHttpService {
       content: responseMessages.content ? responseMessages.content[0] : null,
       meaning: responseMessages.meaning ? responseMessages.meaning[0] : null,
       pointType: responseMessages.point_type ? responseMessages.point_type[0] : null,
-      mainExampleContent: responseMessages['main_example.content'] ? responseMessages['main_example.content'][0] : null,
-      mainExampleMeaning: responseMessages['main_example.meaning'] ? responseMessages['main_example.meaning'][0] : null,
+      'mainExample.content': responseMessages['main_example.content'] ? responseMessages['main_example.content'][0] : null,
+      'mainExample.meaning': responseMessages['main_example.meaning'] ? responseMessages['main_example.meaning'][0] : null, 
     };
   }
 

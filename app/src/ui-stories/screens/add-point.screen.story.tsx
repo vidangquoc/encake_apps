@@ -2,9 +2,11 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {LoggedLayoutDecorator} from '../decorators/decorators.deco';
-import {AddPoint} from '../../common/ui/screens/add-point/add-point.screen';
+import {AddPointScreen} from '../../common/ui/screens/add-point/add-point.screen';
+import {Point} from '../../common/models/point';
 
 const props = {
+  point: new Point(),
   errorMessages: {},
   successMessage: '',
   pointTypes: {
@@ -20,21 +22,21 @@ const props = {
 storiesOf('Screens.AddPoint', module)
 .addDecorator(story => LoggedLayoutDecorator(story))
 .add('Default', () => {
-  return <AddPoint {...props} />
+  return <AddPointScreen {...props} />
 })
 .add('With Errors', () => {
   const errorMessages = {
     content: 'Hay nhap noi dung',
     pointType: 'Hay chon tu loai',
     meaning: 'Hay nhap nghia tieng Viet',
-    mainExampleContent: 'Hay nhap vi du',
-    mainExampleMeaning: 'Hay nhap nghia vi du',
+    'mainExample.content': 'Hay nhap vi du',
+    'mainExample.meaning': 'Hay nhap nghia vi du',
   }
-  return <AddPoint {...props} errorMessages={errorMessages} />
+  return <AddPointScreen {...props} errorMessages={errorMessages} />
 })
 .add('Loading', () => {
-  return <AddPoint {...props} isReady={false} />
+  return <AddPointScreen {...props} isReady={false} />
 })
 .add('Submitting', () => {
-  return <AddPoint {...props} isSubmitting={true} />
+  return <AddPointScreen {...props} isSubmitting={true} />
 })

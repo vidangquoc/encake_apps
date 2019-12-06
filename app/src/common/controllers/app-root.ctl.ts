@@ -9,7 +9,7 @@ class AppRootController{
   @observable toastDuration = 0;
   @observable toastColor = 'primary';
 
-  @action openToast = ({message = '', duration = 0, color = 'primary'}) => {
+  @action openToast = ({message = '', duration = 3000, color = 'primary'}) => {
     this.toastMessage = message;
     this.isToastOpen = true;
     this.toastDuration = duration;

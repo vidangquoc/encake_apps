@@ -7,35 +7,38 @@ import {Point} from '../../../models/point';
 import {Example} from '../../../models/example';
 
 interface Props{
-  point?: Point;
-  pointTypes?: any;
-  errorMessages?: any;
-  onChange?: (point: any) => void;
+  point: Point;
+  pointTypes: any;
+  errorMessages: any;
+  onChange: (point: any) => void;
 }
 
-const PointForm: React.FC<Props> =({point = {} as Point, pointTypes={}, errorMessages = {}, onChange }) => {
+const PointForm: React.FC<Props> =({point, pointTypes, errorMessages, onChange }) => {
 
-  const [formData, setFormData] = useState(point);
+  const [ownPoint, setOwnPoint] = useState(point);
+  const [errors, setErrors] = useState(errorMessages);
 
   //Update states from props
   useEffect(() => {
-    setFormData(point);
+    setOwnPoint(point);
   }, [point]);
-
+  useEffect(() => {
+    setErrors(errorMessages);
+  }, [errorMessages]);
+  //
   function handleInputChange(inputName: string, inputValue: string){
-    const newFormData = {...formData, [inputName]: inputValue} as Point;
-    setFormData(newFormData);
+    const newFormData = {...ownPoint, [inputName]: inputValue} as Point;
     onChange(newFormData);
+    setErrors({...errors, [inputName]: null})
   }
 
   function handleExampleChange(inputName: string, inputValue: string){
-    const example = {...(formData.mainExample || {}),[inputName]: inputValue}
-    const newFormData = {...formData, mainExample: example} as Point;
-    setFormData(newFormData);
+    const example = {...(ownPoint.mainExample || {}),[inputName]: inputValue}
+    const newFormData = {...ownPoint, mainExample: example} as Point;
     onChange(newFormData);
+    setErrors({...errors, ['mainExample.'+inputName]: null})
   }
 
-  const errors = errorMessages;
   const example = point.mainExample || {} as Example;
   
   return (
@@ -44,14 +47,14 @@ const PointForm: React.FC<Props> =({point = {} as Point, pointTypes={}, errorMes
         <AppInput
           requiredLabel="Từ"
           errorMessage={errors.content} 
-          value={formData.content} 
+          value={ownPoint.content} 
           onChangeText={(val) => {handleInputChange('content', val)}} 
         />        
       </View>
       <View style={[formStyle.group]} >
         <AppInput 
           label="Tách Từ" 
-          value={formData.splitContent} 
+          value={ownPoint.splitContent} 
           onChangeText={(val) => {handleInputChange('splitContent', val)}} 
         />
       </View>
@@ -60,7 +63,7 @@ const PointForm: React.FC<Props> =({point = {} as Point, pointTypes={}, errorMes
           requiredLabel="Từ Loại"
           blankItemLabel = " "
           errorMessage = {errors.pointType}
-          selectedValue={formData.pointType}
+          selectedValue={ownPoint.pointType}
           options={pointTypes}
           onValueChange={(val) => { {handleInputChange('pointType', val)} }} 
         />
@@ -68,7 +71,7 @@ const PointForm: React.FC<Props> =({point = {} as Point, pointTypes={}, errorMes
       <View style={[formStyle.group]} >
         <AppInput 
           label="Phiên Âm" 
-          value={formData.pronunciation} 
+          value={ownPoint.pronunciation} 
           onChangeText={(val) => {handleInputChange('pronunciation', val)}} 
         />
       </View>
@@ -76,14 +79,14 @@ const PointForm: React.FC<Props> =({point = {} as Point, pointTypes={}, errorMes
         <AppInput 
           requiredLabel="Nghĩa Tiếng Việt"
           errorMessage = {errors.meaning}
-          value={formData.meaning} 
+          value={ownPoint.meaning} 
           onChangeText={(val) => {handleInputChange('meaning', val)}} 
         />
       </View>
       <View style={[formStyle.group]} >
         <AppInput 
           requiredLabel="Ví Dụ" 
-          errorMessage = {errors.mainExampleContent}
+          errorMessage = {errors['mainExample.content']}
           value={example.content} 
           onChangeText={(val) => {handleExampleChange('content', val)}} 
         />
@@ -91,7 +94,7 @@ const PointForm: React.FC<Props> =({point = {} as Point, pointTypes={}, errorMes
       <View style={[formStyle.group]} >
         <AppInput 
           requiredLabel="Dịch Ví Dụ" 
-          errorMessage = {errors.mainExampleMeaning}
+          errorMessage = {errors['mainExample.meaning']}
           value={example.meaning} 
           onChangeText={(val) => {handleExampleChange('meaning', val)}} 
         />

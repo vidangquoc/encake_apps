@@ -86,7 +86,7 @@ class ApiService{
       'API-VERSION': Constants.apiVersion,
     });
 
-    const user = authDataService.currentUser;
+    const user = authDataService.currentUser || authDataService.currentUserFromLocalStorage;
     const anonymousToken = authDataService.currentAnonymousToken;
 
     if(user) {

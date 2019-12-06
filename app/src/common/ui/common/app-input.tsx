@@ -16,7 +16,7 @@ export const AppInput: React.FC<AppInputProps> = forwardRef(({errorMessage, labe
   value = value || '';
 
   return (
-    <Input ref={ref} {...otherProps} errorMessage={errorMessage} label={label} />
+    <Input ref={ref} {...otherProps} errorMessage={errorMessage} label={label} value={value} />
   );
 })
 
