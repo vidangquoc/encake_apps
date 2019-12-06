@@ -9,15 +9,18 @@ import doctor_example_sound from './sounds/doctor_example.mp3';
 import kick_example_sound from './sounds/kick_example.mp3';
 import love_example_sound from './sounds/love_example.mp3';
 import hate_example_sound from './sounds/hate_example.mp3';
-import { Point, Example, Question, Answer, Sound  } from '../../logic/models';
-
+import {Point} from '../../common/models/point';
+import {Example} from '../../common/models/example';
+import {Question} from '../../common/models/question';
+import {Answer} from '../../common/models/answer';
+import {Sound} from '../../common/models/sound';
 
 let pointId = 1;
 let soundId = 1;
 let exampleId = 1;
 let questionId = 1;
 
-let buildPoint = (params) => 
+const buildPoint = (params) => 
 {
   return new Point({
     id: pointId++,
@@ -86,7 +89,7 @@ let changeReviewedSkillOfPoints = (points, reviewedSkill, grammarQuestionType) =
   }
 }
 
-let interpretParams = {
+const interpretParams = {
   content: 'elephant',
   pronunciation: 'ˈel.ɪ.fənt',
   splitContent: 'e.le.phant',
@@ -105,9 +108,9 @@ let interpretParams = {
   rightAnswerId: 2,
 }
 
-let interpret = buildPoint(interpretParams);
+const interpret = buildPoint(interpretParams);
 
-let expression = buildPoint({
+const expression = buildPoint({
   content: "To pull someone's leg",
   pronunciation: '',
   splitContent: '',
@@ -125,7 +128,7 @@ let expression = buildPoint({
   rightAnswerId: 1,
 });
 
-let grammar_choosing = buildPoint({
+const grammar_choosing = buildPoint({
   content: 'doctor',
   pronunciation: 'dɔktə',
   splitContent: 'doc.tor',
@@ -143,7 +146,7 @@ let grammar_choosing = buildPoint({
   rightAnswerId: 3,
 });
 
-let grammar_filling_in = buildPoint({
+const grammar_filling_in = buildPoint({
   content: 'doctor',
   pronunciation: 'dɔktə',
   splitContent: 'doc.tor',
@@ -161,7 +164,7 @@ let grammar_filling_in = buildPoint({
   rightAnswerId: 3,
 });
 
-let grammar_filling_in_right_form = buildPoint({
+const grammar_filling_in_right_form = buildPoint({
   content: 'kick',
   pronunciation: 'kik',
   splitContent: 'kick',
@@ -179,7 +182,7 @@ let grammar_filling_in_right_form = buildPoint({
   rightAnswerId: 1,
 });
 
-let sentence_dictate = buildPoint({
+const sentence_dictate = buildPoint({
   content: 'love',
   pronunciation: 'lʌv',
   splitContent: 'lo.ve',
@@ -197,7 +200,7 @@ let sentence_dictate = buildPoint({
   rightAnswerId: 2,
 });
 
-let sentence_listen_and_repeat = buildPoint({
+const sentence_listen_and_repeat = buildPoint({
   content: 'hate',
   pronunciation: 'heit',
   splitContent: 'ha.te',
@@ -215,7 +218,7 @@ let sentence_listen_and_repeat = buildPoint({
   rightAnswerId: 3,
 });
 
-let pointTypes = {
+const pointTypes = {
   n: 'Danh Tu',
   v: 'Dong Tu',
   adj: 'Tinh Tu',

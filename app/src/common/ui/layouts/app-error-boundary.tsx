@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, {useContext, Fragment} from 'react';
 import {View, Text} from 'react-native';
 import {StyleSheet} from 'react-native';
 import {Icon, Button} from 'react-native-elements';
@@ -22,7 +22,8 @@ class AppErrorBoundary extends React.Component{
 
   render(){
     if(!this.state.hasError){
-      return this.props.children || <span></span>;
+      return <Fragment>{this.props.children}</Fragment>
+      //return this.props.children || <span></span>;
     }
     //const call = functionCaller.setCallerName('error-boundary');
     return (

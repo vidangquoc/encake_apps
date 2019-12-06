@@ -1,12 +1,18 @@
 import {StyleSheet} from 'react-native';
 export const formStyle = StyleSheet.create({
   group: {
-    flex: 1,
+    display: 'flex',
     flexDirection: 'row',
+    width: '100%',
     paddingTop: 15,
-    alignItems: 'center'
   },
   leftPadding: {
     paddingLeft: 10,
+  },
+  horizontalPadding: {
+    paddingHorizontal: 10,
+  },
+  rightPadding: {
+    paddingRight: 10,
   }
 })

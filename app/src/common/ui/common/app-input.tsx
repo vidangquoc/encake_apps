@@ -1,18 +1,32 @@
 import React, {forwardRef, RefObject} from 'react';
+import {StyleSheet} from 'react-native';
 import {Input, InputProps} from 'react-native-elements';
-import {TextNormal} from './app-texts';
+import {TextBig} from './app-texts';
 
 interface AppInputProps extends InputProps{
   ref?: RefObject<Input>;
   errorMessage?: any;
+  requiredLabel?: string;
+  value?: string;
 }
 
-const AppInput: React.FC<AppInputProps> = forwardRef((props, ref: RefObject<Input>) => {
-  let errorMessage = props.errorMessage;
-  errorMessage = errorMessage ? <TextNormal>{errorMessage}</TextNormal> : null;
+export const AppInput: React.FC<AppInputProps> = forwardRef(({errorMessage, label, requiredLabel, value, ...otherProps}, ref: RefObject<Input>) => {
+  //errorMessage = errorMessage ? <TextError>{errorMessage}</TextError> : null;
+  label = !requiredLabel ? label : (<RequiredLabel label={requiredLabel} />);
+  value = value || '';
+
   return (
-    <Input ref={ref} {...props} errorMessage={errorMessage} />
+    <Input ref={ref} {...otherProps} errorMessage={errorMessage} label={label} />
   );
 })
 
-export {AppInput}
+const RequiredLabel = ({label}) => {
+  return <TextBig style={style.label} >{label}<TextBig style={{color: 'red'}}>*</TextBig></TextBig>
+}
+
+const style = StyleSheet.create({
+  label: {
+    color: "#86939e", 
+    fontWeight: 'bold'
+  }
+})

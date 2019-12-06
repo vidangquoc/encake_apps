@@ -57,7 +57,6 @@ const HeaderItem: React.FC<HeaderItemProps> = ({onPress, iconName, iconType, ext
 const style = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection: 'column',
   },
   mainContent: {
     flex: 1,

@@ -1,11 +1,11 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import {action} from '@storybook/addon-actions';
-import {AppColLoggedLayoutDecorator} from './decorators/decorators.deco';
-import {PointForm} from '../ui';
-import {interpret} from './test-data/point.data';
+import {LoggedLayoutDecorator, AnonymousLayoutDecorator} from '../decorators/decorators.deco';
+import {PointForm} from '../../common/ui/screens/add-point/point-form';
+import {interpret} from '../test-data/point.data';
 
-let initProps = () => {
+const initProps = () => {
   return {
     point: {},
     errorMessages: {},
@@ -18,13 +18,12 @@ let initProps = () => {
     isEditing: false,
     isReady:true,
     reset: false,
-    onSubmit: action('submit'),
-    onInputChange: action('input change')
+    onChange: (point) => {console.log(point)},
   }
 };
 
-storiesOf('PointForm', module)
-.addDecorator(story => AppColLoggedLayoutDecorator(story))
+storiesOf('Screens.PointForm', module)
+.addDecorator(LoggedLayoutDecorator)
 .add('Empty Point', () => {
   return <PointForm {...initProps()} point={{}} />
 })

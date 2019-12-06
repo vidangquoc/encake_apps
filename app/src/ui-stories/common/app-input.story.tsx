@@ -4,26 +4,24 @@ import {View, Button} from 'react-native';
 import {AppInput} from '../../common/ui/common/app-input';
 import {AppRootDecorator} from '../decorators/decorators.deco';
 
-storiesOf('Form.AppInput', module)
+storiesOf('Common.AppInput', module)
 .addDecorator(AppRootDecorator)
-.add('Default Value', DefaultValue)
+.add('Required Label', Required)
 .add('Reference', Reference)
 .add('OnChange', OnChange)
 ;
 
-function DefaultValue(props){
-  const [defaultValue, setDefaultValue] = useState("1000");
+function Required(){
   return (
     <View>
       <View style={{marginBottom: 10}} >
-        <AppInput defaultValue={defaultValue} label={"Current Default: " + defaultValue} />
+        <AppInput requiredLabel={"Required "} />
       </View>
-      <Button onPress={()=>{ setDefaultValue(  (Math.random()*10000).toFixed() )}} title="Change Default" />
     </View>
   );
 }
 
-function Reference(props){
+function Reference(){
   const inputRef = useRef();
 
   function shake(){
@@ -39,7 +37,7 @@ function Reference(props){
   );
 }
 
-function OnChange(props){
+function OnChange(){
   const [value, setValue] = useState('Change Me');
   const inputRef = useRef();
 
