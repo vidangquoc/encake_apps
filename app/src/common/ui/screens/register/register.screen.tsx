@@ -3,7 +3,7 @@ import {View} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
 import {TextNormal} from '../../common/app-texts';
 import {formStyle} from '../../styles/form.style';
-import {registerStyle as style} from './register-style';
+import {registerStyle as style} from './register.style';
 import {AppInput} from '../../common/app-input';
 import {ButtonNormal} from '../../common/app-buttons';
 import {logService as logger} from '../../../services/log.service';

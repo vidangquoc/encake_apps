@@ -2,7 +2,7 @@ import React from 'react';
 import {storiesOf} from '@storybook/react';
 import {action} from '@storybook/addon-actions';
 import {LoggedLayoutDecorator} from '../decorators/decorators.deco';
-import {AddPoint} from '../../common/ui/screens/add-point/add-point';
+import {AddPoint} from '../../common/ui/screens/add-point/add-point.screen';
 
 const props = {
   errorMessages: {},
