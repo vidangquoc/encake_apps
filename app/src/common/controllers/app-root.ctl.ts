@@ -21,24 +21,28 @@ class AppRootController{
     this.toastMessage = '';
   }
 
-  @action handleAjaxError = ({error, duration}) => {
+  @action handleAjaxError = ({error, duration = 3000}) => {
     
-    duration = (duration === 0 ? 0 : (parseInt(duration) || 5000));
     let message = '';
-    
-    if(error.isNetworkError()){
-      message = 'Lỗi kết nối mạng';
-    }else if(error.isTimeout()){
-      message = 'Không nối được với máy chủ';
-    }else if(error.isUnauthorized()){
-      message = error.data.message;
+    if(error.constructor.name === 'AjaxErrorResponse'){
+      if(error.isNetworkError()){
+        message = 'Lỗi kết nối mạng';
+      }else if(error.isTimeout()){
+        message = 'Không nối được với máy chủ';
+      }else if(error.isUnauthorized()){
+        message = error.data.message;
+      }else{
+        message = 'Lỗi máy chủ';
+      }
     }else{
-      message = 'Lỗi máy chủ';
+      message = 'Lỗi không xác định';
+      this.logError({error})
     }
     this.openToast({message, duration, color: 'error'});
+
   }
 
-  logError = ({error, info}) => {
+  logError = ({error, info = {}}) => {
     console.log(error);
     console.log(info);
   }

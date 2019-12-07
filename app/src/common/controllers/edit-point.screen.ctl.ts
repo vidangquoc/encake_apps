@@ -28,7 +28,7 @@ class EditPointScreenController{
 
     pointHttpService.updatePoint(point.id, point).then( (responseMessage) => {
       this.isSubmitting = false;
-      eventManager.emitGlobal('OPEN_TOAST',{message: responseMessage, color: 'success', duration: 3000})
+      eventManager.emitGlobal('OPEN_TOAST',{message: responseMessage, color: 'success'})
     }).catch( error => {
       this.isSubmitting = false;
       if (error.status === 422) {

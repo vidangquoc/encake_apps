@@ -7,68 +7,56 @@ import {AjaxSuccessResponse} from '../../classes/ajax-success-response';
 
 class ApiService{
 
-  post(path, data = {}, config = {}){
-
+  post = async (path: string, data: any = {}, config: any = {}): Promise<AjaxSuccessResponse> => {
     this._addHeaders(config);
-
-    return new Promise((resolve, reject)=> {
-      
-      axios.post(this._absUrl(path), data, config).then(response => {
-        resolve(this._buildAjaxSuccessResponse(response));
-      }).catch(error => {
-        reject(this._buildAjaxErrorResponse(error));
-      });
-
-    });
-
+    try{
+      const response: any = await axios.post(this._absUrl(path), data, config);
+      return this._buildAjaxSuccessResponse(response);
+    }catch(error){
+      if(typeof error.toJSON === 'function'){ // ajax error
+        throw this._buildAjaxErrorResponse(error)
+      }
+      throw error;
+    }
   }
 
-  put(path, data = {}, config = {}){
-
+  put = async (path: string, data: any = {}, config: any = {}): Promise<AjaxSuccessResponse> => {
     this._addHeaders(config);
-    
-    return new Promise((resolve, reject)=> {
-      
-      axios.put(this._absUrl(path), data, config).then(response => {
-        resolve(this._buildAjaxSuccessResponse(response));
-      }).catch(error => {
-        reject(this._buildAjaxErrorResponse(error));
-      });
-
-    });
-
+    try{
+      const response: any = await axios.put(this._absUrl(path), data, config);
+      return this._buildAjaxSuccessResponse(response);
+    }catch(error){
+      if(typeof error.toJSON === 'function'){ // ajax error
+        throw this._buildAjaxErrorResponse(error)
+      }
+      throw error;
+    }
   }
 
-  get(path, config = {}){
-    
+  get = async (path: string, config: any = {}): Promise<AjaxSuccessResponse> => {
     this._addHeaders(config);
-
-    return new Promise((resolve, reject)=> {
-      
-      axios.get( this._absUrl(path), config).then(response => {
-        resolve(this._buildAjaxSuccessResponse(response));
-      }).catch(error => {
-        reject(this._buildAjaxErrorResponse(error));
-      });
-
-    });
-
+    try{
+      const response: any = await axios.get( this._absUrl(path), config);
+      return this._buildAjaxSuccessResponse(response);
+    }catch(error){
+      if(typeof error.toJSON === 'function'){ // ajax error
+        throw this._buildAjaxErrorResponse(error)
+      }
+      throw error;
+    }
   }
   
-  delete(path, config = {}){
-    
+  delete = async (path: string, config: any = {}): Promise<AjaxSuccessResponse> =>{
     this._addHeaders(config);
-
-    return new Promise((resolve, reject)=> {
-      
-      axios.delete( this._absUrl(path), config).then(response => {
-        resolve(this._buildAjaxSuccessResponse(response));
-      }).catch(error => {
-        reject(this._buildAjaxErrorResponse(error));
-      });
-
-    });
-
+    try{
+      const response: any = await axios.delete( this._absUrl(path), config);
+      return this._buildAjaxSuccessResponse(response);
+    }catch(error){
+      if(typeof error.toJSON === 'function'){ // ajax error
+        throw this._buildAjaxErrorResponse(error)
+      }
+      throw error;
+    }
   }
 
   _addHeaders(config){

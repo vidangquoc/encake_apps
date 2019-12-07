@@ -3,6 +3,8 @@ import {Point} from '../../models/point';
 
 class PointHttpService {
 
+  pointTypes: any;
+
   search(key: string, numberOfItems: number, page: number): Promise<Point[]> {
 
     key = key.trim();
@@ -58,53 +60,37 @@ class PointHttpService {
 
   }
 
-  async getPoint(pointId: number): Promise<Point>{
+  getPoint = async (pointId: number): Promise<Point> => {
     const response: any = await apiService.get("points/" + pointId + "/edit");
-    return  Point.fromApiJson(response.data);
- }
-
-  createPoint(point): Promise<string> {
-
-    const postedPoint = this._postedDataFromFormData(point);
-
-    return new Promise((resolve, reject) => {
-
-      apiService.post('points', {
-        point: postedPoint
-      }).then(function (response: any) {
-        resolve(response.data.message);
-      }).catch(error => {
-
-        if (error.status === 422) {
-          error.errorMessages = this._errorMessagesFromResponse(error.data);
-        }
-
-        reject(error);
-      });
-    });
+    return Point.fromApiJson(response.data);
   }
 
-  updatePoint(pointId, point): Promise<string> {
-
-    const postedPoint = this._postedDataFromFormData(point);
-
-    return new Promise((resolve, reject) => {
-
-      apiService.put('points/' + pointId, {
-        point: postedPoint
-      }).then(function (response: any) {
-        resolve(response.data.message);
-      }).catch(error => {
-
-        if (error.status === 422) {
-          error.errorMessages = this._errorMessagesFromResponse(error.data);
-        }
-
-        reject(error);
+  createPoint = async (point): Promise<string> => {
+    try{
+      const response: any = await apiService.post('points', {
+        point: this._postedDataFromFormData(point)
       });
+      return response.data.message;
+    }catch(error){
+      if (error.status === 422) {
+        error.errorMessages = this._errorMessagesFromResponse(error.data);
+      }
+      throw error;
+    }
+  }
 
-    });
-
+  updatePoint = async (pointId: number, point: Point): Promise<string> => {
+    try{
+      const response: any = await apiService.put('points/' + pointId, {
+        point: this._postedDataFromFormData(point)
+      });
+      return response.data.message;
+    }catch(error){
+      if (error.status === 422) {
+        error.errorMessages = this._errorMessagesFromResponse(error.data);
+      }
+      throw error;
+    }
   }
 
   deletePoint(pointId): Promise<any> {
@@ -118,15 +104,13 @@ class PointHttpService {
       });
 
     });
-
   }
 
-  getTypes(): Promise<any> {
-    return new Promise((resolve, reject) => {
-      apiService.get('points/types').then((response: any) => {
-        resolve(response.data);
-      });
-    });
+  getTypes = async (): Promise<any> => {
+    if(!this.pointTypes){
+      this.pointTypes = ((await apiService.get('points/types')) as any).data;
+    }
+    return this.pointTypes;
   }
 
   _postedDataFromFormData(point){
