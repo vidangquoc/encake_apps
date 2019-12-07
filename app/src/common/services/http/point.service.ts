@@ -58,19 +58,10 @@ class PointHttpService {
 
   }
 
-  getPoint(pointId: number): Promise<Point>{
-
-    return new Promise((resolve, reject) => {
-
-      apiService.get("points/" + pointId + "/edit").then((response: any) => {
-
-        resolve(Point.fromApiJson(response.data));
-
-      }).catch(error => {
-        reject(error);
-      });
-    });
-  }
+  async getPoint(pointId: number): Promise<Point>{
+    const response: any = await apiService.get("points/" + pointId + "/edit");
+    return  Point.fromApiJson(response.data);
+ }
 
   createPoint(point): Promise<string> {
 

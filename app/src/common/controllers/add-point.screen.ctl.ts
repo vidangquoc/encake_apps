@@ -1,4 +1,4 @@
-import {observable, action, decorate} from 'mobx';
+import {observable, action} from 'mobx';
 import {createContext} from 'react';
 import {pointHttpService} from '../services/http/point.service';
 import {Point} from '../../common/models/point';

@@ -15,6 +15,7 @@ class Example{
     example.id = json.id;
     example.pointId = json.point_id;
     example.content = json.content;
+    example.meaning = json.meaning;
     example.sound = Sound.fromApiJson(json.sound);
     return example;
   }
