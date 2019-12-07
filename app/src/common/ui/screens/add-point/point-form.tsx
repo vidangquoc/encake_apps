@@ -1,22 +1,30 @@
 import React, {useState, useEffect} from 'react';
-import {View} from 'react-native';
+import {functionCallerService} from '../../../services/function-caller.service';
+import {View, ScrollView} from 'react-native';
 import {AppInput} from '../../common/app-input';
+import {AppLoader} from '../../common/app-loader';
+import {ButtonNormal} from '../../common/app-buttons';
 import {AppPicker} from '../../common/app-picker';
 import {formStyle} from '../../styles/form.style';
 import {Point} from '../../../models/point';
 import {Example} from '../../../models/example';
 
 interface Props{
+  mode: string;
   point: Point;
   pointTypes: any;
   errorMessages: any;
-  onChange: (point: any) => void;
+  isReady: boolean;
+  isSubmitting: boolean;
+  //onChange: (point: Point) => void;
+  onSubmit: (point: Point) => void;
 }
 
-const PointForm: React.FC<Props> =({point, pointTypes, errorMessages, onChange }) => {
+const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isReady, isSubmitting, onSubmit}) => {
 
   const [ownPoint, setOwnPoint] = useState(point);
   const [errors, setErrors] = useState(errorMessages);
+  const call = functionCallerService.setCallerName(mode == 'edit' ? 'edit-point-ui' : 'add-point-ui');
 
   //Update states from props
   useEffect(() => {
@@ -28,21 +36,29 @@ const PointForm: React.FC<Props> =({point, pointTypes, errorMessages, onChange }
   //
   function handleInputChange(inputName: string, inputValue: string){
     const newFormData = {...ownPoint, [inputName]: inputValue} as Point;
-    onChange(newFormData);
+    setOwnPoint(newFormData);
     setErrors({...errors, [inputName]: null})
   }
 
   function handleExampleChange(inputName: string, inputValue: string){
     const example = {...(ownPoint.mainExample || {}),[inputName]: inputValue}
     const newFormData = {...ownPoint, mainExample: example} as Point;
-    onChange(newFormData);
+    setOwnPoint(newFormData);
     setErrors({...errors, ['mainExample.'+inputName]: null})
   }
 
-  const example = point.mainExample || {} as Example;
+  function handleSubmit(){
+    call('submit', onSubmit, ownPoint);
+  }
+
+  const example = ownPoint.mainExample || {} as Example;
   
+  if( !isReady ){
+    return <AppLoader />;
+  }
+
   return (
-    <View>
+    <ScrollView>
       <View style={[formStyle.group]}>
         <AppInput
           requiredLabel="Từ"
@@ -99,7 +115,16 @@ const PointForm: React.FC<Props> =({point, pointTypes, errorMessages, onChange }
           onChangeText={(val) => {handleExampleChange('meaning', val)}} 
         />
       </View>
-    </View>
+      <View style={[formStyle.group, formStyle.leftPadding]} >
+        <ButtonNormal 
+          title={mode == 'edit' ? 'Cập Nhật' : 'Thêm'}
+          onPress={handleSubmit}
+          disabled={isSubmitting}
+          loading={isSubmitting}
+          buttonStyle={{minWidth: 100}}
+        />
+      </View>
+    </ScrollView>
   );
 }
 

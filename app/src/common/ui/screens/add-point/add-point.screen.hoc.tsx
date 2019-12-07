@@ -1,7 +1,7 @@
 import React, {useContext, useEffect} from 'react';
 import {observer} from 'mobx-react-lite';
 import {addPointScreenController} from '../../../controllers/add-point.screen.ctl';
-import {AddPointScreen} from './add-point.screen';
+import {PointForm} from './point-form';
 
 const AddPointScreenHoc: React.FC = observer(({}) => {
   const ctl = useContext(addPointScreenController);
@@ -11,7 +11,8 @@ const AddPointScreenHoc: React.FC = observer(({}) => {
   }, [ctl]);
 
   return (
-    <AddPointScreen
+    <PointForm
+      mode='add'
       point = {ctl.point}
       errorMessages = {ctl.errorMessages} 
       pointTypes = {ctl.pointTypes}

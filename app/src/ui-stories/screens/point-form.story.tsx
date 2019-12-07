@@ -6,27 +6,25 @@ import {PointForm} from '../../common/ui/screens/add-point/point-form';
 import {interpret} from '../test-data/point.data';
 import {Point} from '../../common/models/point';
 
-const initProps = () => {
-  return {
-    point: {} as Point,
-    errorMessages: {},
-    successMessage: '',
-    pointTypes: {
-      n: 'Danh Tu',
-      v: 'Dong Tu',
-      adj: 'Tinh Tu',
-    },
-    isEditing: false,
-    isReady:true,
-    reset: false,
-    onChange: action('Change'),
-  }
+const props = {
+  mode: 'add',
+  point: {} as Point,
+  errorMessages: {},
+  successMessage: '',
+  isSubmitting: false,
+  pointTypes: {
+    n: 'Danh Tu',
+    v: 'Dong Tu',
+    adj: 'Tinh Tu',
+  },
+  isReady:true,
+  onSubmit: action('Submit')
 };
 
 storiesOf('Screens.PointForm', module)
 .addDecorator(LoggedLayoutDecorator)
-.add('Empty Point', () => {
-  return <PointForm {...initProps()} point={{} as Point} />
+.add('Add Point', () => {
+  return <PointForm {...props} point={{} as Point} />
 })
 .add('With Errors', () => {
   const errorMessages = {
@@ -36,8 +34,11 @@ storiesOf('Screens.PointForm', module)
     'mainExample.content': 'Hay nhap vi',
     'mainExample.meaning': 'Hay nhap nghia vi du',
   }
-  return <PointForm {...initProps()} errorMessages={errorMessages} />
+  return <PointForm {...props} errorMessages={errorMessages} />
 })
-.add('With Point', () => {
-  return <PointForm {...initProps()} point={interpret} />
+.add('Edit Point', () => {
+  return <PointForm {...props} point={interpret} mode='edit' />
+})
+.add('Not Ready', () => {
+  return <PointForm {...props} point={interpret} isReady={false} />
 })
