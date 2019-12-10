@@ -1,5 +1,6 @@
 import React, {useContext, useState} from 'react';
-import {storiesOf} from '@storybook/react';
+//import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../StoriesOf';
 import {Button, TextInput} from 'react-native';
 
 import {AppRoot} from '../../common/ui/layouts/app-root';

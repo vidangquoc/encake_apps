@@ -1,15 +1,17 @@
 import React, {useState} from 'react';
-import {storiesOf} from '@storybook/react';
-import {Button} from 'react-native';
+import {storiesOf} from '../StoriesOf';
+import {Button, View, Text} from 'react-native';
 import {AppErrorBoundary} from '../../common/ui/layouts/app-error-boundary';
 import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Layout', module)
 .addDecorator(AppRootDecorator)
-.add('App Error Boundary', () => <AppErrorBoundaryTest/>)
+.add('App Error Boundary', () => {
+  return <AppErrorBoundaryTest/>
+})
 ;
 
-function AppErrorBoundaryTest(){
+const AppErrorBoundaryTest = () => {
   
   const [showErroneousComponent, setErroneousComponent] = useState(false);
 
@@ -20,13 +22,13 @@ function AppErrorBoundaryTest(){
   const AnErrorComponent=()=>{
     throw new Error("A test error!");
   }
-
+  
   return (
     <AppErrorBoundary>
-      <div style={{padding: '2em'}}>
+      <View style={{padding: 2}}>
         <Button onPress={throwError} title="Throw Error" />
         {showErroneousComponent && <AnErrorComponent/> }
-      </div>
+      </View>
     </AppErrorBoundary>
   );
 }

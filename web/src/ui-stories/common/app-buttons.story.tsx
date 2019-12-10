@@ -1,38 +1,40 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../StoriesOf';
 import {ButtonNormal, ButtonBig, ButtonBigger, ButtonSmall, ButtonSmaller } from '../../common/ui/common/app-buttons';
-import {View, Text} from 'react-native';
+import {View} from 'react-native';
 import {Button} from 'react-native-elements';
 import {StyleSheet} from 'react-native';
 
 const style = StyleSheet.create({
-  c: {
-    paddingTop: 2
+  buttonContainer: {
+    paddingTop: 2,
+    flexDirection: 'row', 
+    alignSelf: 'flex-start'
   }
 })
 
 storiesOf('Common', module)
 .add('Buttons', () => {
   return (
-    <View style={{display: 'flex', flexDirection: 'column'}}>
-      <Text style={style.c} >
+    <View>
+      <View style={style.buttonContainer} >
         <Button title="Button Native" />
-      </Text>
-      <Text style={style.c} >
+      </View>
+      <View style={style.buttonContainer} >
         <ButtonNormal title="Button Normal" />
-      </Text>
-      <Text style={style.c} >
+      </View>
+      <View style={style.buttonContainer} >
         <ButtonBig title="Button Big" />
-      </Text>
-      <Text style={style.c} >
+      </View>
+      <View style={style.buttonContainer} >
         <ButtonBigger title="Button Bigger" />
-      </Text>
-      <Text style={style.c} >
+      </View>
+      <View style={style.buttonContainer} >
         <ButtonSmall title="Button Small" />
-      </Text>
-      <Text style={style.c} >
+      </View>
+      <View style={style.buttonContainer} >
         <ButtonSmaller title="Button Smaller" />
-      </Text>
+      </View>
     </View>
   )
 })

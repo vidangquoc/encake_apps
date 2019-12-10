@@ -1,5 +1,6 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+//import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../StoriesOf';
 import {TextNormal, TextBig, TextBig1, TextBig2, TextBig3, TextBig4, TextSmall, TextSmall1, TextSmall2, TextSmall3, TextSmall4, TextError } from '../../common/ui/common/app-texts';
 import {View} from 'react-native';
 
