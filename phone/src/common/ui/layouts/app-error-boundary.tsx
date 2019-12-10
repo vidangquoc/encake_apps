@@ -1,11 +1,8 @@
-import React, {useContext, Fragment} from 'react';
-import {View, Text} from 'react-native';
-import {StyleSheet} from 'react-native';
-import {Icon, Button} from 'react-native-elements';
-import {useHistory} from 'react-router';
-//import {AppRootController} from '../../controllers';
-import {functionCallerService as caller} from '../../services/function-caller.service';
-//import {eventManager, functionCaller} from '../../common';
+import React, {Fragment} from 'react';
+import {View, Text, StyleSheet} from 'react-native';
+import {ButtonNormal} from '../common/app-buttons';
+import {functionCallerService as functionCaller} from '../../services/function-caller.service';
+import {eventManager} from '../../services/event-manager';
 
 class AppErrorBoundary extends React.Component{
 
@@ -15,6 +12,7 @@ class AppErrorBoundary extends React.Component{
 
   componentDidCatch(error, info) {
     //TODO: log error
+    eventManager.emitGlobal('LOG_ERROR', {error, info});
     this.setState({hasError: true});
   }
 
@@ -38,14 +36,8 @@ class AppErrorBoundary extends React.Component{
 }
 
 const ReloadButton = ({onPress}) => {
-  const call = caller.setCallerName('error-boundary');
-
-  const history = useHistory();
-  const reload = () => {
-    history.go(0);
-  }
-  
-  return <Button title='Tải Lại' onPress={ () => {
+  const call = functionCaller.setCallerName('error-boundary');
+  return <ButtonNormal title='Tải Lại' onPress={ () => {
     call('reload', onPress)
   } }/>
 }

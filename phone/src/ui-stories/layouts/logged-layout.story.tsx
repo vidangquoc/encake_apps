@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
-import {Text, Button} from 'react-native';
-import {storiesOf} from '@storybook/react';
+import {Text, Button, View} from 'react-native';
+import {storiesOf} from '../StoriesOf';
 import {AppRootDecorator} from '../decorators/';
 import {LoggedLayout} from '../../common/ui/layouts/logged-layout';
 
@@ -26,7 +26,9 @@ storiesOf('Layout.LoggedLayout', module)
     <Text>Main Content</Text>
   </LoggedLayout>
 ))
-.add('Logged Layout Error', () => {
+.add('Logged Layout Error', () => (<LoggedLayout {...props}><ErrorCom/></LoggedLayout>))
+
+const ErrorCom = () => {
   const [showErrorCom, setShowErrorCom] = useState(false);
   const ErrorCom = () => {
     throw new Error('TEST ERROR')
@@ -34,8 +36,8 @@ storiesOf('Layout.LoggedLayout', module)
   const showErrorComp = () => {
     setShowErrorCom(true);
   }
-  return (<LoggedLayout {...props}>
-    {showErrorCom && <ErrorCom/>}
+  return (<View>
+    {!!showErrorCom && <ErrorCom/>}
     <Button onPress={showErrorComp} title="Make Error" />
-  </LoggedLayout>)
-})
+  </View>)
+}

@@ -5,7 +5,7 @@ require('./common/app-buttons.story');
 require('./common/inline.story');
 require('./layouts/app-root.story');
 require('./layouts/app-error-boundary.story');
-//require('./layouts/logged-layout.story');
+require('./layouts/logged-layout.story');
 //require('./decorators.story');
 //require('./common/common.story');
 //require('./common/tooltip.story');
