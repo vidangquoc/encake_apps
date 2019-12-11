@@ -85,7 +85,7 @@ const LoginScreen: React.FC<Props> = ({
       </View>
       
       <Fragment>
-        {errorMessage &&
+        {!!errorMessage &&
           <View style={[formStyle.group, formStyle.leftPadding]} >
             <TextError>
               {error}
@@ -95,32 +95,28 @@ const LoginScreen: React.FC<Props> = ({
       </Fragment>
 
       <View style={[formStyle.group, formStyle.leftPadding]} >
-        <Text>
-          <ButtonNormal 
-            title='Đăng Nhập'
-            onPress={handleSubmit}
-            disabled={isLogging}
-            loading={isLogging}
-            style={{minWidth: 110}}
-          />
-        </Text>
-        <Text style={{paddingLeft: 20}}>
+        <ButtonNormal 
+          title='Đăng Nhập'
+          onPress={handleSubmit}
+          disabled={isLogging}
+          loading={isLogging}
+          style={{minWidth: 110}}
+        />
+        <View style={{paddingLeft: 20}}>
           <ButtonSmall
             title='Quên mật khẩu?'
             onPress={handleForgotPasswordButtonClick}
-            type='outline'
+            type='clear'
           />
-        </Text>
+        </View>
       </View>
 
       <View style={[formStyle.group, formStyle.leftPadding]} >
-        <Text>
-          <ButtonSmall
-            title='Đăng kí tài khoản'
-            onPress={handleRegisterButtonClick}
-            type='outline'
-          />
-        </Text>
+        <ButtonSmall
+          title='Đăng kí tài khoản'
+          onPress={handleRegisterButtonClick}
+          type='clear'
+        />
       </View>
 
     </View>

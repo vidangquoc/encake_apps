@@ -14,7 +14,6 @@ interface Props{
   registeredEmail: string;
   errorMessages: any;
   onSubmit: (data: any) => void;
-  //onInputChange: (data: any) => void;
   onLoginButtonClick: (data: any) => void;
 }
 
@@ -112,7 +111,7 @@ const RegisterScreen: React.FC<Props> = ({
               onPress={handleSubmit}
               disabled={isRegistering}
               loading={isRegistering}
-              buttonStyle={{width: 100}}
+              style={{minWidth: 100}}
             />
         </View>
       </View>
