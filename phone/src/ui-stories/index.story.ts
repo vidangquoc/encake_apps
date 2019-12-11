@@ -1,7 +1,7 @@
 //require('./test.story');
 //require('./common/app-loader.story');
 //require('./common/app-texts.story');
-require('./common/app-buttons.story');
+//require('./common/app-buttons.story');
 //require('./common/inline.story');
 //require('./layouts/app-root.story');
 //require('./layouts/app-error-boundary.story');
@@ -9,8 +9,10 @@ require('./common/app-buttons.story');
 //require('./decorators.story');
 //require('./common/app-input.story');
 //require('./common/app-picker.story');
-require('./screens/register.screen.story');
+//require('./screens/register.screen.story');
 //require('./screens/login.screen.story');
+//require('./screens/recover-password.screen.story');
+//require('./screens/point-form.story');
 
 
 //require('./common/common.story');
@@ -26,11 +28,7 @@ require('./screens/register.screen.story');
 //require('./sandbox/howler.story');
 
 
-//require('./screens/recover-password.screen.story');
 //require('./profile.story');
-//require('./screens/point-form.story');
-//require('./screens/add-point.screen.story');
-//require('./screens/edit-point.screen.story');
 //require('./point-list.story');
 //require('./review/review-action-buttons-on-skill.story');
 //require('./review/review-action-buttons-on-skill.hoc.story');

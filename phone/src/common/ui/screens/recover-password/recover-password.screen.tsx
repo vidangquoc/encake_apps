@@ -72,7 +72,7 @@ const RecoverPasswordScreen: React.FC<Props> = ({
 
   function RecoverPasswordForm(){
     return (
-      <View>
+      <Fragment>
         <View style={formStyle.group}>
           <AppInput 
             label='Email'
@@ -82,15 +82,13 @@ const RecoverPasswordScreen: React.FC<Props> = ({
           />
         </View>
 
-        <Fragment>
-          {errorMsg &&
-            <View style={[formStyle.group, formStyle.leftPadding]} >
-              <TextError>
-                {errorMsg}
-              </TextError>
-            </View>
-          }
-        </Fragment>
+        {!!errorMsg &&
+          <View style={[formStyle.group, formStyle.leftPadding]} >
+            <TextError>
+              {errorMsg}
+            </TextError>
+          </View>
+        }
 
         <View style={[formStyle.group, formStyle.leftPadding]} >
             <ButtonNormal 
@@ -98,21 +96,21 @@ const RecoverPasswordScreen: React.FC<Props> = ({
               onPress={handleSubmit}
               disabled={isRecovering}
               loading={isRecovering}
-              buttonStyle={{minWidth: 130}}
+              style={{minWidth: 130}}
             />
         </View>
-      </View>
+      </Fragment>
     );
   }
 
   return (
-    <View>
+    <Fragment>
       {isPasswordSent ? (
         RecoverSuccessfully()
       ) : (
         RecoverPasswordForm()
       )}
-    </View>
+    </Fragment>
   );
 }
 

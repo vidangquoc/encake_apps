@@ -121,7 +121,7 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
           onPress={handleSubmit}
           disabled={isSubmitting}
           loading={isSubmitting}
-          buttonStyle={{minWidth: 100}}
+          style={{minWidth: 100}}
         />
       </View>
     </ScrollView>
