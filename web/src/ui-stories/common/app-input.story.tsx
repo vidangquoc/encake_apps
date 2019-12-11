@@ -1,14 +1,14 @@
 import React, {useRef, useState} from 'react';
-import { storiesOf } from '@storybook/react';
+import {storiesOf} from '../StoriesOf';
 import {View, Button} from 'react-native';
 import {AppInput} from '../../common/ui/common/app-input';
 import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Common.AppInput', module)
 .addDecorator(AppRootDecorator)
-.add('Required Label', Required)
-.add('Reference', Reference)
-.add('OnChange', OnChange)
+.add('Required Label',() => (<Required/>))
+.add('Reference',() => (<Reference/>) )
+.add('OnChange',() => (<OnChange/>) )
 ;
 
 function Required(){
@@ -21,7 +21,7 @@ function Required(){
   );
 }
 
-function Reference(){
+const Reference = () => {
   const inputRef = useRef();
 
   function shake(){
@@ -37,7 +37,7 @@ function Reference(){
   );
 }
 
-function OnChange(){
+const OnChange = () => {
   const [value, setValue] = useState('Change Me');
   const inputRef = useRef();
 

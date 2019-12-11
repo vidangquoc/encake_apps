@@ -7,11 +7,15 @@ import {AppRootDecorator} from '../decorators/decorators.deco';
 storiesOf('Layout', module)
 .addDecorator(AppRootDecorator)
 .add('App Error Boundary', () => {
-  return <AppErrorBoundaryTest/>
+  return (
+    <AppErrorBoundary>
+      <ErrorCreator />
+    </AppErrorBoundary>
+    )
 })
 ;
 
-const AppErrorBoundaryTest = () => {
+const ErrorCreator = () => {
   
   const [showErroneousComponent, setErroneousComponent] = useState(false);
 
@@ -24,11 +28,9 @@ const AppErrorBoundaryTest = () => {
   }
   
   return (
-    <AppErrorBoundary>
-      <View style={{padding: 2}}>
-        <Button onPress={throwError} title="Throw Error" />
-        {showErroneousComponent && <AnErrorComponent/> }
-      </View>
-    </AppErrorBoundary>
+    <View style={{padding: 2}}>
+      <Button onPress={throwError} title="Throw Error" />
+      {showErroneousComponent && <AnErrorComponent/> }
+    </View>
   );
 }

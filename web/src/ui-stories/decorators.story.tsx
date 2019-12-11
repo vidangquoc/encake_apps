@@ -1,5 +1,6 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
+import {storiesOf} from './StoriesOf';
+import {Text} from 'react-native';
 import {
   AppRootDecorator,
   //AnonymousLayoutDecorator,
@@ -9,12 +10,12 @@ import {
 
 storiesOf('Decorators', module)
 .addDecorator(story => AppRootDecorator(story))
-.add('AppRootDecorator', () => <span>AppRootDecorator</span>)
+.add('AppRootDecorator', () => <Text>AppRootDecorator</Text>)
 
 storiesOf('Decorators', module)
 .addDecorator(story => LoggedLayoutDecorator(story))
-.add('LoggedLayoutDecorator', () => <span>LoggedLayoutDecorator</span>)
+.add('LoggedLayoutDecorator', () => <Text>LoggedLayoutDecorator</Text>)
 
 storiesOf('Decorators', module)
 .addDecorator(story => ReviewPageDecorator(story))
-.add('ReviewPageDecorator', () => <span>ReviewPageDecorator</span>)
+.add('ReviewPageDecorator', () => <Text>ReviewPageDecorator</Text>)

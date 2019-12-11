@@ -5,6 +5,6 @@ const STORYBOOK_START = true;
 //: require('./src/App').default;
 
 //export default require('./storybook').default;
-
-import App from './storybook';
+import {App} from './src/common/App';
+//import App from './storybook';
 export default App;

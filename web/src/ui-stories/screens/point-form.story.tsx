@@ -1,5 +1,5 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
+import {storiesOf} from '../StoriesOf';
 import {action} from '@storybook/addon-actions';
 import {LoggedLayoutDecorator} from '../decorators/decorators.deco';
 import {PointForm} from '../../common/ui/screens/add-point/point-form';
