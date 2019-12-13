@@ -21,18 +21,10 @@ class PointListScreenController{
   @observable pointBeingDeleted: Point = new Point();
   @observable searchStage: string = 'initial'; //'initial', 'searching', 'searched', 'loading_more', 'loaded_more'
   @observable hasMorePoints: boolean = false;
-  //onSearch: (key: string) => void,
-  //onLoadMore: () => void,
-  //onPlaySound: () => void,
-  //onAddPointToBag: () => void,
-  //onRemovePointFromBag: () => void,
-  //onEditPoint: () => void,
-  //onDeletePoint: () => void,
 
   @action onScreenInit = async() => {
     this.pointTypes = await pointHttpService.getTypes();
     this.currentUser = await authService.findCurrentUser();
-    console.log(this.currentUser);
   }
 
   @action search = async ({searchedKey}) => {
