@@ -9,6 +9,7 @@ import {LoginScreenHoc} from './ui/screens/login/login.screen.hoc';
 import {RecoverPasswordScreenHoc} from './ui/screens/recover-password/recover-password.screen.hoc';
 import {AddPointScreenHoc} from './ui/screens/add-point/add-point.screen.hoc';
 import {EditPointScreenHoc} from './ui/screens/edit-point/edit-point.screen.hoc';
+import {PointListScreenHoc} from './ui/screens/point-list/point-list.screen.hoc';
 
 const App = () => {
 
@@ -19,6 +20,7 @@ const App = () => {
           <AnonymousRoute path="/recover-password" component={RecoverPasswordScreenHoc} />
           <AnonymousRoute path="/register" component={RegisterScreenHoc} />
           <AnonymousRoute path="/login" component={LoginScreenHoc} />
+          <LoggedRoute path="/point-list" component = {PointListScreenHoc} />
           <LoggedRoute path="/add-point" component = {AddPointScreenHoc} />
           <LoggedRoute path="/edit-point/:pointId" component = {EditPointScreenHoc} />
           <Redirect from="/" to="/add-point" />

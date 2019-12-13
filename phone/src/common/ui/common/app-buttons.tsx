@@ -8,6 +8,7 @@ interface AppButtonProps{
   containerStyle?: any;
   disabled?: boolean;
   loading?: boolean;
+  type?: any;
   onPress?: () => void;
 }
 

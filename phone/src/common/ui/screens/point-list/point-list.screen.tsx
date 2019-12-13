@@ -10,7 +10,6 @@ import {ButtonNormal} from '../../common/app-buttons';
 import {PointList} from './point-list';
 import {If} from '../../common/if';
 import {ActivityIndicator} from 'react-native';
-//import {AppButton} from '..';
 //import HtmlToJsx from '../common/html-to-jsx';
 
 interface PointListScreenProps{
@@ -22,13 +21,13 @@ interface PointListScreenProps{
   pointBeingDeleted: Point,
   searchStage: string, //'initial', 'searching', 'searched', 'loading_more', 'loaded_more'
   hasMorePoints: boolean,
-  onSearch: (key: string) => void,
+  onSearch: ({searchedKey: string}) => void,
   onLoadMore: () => void,
   onPlaySound: () => void,
-  onAddPointToBag: () => void,
-  onRemovePointFromBag: () => void,
-  onEditPoint: () => void,
-  onDeletePoint: () => void,
+  onAddPointToBag: (point: Point) => void,
+  onRemovePointFromBag: (point: Point) => void,
+  onEditPoint: (point: Point) => void,
+  onDeletePoint: (point: Point) => void,
 }
 
 const PointListScreen: React.FC<PointListScreenProps> = ({
@@ -68,7 +67,7 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
         <View style={style.searchBar}>
           <AppSearchBar value={searchedKey} onChangeText={handleSearchBarTextChange} containerStyle={{padding: 0}} />
         </View>
-        <ButtonNormal title='Tìm' onPress={handleSubmit} disabled={searchStage==='searching'} loading={searchStage==='searching'} />
+        <ButtonNormal title='Tìm' style={style.searchButton} onPress={handleSubmit} disabled={searchStage==='searching'} loading={searchStage==='searching'} />
         {/* <ButtonNormal title='Thêm Từ' /> */}
       </View>
       <ScrollView style={style.listContainer}>
@@ -90,7 +89,7 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
             <TextBig>Không từ nào được tìm thấy</TextBig>
           </View>
         </If>
-        <If e={hasMorePoints}>
+        <If e={hasMorePoints && (searchStage === 'searched' || searchStage === 'loaded_more') }>
           <View style={[style.center, style.pad]} >
             <ButtonNormal onPress={() =>{ call('load-more', onLoadMore) }} title='Xem Thêm' />
           </View>
@@ -123,9 +122,12 @@ const style = StyleSheet.create({
     flex: 1,
     paddingRight: 2
   },
+  searchButton: {
+    minWidth: 50,
+  },
   listContainer: {
     flex: 1,
-    padding: 5,
+    padding: 10,
   },
   center: {
     display: 'flex',

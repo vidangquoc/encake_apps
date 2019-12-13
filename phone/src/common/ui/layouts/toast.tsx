@@ -1,8 +1,7 @@
 import React, {useEffect, useContext} from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
-import {ThemeContext} from 'react-native-elements';
+import {Colors} from '../styles/colors';
 
-type colors = 'primary' | 'secondary' | 'success' | 'error' | 'warning';
 interface ToastProps{
   isOpen?: boolean;
   message: string;
@@ -11,9 +10,7 @@ interface ToastProps{
   onClose: () => void;
 }
 
-export const Toast: React.FC<ToastProps> = ({isOpen = false, message='', duration = 0, color = 'primary', onClose}) => {
-
-  const {theme} = useContext(ThemeContext);
+export const Toast: React.FC<ToastProps> = ({isOpen = false, message='', duration = 0, color =  Colors.primary, onClose}) => {
 
   useEffect( () => {
     let timeOutId = null;
@@ -31,7 +28,7 @@ export const Toast: React.FC<ToastProps> = ({isOpen = false, message='', duratio
 
   return (
     <View style={style.toastContainer}>
-      <View style={[style.toastContent, {backgroundColor: theme.colors[color]}]}>
+      <View style={[style.toastContent, {backgroundColor: color}]}>
         <Text style={style.toastText}>{message}</Text>
         <TouchableOpacity onPress={onClose} style={style.toastClose}>
           <Text style={style.toastText}>X</Text>

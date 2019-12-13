@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import {StyleSheet} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
 import {View, ScrollView} from 'react-native';
 import {AppInput} from '../../common/app-input';
@@ -24,7 +25,7 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
 
   const [ownPoint, setOwnPoint] = useState(point);
   const [errors, setErrors] = useState(errorMessages);
-  const call = functionCallerService.setCallerName(mode == 'edit' ? 'edit-point-ui' : 'add-point-ui');
+  const call = functionCallerService.setCallerName(mode === 'edit' ? 'edit-point-ui' : 'add-point-ui');
 
   //Update states from props
   useEffect(() => {
@@ -58,7 +59,7 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
   }
 
   return (
-    <ScrollView>
+    <ScrollView style={style.container}>
       <View style={[formStyle.group]}>
         <AppInput
           requiredLabel="Từ"
@@ -127,5 +128,11 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
     </ScrollView>
   );
 }
+
+const style = StyleSheet.create({
+  container: {
+    paddingBottom: 30
+  }
+})
 
 export {PointForm};

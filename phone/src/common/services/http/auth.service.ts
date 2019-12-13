@@ -20,17 +20,6 @@ export class AuthService{
     authDataService.unsetCurrentUser(); 
   }
 
-  logOut_Old(){
-    return new Promise((resolve, reject) => {
-      this.findCurrentUser().then( user => {
-        authDataService.unsetCurrentUser();
-        resolve(null);
-      }).catch(error => {
-        reject(error);
-      });
-    });
-  }
-
   async findCurrentUser(){
 
     if(authDataService.currentUser){

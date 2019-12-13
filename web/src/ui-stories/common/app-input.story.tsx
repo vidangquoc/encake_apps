@@ -25,7 +25,9 @@ const Reference = () => {
   const inputRef = useRef();
 
   function shake(){
+    if(inputRef){
       inputRef?.current?.shake();
+    }
   }
   return (
     <View>

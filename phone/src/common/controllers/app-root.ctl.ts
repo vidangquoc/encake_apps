@@ -1,5 +1,6 @@
 import {createContext} from 'react';
 import {observable, action} from 'mobx';
+import {Colors} from '../ui/styles/colors';
 
 class AppRootController{
   
@@ -8,7 +9,7 @@ class AppRootController{
   @observable toastDuration = 0;
   @observable toastColor = 'primary';
 
-  @action openToast = ({message = '', duration = 3000, color = 'primary'}) => {
+  @action openToast = ({message = '', duration = 3000, color = Colors.success}) => {
     this.toastMessage = message;
     this.isToastOpen = true;
     this.toastDuration = duration;
@@ -37,7 +38,7 @@ class AppRootController{
       message = 'Lỗi không xác định';
       this.logError({error})
     }
-    this.openToast({message, duration, color: 'error'});
+    this.openToast({message, duration, color: Colors.danger});
 
   }
 

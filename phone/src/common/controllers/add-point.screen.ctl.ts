@@ -24,7 +24,7 @@ class AddPointScreenController{
     pointHttpService.createPoint(point).then( (responseMessage) => {
       this.isSubmitting = false;
       this.point = new Point();
-      eventManager.emitGlobal('OPEN_TOAST',{message: responseMessage, color: 'success', duration: 3000})
+      eventManager.emitGlobal('OPEN_TOAST',{message: responseMessage, duration: 3000})
     }).catch( error => {
       this.isSubmitting = false;
       if (error.status === 422) {
