@@ -22,51 +22,54 @@ let questionId = 1;
 
 const buildPoint = (params) => 
 {
-  return {
-    id: pointId++,
-    content: params.content,
-    pronunciation: params.pronunciation,
-    splitContent: params.splitContent,
-    pointType: params.pointType,
-    meaning: params.meaning,
-    meaningInEnglish: params.meaningInEnglish,
-    sound:{
-      id: soundId++, 
-      url: params.soundUrl,
-    } as Sound,
-    reviewedSkill: params.reviewedSkill,
-    images: images,
-    mainExample: {
-      id: exampleId++,
-      content: params.exampleContent,
-      meaning: params.exampleMeaning,
-      sound: {
+  return Object.assign(
+    new Point(),
+    {
+      id: pointId++,
+      content: params.content,
+      pronunciation: params.pronunciation,
+      splitContent: params.splitContent,
+      pointType: params.pointType,
+      meaning: params.meaning,
+      meaningInEnglish: params.meaningInEnglish,
+      sound: Object.assign(new Sound(), {
         id: soundId++, 
-        url: params.exampleSoundUrl,
-      } as Sound,
-    } as Example,
-    question: {
-      id: questionId++,
-      questionType: params.questionType,
-      content: params.question,
-      answer: params.answer,
-      rightAnswerId: params.rightAnswerId,
-      answers: [
-        {
-          id: 1,
-          content: params.answers[0],
-        } as Answer,
-        {
+        url: params.soundUrl,
+      }),
+      reviewedSkill: params.reviewedSkill,
+      images: images,
+      mainExample: Object.assign( new Example(), {
+        id: exampleId++,
+        content: params.exampleContent,
+        meaning: params.exampleMeaning,
+        sound: Object.assign(new Sound(),{
+          id: soundId++, 
+          url: params.exampleSoundUrl,
+        }),
+      }),
+      question: Object.assign( new Question(), {
+        id: questionId++,
+        questionType: params.questionType,
+        content: params.question,
+        answer: params.answer,
+        rightAnswerId: params.rightAnswerId,
+        answers: [
+          Object.assign(new Answer(), {
+            id: 1,
+            content: params.answers[0],
+          }),
+          Object.assign(new Answer(), {
             id: 2,
-          content: params.answers[1],
-        } as Answer,
-        {
-          id: 3,
-          content: params.answers[2],
-        } as Answer
-      ]
-    } as Question
-  } as Point;
+            content: params.answers[1],
+          }),
+          Object.assign(new Answer(), {
+            id: 3,
+            content: params.answers[2],
+          })
+        ]
+      })
+    }
+  );
 };
 
 const changeReviewedSkillOfPoints = (points, reviewedSkill, grammarQuestionType) => {

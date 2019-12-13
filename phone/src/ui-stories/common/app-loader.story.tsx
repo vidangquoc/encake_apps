@@ -1,10 +1,10 @@
 import React from 'react';
 import {storiesOf} from '../StoriesOf';
 import {AppLoader} from '../../common/ui/common/app-loader';
-//import {AppRootDecorator} from '../decorators/decorators.deco';
+import {AppRootDecorator} from '../decorators/decorators.deco';
 
 storiesOf('Common.AppLoader', module)
-//.addDecorator(story => AppRootDecorator(story))
+.addDecorator(story => AppRootDecorator(story))
 .add('Default', () => {
   return <AppLoader /> 
 })

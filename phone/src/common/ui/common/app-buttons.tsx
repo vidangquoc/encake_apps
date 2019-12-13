@@ -5,6 +5,7 @@ import {textStyle} from '../styles/text.style';
 interface AppButtonProps{
   title: any;
   style?: any;
+  containerStyle?: any;
   disabled?: boolean;
   loading?: boolean;
   onPress?: () => void;

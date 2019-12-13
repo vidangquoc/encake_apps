@@ -3,22 +3,25 @@
 //require('./common/app-texts.story');
 //require('./common/app-buttons.story');
 //require('./common/inline.story');
+//require('./common/app-search-bar.story');
 //require('./layouts/app-root.story');
 //require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
 //require('./decorators.story');
 //require('./common/app-input.story');
 //require('./common/app-picker.story');
+require('./common/app-icon.story');
 //require('./screens/register.screen.story');
 //require('./screens/login.screen.story');
 //require('./screens/recover-password.screen.story');
 //require('./screens/point-form.story');
+require('./screens/point-list.screen.story');
 
 
 //require('./common/common.story');
 //require('./common/tooltip.story');
 //require('./common/alert.story');
-//require('./common/icon.story');
+
 //require('./common/tracked-button.story');
 //require('./common/event-manager.story');
 //require('./form/app-form.story');
@@ -26,10 +29,10 @@
 //require('./sandbox/lifecycle-hooks.story');
 //require('./sandbox/infinite-scroll.story');
 //require('./sandbox/howler.story');
+//require('./sandbox/as-operator.story');
 
 
 //require('./profile.story');
-//require('./point-list.story');
 //require('./review/review-action-buttons-on-skill.story');
 //require('./review/review-action-buttons-on-skill.hoc.story');
 //require('./review/review-on-screen-action-buttons-on-skill.story');
