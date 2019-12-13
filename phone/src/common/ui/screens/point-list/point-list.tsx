@@ -5,7 +5,7 @@ import {Sound} from '../../../models/sound';
 import {View} from 'react-native';
 import {TextNormal, TextSmall1, TextBig} from '../../common/app-texts';
 import {If} from '../../common/if';
-import {Button} from 'react-native-elements';
+import {Button, Divider} from 'react-native-elements';
 import {StyleSheet} from 'react-native';
 import {Colors} from '../../styles/colors';
 import {Text} from 'react-native';
@@ -106,7 +106,10 @@ export const PointList: React.FC<PointListProps> = ({
                 />
               </View>
 
+              <Divider style={style.devider} />
+
             </View>
+            
           );
         })
       }
@@ -139,10 +142,10 @@ const SoundButton = ({onPress}) => {
 
 const style = StyleSheet.create({
   listItem: {
-    borderBottomWidth: 1,
-    borderBottomColor: 'lightgray',
-    paddingTop: 10,
-    paddingBottom: 5,
+  },
+  devider: {
+    marginTop: 10,
+    marginBottom: 10,
   },
   buttons:{
     marginTop: 10,

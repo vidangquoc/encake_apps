@@ -10,6 +10,7 @@ import {ButtonNormal} from '../../common/app-buttons';
 import {PointList} from './point-list';
 import {If} from '../../common/if';
 import {ActivityIndicator} from 'react-native';
+import {Button} from 'react-native-elements';
 //import HtmlToJsx from '../common/html-to-jsx';
 
 interface PointListScreenProps{
@@ -28,6 +29,7 @@ interface PointListScreenProps{
   onRemovePointFromBag: (point: Point) => void,
   onEditPoint: (point: Point) => void,
   onDeletePoint: (point: Point) => void,
+  onAddNewPoint: () => void,
 }
 
 const PointListScreen: React.FC<PointListScreenProps> = ({
@@ -46,6 +48,7 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
   onRemovePointFromBag,
   onEditPoint,
   onDeletePoint,
+  onAddNewPoint,
 }) => {
   
   const call = functionCaller.setCallerName('point-list-ui');
@@ -100,8 +103,27 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
           </View>
         </If>
       </ScrollView>
+      <AddButton onPress={onAddNewPoint} />
     </View>
   );
+}
+
+
+const AddButton = ({onPress}) => {
+  return(
+    <Button
+      onPress={onPress}
+      buttonStyle={{
+        position: 'absolute',
+        bottom: 3,
+        right: 3,
+        width: 50,
+        height: 50,
+        borderRadius: 25,
+      }}
+      icon={{name: 'add', color: 'white'}}
+    />
+  )
 }
 
 const style = StyleSheet.create({
@@ -136,7 +158,10 @@ const style = StyleSheet.create({
   },
   pad: {
     padding: 10,
-  }
+  },
+  addButton: {
+
+  },
 })
 
 export {PointListScreen}

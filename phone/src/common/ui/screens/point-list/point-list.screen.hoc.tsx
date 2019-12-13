@@ -27,6 +27,7 @@ const PointListScreenHoc: React.FC = observer(({}) => {
       onRemovePointFromBag = {ctl.removePointFromBag}
       onEditPoint= {ctl.editPoint}
       onDeletePoint= {ctl.deletePoint}
+      onAddNewPoint={ctl.addNewPoint}
     />
   );
 })
