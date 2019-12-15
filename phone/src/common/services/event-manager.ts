@@ -17,10 +17,6 @@ class EventManager{
     this.enableLogging = Constants.eventManagerLogging || false;
   }
   
-  abc(){
-    console.log('ABC');
-  }
-  
   bindGlobal(eventName, callback){
     this._log(`BIND GLOBAL: ${eventName}`);
     

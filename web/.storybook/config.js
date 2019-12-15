@@ -29,7 +29,7 @@ addDecorator(
 //configure(require.context('../stories', true, /\.stories\.js$/), module);
 
 configure(() => {
-  require('../src/ui-stories/index.story');
+  require('../src/common/ui-stories/index.story');
 }, module);
 
 configureViewport({

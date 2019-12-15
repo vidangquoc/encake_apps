@@ -1,6 +1,6 @@
 import React, {useContext, useEffect} from 'react';
 import {observer} from 'mobx-react-lite';
-import {addPointScreenController} from '../../../controllers/add-point.screen.ctl';
+import {addPointScreenController} from './add-point.screen.ctl';
 import {PointForm} from './point-form';
 
 const AddPointScreenHoc: React.FC = observer(({}) => {

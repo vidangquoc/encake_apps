@@ -25,6 +25,6 @@
     "src"
   ],
   "exclude": [
-    "./src/ui-stories"
+    "./src/common/ui-stories"
   ]
 }

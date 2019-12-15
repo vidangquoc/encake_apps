@@ -1,7 +1,7 @@
 import React, {useContext, useState, useEffect} from 'react';
 import {observer} from 'mobx-react-lite';
 import {useLocation} from 'react-router';
-import {recoverPasswordScreenController} from '../../../controllers/recover-password.screen.ctl';
+import {recoverPasswordScreenController} from './recover-password.screen.ctl';
 import {RecoverPasswordScreen} from './recover-password.screen';
 
 const RecoverPasswordScreenHoc: React.FC = observer(({}) => {

@@ -1,6 +1,6 @@
 import React, {useContext, useEffect} from 'react';
 import {observer} from 'mobx-react-lite';
-import {pointListScreenController} from '../../../controllers/point-list.screen.ctl';
+import {pointListScreenController} from './point-list.screen.ctl';
 import {PointListScreen} from './point-list.screen';
 
 const PointListScreenHoc: React.FC = observer(({}) => {

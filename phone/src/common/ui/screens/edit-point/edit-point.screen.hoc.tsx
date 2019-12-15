@@ -1,7 +1,7 @@
 import React, {useContext, useEffect} from 'react';
 import {useParams} from 'react-router';
 import {observer} from 'mobx-react-lite';
-import {editPointScreenController} from '../../../controllers/edit-point.screen.ctl';
+import {editPointScreenController} from './edit-point.screen.ctl';
 import {PointForm} from '../add-point/point-form';
 
 const EditPointScreenHoc: React.FC = observer(({}) => {
