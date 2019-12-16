@@ -29,7 +29,7 @@ const props = () => {
       textColor: 'green',
       iconName: 'add',
       iconColor: 'green',
-      iconSize: 30,
+      iconSize: 30
     },
     onClose: () => { console.log('Close') }
   }

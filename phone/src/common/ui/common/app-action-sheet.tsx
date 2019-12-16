@@ -117,7 +117,7 @@ const style = StyleSheet.create({
     backgroundColor: 'white',
   },
   item: {
-    border: 0,
+    borderWidth: 0,
     padding: 0,
     paddingLeft: 10,
     justifyContent: 'flex-start',
