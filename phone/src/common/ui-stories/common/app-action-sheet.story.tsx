@@ -1,13 +1,48 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {storiesOf} from '../StoriesOf';
-import {View} from 'react-native';
+import {View, Button} from 'react-native';
 import {AppActionSheet} from '../../ui/common/app-action-sheet';
+import {AppRootDecorator} from '../decorators/decorators.deco';
+
+const props = () => {
+  return {
+    open: true,
+    items: [
+      {
+        title: "Item 1",
+        textColor: "red",
+        onPress: () => { console.log("Item 1 pressed")}
+      },
+      {
+        title: "Item 2",
+        textColor: "red",
+        onPress: () => { console.log("Item 2 pressed")}
+      },
+      {
+        title: "Item 3",
+        textColor: "red",
+        onPress: () => { console.log("Item 3 pressed")}
+      }
+    ],
+    cancelItem: {
+      title: "Cancel",
+      textColor: 'green',
+      iconName: 'add',
+      iconColor: 'green',
+      iconSize: 30,
+    },
+    onClose: () => { console.log('Close') }
+  }
+}
 
 storiesOf('Common', module)
-.add('Buttons', () => {
+.addDecorator(AppRootDecorator)
+.add('Action Sheet', () => {
+  const [open, setOpen] = useState(true);
   return (
-    <View>
-      <AppActionSheet />
+    <View style={{width: '100%', height: '100%'}}>
+      <Button title="Open Action Sheet" onPress={() => { setOpen(true) }} />
+      <AppActionSheet {...props()} open={open} onClose={ () => {setOpen(false) }} />
     </View>
   )
 })
