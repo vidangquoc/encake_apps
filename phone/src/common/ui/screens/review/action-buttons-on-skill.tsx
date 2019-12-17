@@ -1,98 +1,74 @@
 import React from 'react';
-import {Text} from 'react-native';
-//import PropTypes from 'prop-types';
-//import {IonActionSheet} from '@ionic/react';
-//import {create, information, logoGoogle, book, hand, volumeHigh} from 'ionicons/icons';
+import {AppActionSheet} from '../../common/app-action-sheet';
 //import {actionButtonsOnSkillHoc} from './action-buttons-on-skill.hoc';
 
 interface ActionButtonsOnSkillProps{
   open: boolean;
-  onClose: boolean;
   activeButtons: any;
-  onActionButtonOnSkillClick: () => void;
+  onClose: () => void;
+  onActionButtonOnSkillClick: (name: string) => void;
 }
 
-export const ActionButtonsOnSkill: React.FC<ActionButtonsOnSkillProps> = () => {
-  return (
-    <Text>ActionButtonsOnSkill</Text>
-  );
-}
-
-/*
-function ActionButtonsOnSkillOLD(props){
+export const ActionButtonsOnSkill: React.FC<ActionButtonsOnSkillProps> = ({open, onClose, activeButtons, onActionButtonOnSkillClick}) => {
   
-  const handleClick = (actioName) => {
-    props.onActionButtonOnSkillClick(actioName);
+  const handlePress = (actioName: string) => {
+    onActionButtonOnSkillClick(actioName);
   }
 
-  const enabledButtons = props.activeButtons;
-  const buttons = [{
-    text: 'Chỉnh',
-    icon: create,
-    cssClass: !enabledButtons.edit ? 'review-disabled-action' : '',
-    handler: !enabledButtons.edit ? null : () => {
-      handleClick('edit');
+  const enabledButtons = activeButtons;
+  const items = [{
+    title: 'Chỉnh',
+    iconName: 'edit',
+    disabled: !enabledButtons.edit,
+    onPress: () => {
+      handlePress('edit');
     }
   }, {
-    text: 'Xem Ví Dụ',
-    icon: information,
-    cssClass: !enabledButtons.viewExample ? 'review-disabled-action' : '',
-    handler: !enabledButtons.viewExample ? null : () => {
-      handleClick('view_example');
+    title: 'Xem Ví Dụ',
+    iconName: 'info',
+    disabled: !enabledButtons.viewExample,
+    onPress: () => {
+      handlePress('view_example');
     }
   }, {
-    text: 'Xem hình trên Google',
-    icon: logoGoogle,
-    cssClass: !enabledButtons.searchImage ? 'review-disabled-action' : '',
-    handler: !enabledButtons.searchImage ? null : () => {
-      handleClick('search_image');
+    title: 'Xem hình trên Google',
+    iconName: 'google',
+    iconType: 'font-awesome',
+    disabled: !enabledButtons.searchImage, 
+    onPress: () => {
+      handlePress('search_image');
     }
   }, {
-    text: 'Xem Bài Học',
-    icon: book,
-    cssClass: !enabledButtons.viewLesson ? 'review-disabled-action' : '',
-    handler: !enabledButtons.viewLesson ? null : () => {
-      handleClick('view_lesson');
+    title: 'Xem Bài Học',
+    iconName: 'book-open-page-variant',
+    iconType: 'material-community',
+    disabled: !enabledButtons.viewLesson, 
+    onPress:  () => {
+      handlePress('view_lesson');
     }
   }, {
-    text: 'Đã Nắm Vững',
-    icon: hand,
-    cssClass: !enabledButtons.master ? 'review-disabled-action' : '',
-    handler: !enabledButtons.master ? null : () => {
-      handleClick('master');
+    title: 'Đã Nắm Vững',
+    iconName: 'hand-grab-o',
+    iconType: 'font-awesome',
+    disabled: !enabledButtons.master, 
+    onPress: () => {
+      handlePress('master');
     }
   }, {
-    text: 'Nghe',
-    icon: volumeHigh,
-    cssClass: !enabledButtons.playSound ? 'review-disabled-action' : '',
-    handler: !enabledButtons.playSound ? null : () => {
-      handleClick('play_sound');
+    title: 'Nghe',
+    iconName: "volume-up",
+    disabled: !enabledButtons.playSound, 
+    onPress: () => {
+      handlePress('play_sound');
     }
-  }, {
-    text: 'Đóng',
-    icon: 'close',
-    role: 'cancel'
   }];
 
-  return(
-    <IonActionSheet
-      isOpen={props.open}
-      onDidDismiss={props.onClose}
-      buttons={buttons}
-      animated={false}
-    >
-    </IonActionSheet>
+  const cancelItem = {
+    title: 'Đóng',
+    iconName: 'close'
+  }
+  
+  return (
+    <AppActionSheet items={items} cancelItem={cancelItem} onClose={onClose} open={open} />
   );
-
 }
-
-ActionButtonsOnSkill.propTypes = {
-  open: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired,
-  onActionButtonOnSkillClick: PropTypes.func.isRequired,
-  activeButtons: PropTypes.object.isRequired,
-}
-
-const ActionButtonsOnSkillHoc = actionButtonsOnSkillHoc(ActionButtonsOnSkill); 
-export{ActionButtonsOnSkill, ActionButtonsOnSkillHoc}
-*/

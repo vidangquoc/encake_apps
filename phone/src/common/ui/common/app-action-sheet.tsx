@@ -3,12 +3,14 @@ import {View, Text, StyleSheet, BackHandler} from 'react-native';
 import {Button, Divider} from 'react-native-elements';
 
 interface ActionSheetItemProps {
-  onPress?: () => void;
   title?: string;
   textColor?: string;
   iconName?: string;
+  iconType?: string;
   iconSize?: number;
   iconColor?: string;
+  disabled?: boolean;
+  onPress?: () => void;
 }
 
 interface ActionSheetProps{
@@ -65,16 +67,19 @@ export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelI
     <View style={style.container}  >
       <View style={style.sheet}>
         <View style={style.items}>
-          {items.map( (item, i) => {
+          {items.map( (item: ActionSheetItemProps, i) => {
             const buttonStyle: any[] = [style.item];
             if(i === 0){
               buttonStyle.push(style.firstItem);
-            }
-            if(i === items.length - 1){
+              buttonStyle.push(style.itemBottomBorder);
+            } else if(i === items.length - 1){
               buttonStyle.push(style.lastItem);
+            } else{
+              buttonStyle.push(style.itemBottomBorder);
             }
             const icon = item.iconName ? {
-              name: item.iconName, 
+              name: item.iconName,
+              type: item.iconType,
               size: item.iconSize || iconSize, 
               color: item.iconColor || iconColor
             } : null;
@@ -82,14 +87,14 @@ export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelI
               <Fragment key={i}>
                 <Button 
                   icon={icon}
+                  iconContainerStyle = {style.icon}
                   buttonStyle={buttonStyle} 
                   title={item.title || ''} 
                   titleStyle={{color: item.textColor || textColor}} 
                   onPress={() => {close(); item.onPress();}} 
+                  disabled={item.disabled}
                 />
-                {i < items.length - 1 &&
-                  <Divider />
-                }
+                
               </Fragment>
             );
           })}
@@ -129,12 +134,16 @@ const style = StyleSheet.create({
     backgroundColor: 'white',
   },
   item: {
-    borderWidth: 0,
+    borderWidth: 0,    
     padding: 0,
-    paddingLeft: 10,
+    paddingLeft: 15,
     justifyContent: 'flex-start',
     backgroundColor: 'white',
     minHeight: 60,
+  },
+  itemBottomBorder: {
+    borderBottomWidth: 0.5,
+    borderBottomColor: 'lightgray',
   },
   firstItem: {
     borderTopLeftRadius: 10,
@@ -149,7 +158,8 @@ const style = StyleSheet.create({
     opacity: 1,
   },
   icon: {
-    //backgroundColor: 'yellow',
-    paddingHorizontal: 14,
+    width: 42,
+    display: 'flex',
+    flexDirection: 'row'
   }
 })

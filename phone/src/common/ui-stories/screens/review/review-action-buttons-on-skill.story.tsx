@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
-import {storiesOf} from '../../../common/ui-stories/StoriesOf';
+import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
-import {ActionButtonsOnSkill} from '../../../common/ui/screens/review/action-buttons-on-skill';
+import {View, Button} from 'react-native';
+import {ActionButtonsOnSkill} from '../../../ui/screens/review/action-buttons-on-skill';
 import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
 let props = {
@@ -20,17 +21,21 @@ let props = {
 
 storiesOf('Review.ActionButtonsOnSkill', module)
 .addDecorator(story => ReviewPageDecorator(story))
-.add('Enable All', () => {
+.add('Enable All', () => <EnableAllStory />)
+.add('Disable All', () => <DisableAllStory />)
 
+const EnableAllStory = () => {
   const [open, setOpen] = useState(true);
+  
   return ( 
-    <div>
-      <button onClick={() => {setOpen(true)}} style={{position:'absolute', left: '0', bottom: '0', width: '8em', height: '3em', border: 'solid green 1px'}} >Open</button>
+    <View style={{width: '100%', height: '100%'}}>
+      <Button onPress={() => {setOpen(true)}} title="Open"  />
       <ActionButtonsOnSkill {...props} open={open} onClose={()=> {setOpen(false)}} />
-    </div>
+    </View>
   )
-})
-.add('Disable All', () => {
+}
+
+const DisableAllStory = () => {
   const activeButtons = {
     'edit': false,
     'viewExample': false,
@@ -42,9 +47,9 @@ storiesOf('Review.ActionButtonsOnSkill', module)
 
   const [open, setOpen] = useState(true);
   return ( 
-    <div>
-      <button onClick={() => {setOpen(true)}} style={{position:'absolute', left: '0', bottom: '0', width: '8em', height: '3em', border: 'solid green 1px'}} >Open</button>
+    <View style={{width: '100%', height: '100%'}} >
+      <Button onPress={() => {setOpen(true)}} title="Open" />
       <ActionButtonsOnSkill {...props} activeButtons={activeButtons} open={open} onClose={()=> {setOpen(false)}} />
-    </div>
+    </View>
   )
-})
+}

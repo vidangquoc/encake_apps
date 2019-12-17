@@ -6,7 +6,7 @@
 //require('./common/app-search-bar.story');
 //require('./common/app-picker.story');
 //require('./common/app-icon.story');
-require('./common/app-action-sheet.story');
+//require('./common/app-action-sheet.story');
 //require('./layouts/app-root.story');
 //require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
@@ -17,7 +17,7 @@ require('./common/app-action-sheet.story');
 //require('./screens/recover-password.screen.story');
 //require('./screens/point-form.story');
 //require('./screens/point-list.screen.story');
-//require('./screens/review/review-action-buttons-on-skill.story');
+require('./screens/review/review-action-buttons-on-skill.story');
 
 //require('./review/review-action-buttons-on-skill.hoc.story');
 //require('./review/review-on-screen-action-buttons-on-skill.story');
