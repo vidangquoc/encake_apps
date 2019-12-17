@@ -64,18 +64,22 @@ const ActionButton: React.FC<ActionButtonProps> = ({iconName, iconType, onPress}
 
 const style = StyleSheet.create({
   container: {
+    maxWidth: 500,
     display: 'flex',
     flexDirection: 'row',
-    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    flexWrap: 'nowrap',
   },
   button: {
+    width: 50,
+    height: 50,
+    padding: 0,
     backgroundColor: 'transparent',
-    width: 44,
-    height: 44,
   },
   buttonContainer: {
-    padding: 10,
+    padding: 5,
   },
   iconContainer: {
+    //backgroundColor: 'green'
   }
 })
