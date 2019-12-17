@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {storiesOf} from '../StoriesOf';
-import {View, Button} from 'react-native';
+import {View, Button, Text} from 'react-native';
 import {AppActionSheet} from '../../ui/common/app-action-sheet';
 import {AppRootDecorator} from '../decorators/decorators.deco';
 
@@ -37,6 +37,10 @@ const props = () => {
 
 storiesOf('Common', module)
 .addDecorator(AppRootDecorator)
+.add('Boot', () => {
+  return <Text>Booted</Text>
+})
+/*
 .add('Action Sheet', () => {
   const [open, setOpen] = useState(true);
   return (
@@ -46,3 +50,4 @@ storiesOf('Common', module)
     </View>
   )
 })
+*/

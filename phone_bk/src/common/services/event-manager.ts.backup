@@ -1,0 +1,296 @@
+import NanoEvents from 'nanoevents';
+import unbindAll from 'nanoevents/unbind-all';
+import {logService as logger} from '../services/log.service';
+import {utilService as util} from '../services/util.service';
+import {Constants} from '../config/constants';
+
+class EventManagerHelper{
+  
+  constructor(eventManager){
+    this.eventManager = eventManager;
+    this.currentAction = '';
+    this.emitterId = '';
+    this.eventName = '';
+    this.listenerId = '';
+  }
+
+  setAction(action, data){
+    this.currentAction = action;
+    this.emitterId = data.emitterId || '';
+    this.eventName = data.eventName || '';
+    return this;
+  }
+
+  by(listenerId){
+    listenerId = (listenerId || '').replace(/\s+/g, "");
+
+    if(this.currentAction === "UNBIND"){
+      this.eventManager._unbind(listenerId, this.emitterId, this.eventName);
+    }else if(this.currentAction === "BIND"){
+      this.listenerId = listenerId;
+    }
+    return this;
+  }
+
+  with(callback){
+    this.eventManager._bind(this.listenerId, this.emitterId, this.eventName, callback);
+  }
+
+}
+
+class EventManager{
+  nanoEvents: NanoEvents<any>;
+  eventManagerHelper: EventManagerHelper;
+  emitters: any;
+  listeners: any;
+  bindings: any;
+  globalBindings: any;
+  enableLogging: boolean;
+  
+  constructor(){
+    this.nanoEvents = new NanoEvents();
+    this.eventManagerHelper = new EventManagerHelper(this);
+    this.emitters = {};
+    this.listeners = {};
+    this.bindings = {};
+    this.globalBindings = {};
+    this.enableLogging = Constants.eventManagerLogging || false;
+  }
+
+  registerEmitter(emitterId){
+    this._log(`REGISTER EMITTER: ${emitterId}`);
+    
+    this._throwErrorIfNotStringOrBlank("emitterId", emitterId);
+    emitterId = this._stripWhiteSpaces(emitterId);
+    
+    if(this.emitters[emitterId]){
+      throw new EventManagerError("The emitter #" + emitterId + " has been registered.");
+    }
+    
+    this.emitters[emitterId] = 1;
+  }
+
+  unRegisterEmitter(emitterId){
+    this._log(`UNREGISTER EMITTER: ${emitterId}`);
+
+    this._throwErrorIfNotStringOrBlank("emitterId", emitterId);
+    emitterId = this._stripWhiteSpaces(emitterId);
+
+    delete this.emitters[emitterId];
+  }
+
+  registerListener(listenerId){
+    this._log(`REGISTER LISTENER: ${listenerId}`);
+
+    this._throwErrorIfNotStringOrBlank("listenerId", listenerId);
+    listenerId = this._stripWhiteSpaces(listenerId);
+    
+    if(this.listeners[listenerId]){
+      throw new EventManagerError("The listener #" + listenerId + " has been registered.");
+    }
+
+    this.listeners[listenerId] = 1;
+  }
+
+  unRegisterListener(listenerId){
+    this._log(`UNREGISTER LISTENER: ${listenerId}`);
+
+    this._throwErrorIfNotStringOrBlank("listenerId", listenerId);
+    listenerId = this._stripWhiteSpaces(listenerId);
+    
+    delete this.listeners[listenerId];
+  }
+
+  bindGlobal(eventName, callback){
+    this._log(`BIND GLOBAL: ${eventName}`);
+    
+    this._throwErrorIfNotStringOrBlank("eventName", eventName);
+    eventName = this._stripWhiteSpaces(eventName);
+    
+    if(!this.globalBindings[eventName]){
+      this.globalBindings[eventName] = [];
+    }
+
+    this.globalBindings[eventName].push(this.nanoEvents.on(eventName, callback))
+  }
+
+  emitGlobal(eventName, data = null){
+    this._log(`EMIT GLOBAL: ${eventName}`);
+    this._log(data);
+
+    this._throwErrorIfNotStringOrBlank("eventName", eventName);
+    eventName = this._stripWhiteSpaces(eventName);
+
+    this.nanoEvents.emit(eventName, data);
+  }
+
+  unbindGlobal(eventName){
+    this._log("UNBIND GLOBAL: " + eventName);
+
+    this._throwErrorIfNotStringOrBlank("eventName", eventName);
+    eventName = this._stripWhiteSpaces(eventName);
+
+    if(!this.globalBindings[eventName]) return;
+
+    this.globalBindings[eventName].forEach(binding => {
+      binding();
+    });
+
+    delete this.globalBindings[eventName];
+  }
+
+  bind(emitterId, eventName){
+
+    this._throwErrorIfNotStringOrBlank("emitterId", emitterId);
+    this._throwErrorIfNotStringOrBlank("eventName", eventName);
+
+    emitterId = this._stripWhiteSpaces(emitterId);
+    eventName = this._stripWhiteSpaces(eventName);
+    
+    return this.eventManagerHelper.setAction("BIND", {emitterId: emitterId, eventName: eventName})
+  }
+
+  _bind(listenerId, emitterId, eventName, callback){
+    this._log(`BIND: ${emitterId}.${eventName} BY ${listenerId}`);
+    
+    if(!this.listeners[listenerId]){
+      throw new EventManagerError("The listener #" + listenerId + " hasn't been registered.");
+    }
+
+    if(!this.bindings[listenerId]){
+      this.bindings[listenerId] = {};
+    }
+
+    if(!this.bindings[listenerId][emitterId]){
+      this.bindings[listenerId][emitterId] = {};
+    }
+
+    if(!this.bindings[listenerId][emitterId][eventName]){
+      this.bindings[listenerId][emitterId][eventName] = [];
+    }
+
+    this.bindings[listenerId][emitterId][eventName].push(this.nanoEvents.on(emitterId + "." + eventName, callback))
+  }
+
+  emit(emitterId, eventName, data = null){
+    this._log(`EMIT: ${emitterId}.${eventName}`);
+    this._log(data);
+
+    this._throwErrorIfNotStringOrBlank("emitterId", emitterId);
+    this._throwErrorIfNotStringOrBlank("eventName", eventName);
+
+    emitterId = this._stripWhiteSpaces(emitterId);
+    eventName = this._stripWhiteSpaces(eventName);
+    
+    if(!this.emitters[emitterId]){
+      throw new EventManagerError("The emitter #" + emitterId + " hasn't been registered.");
+    }
+
+    this.nanoEvents.emit(emitterId + "." + eventName, data);
+  }
+
+  unbind(emitterId, eventName = ''){
+    this._throwErrorIfNotString("emitterId", emitterId);
+    this._throwErrorIfNotString("eventName", eventName);
+    emitterId = this._stripWhiteSpaces(emitterId);
+    eventName = this._stripWhiteSpaces(eventName);
+    
+    return this.eventManagerHelper.setAction("UNBIND", {emitterId: emitterId, eventName: eventName})
+  }
+
+  _unbind(listenerId, emitterId, eventName){
+    this._log(`UNBIND: ${emitterId || "*"}.${eventName || "*"} BY ${listenerId}`);
+
+    if(!listenerId){
+      this._unbindAll(); return;
+    }
+
+    if(!emitterId){
+      this._unbindWithListnerId(listenerId); return;
+    }
+
+    if(!eventName){
+      this._unbindWithEmitterId(listenerId, emitterId); return;
+    }
+
+    this._unbindWithEventName(listenerId, emitterId, eventName);
+  }
+
+  _unbindAll(){
+    unbindAll(this.nanoEvents);
+    this.bindings = {};
+  }
+  
+  _unbindWithListnerId(listenerId){
+    
+    if(!this.bindings[listenerId]) return;
+      
+    Object.keys(this.bindings[listenerId]).forEach( emitterId =>  {
+      this._unbindWithEmitterId(listenerId, emitterId);
+    })
+
+    delete this.bindings[listenerId];
+  }
+
+  _unbindWithEmitterId(listenerId, emitterId){
+    
+    if(!this.bindings[listenerId] || !this.bindings[listenerId][emitterId]) return;
+      
+    Object.keys(this.bindings[listenerId][emitterId]).forEach( eventName => {
+      this._unbindWithEventName(listenerId, emitterId, eventName);
+    })
+
+    delete this.bindings[listenerId][emitterId];
+  }
+
+  _unbindWithEventName(listenerId, emitterId, eventName){
+    
+    if(!this.bindings[listenerId] || !this.bindings[listenerId][emitterId] || !this.bindings[listenerId][emitterId][eventName]) return;
+
+    this.bindings[listenerId][emitterId][eventName].forEach(binding => {
+      binding();
+    });
+
+    delete this.bindings[listenerId][emitterId][eventName];
+  }
+
+  clearAll(){
+    unbindAll(this.nanoEvents);
+    this.bindings = {};
+    this.emitters = {};
+    this.listeners = {};
+    this.globalBindings = {};
+  }
+
+  events(){
+    return this.nanoEvents.events;
+  }
+
+  _throwErrorIfNotStringOrBlank(name, value){
+    this._throwErrorIfNotString(name, value);
+    if(value === ""){
+      throw new EventManagerError(name + " can't be blank.");
+    }
+  }
+
+  _throwErrorIfNotString(name, value){
+    if(!util.isString(value)){
+      throw new EventManagerError(name + " must be a string.");
+    }
+  }
+
+  _stripWhiteSpaces(str){
+    return str.replace(/\s+/g, "");
+  }
+
+  _log(message){
+    if(this.enableLogging) logger.log(message);
+  }
+
+}
+
+
+
+class EventManagerError extends Error {}
+
+export default new EventManager();
