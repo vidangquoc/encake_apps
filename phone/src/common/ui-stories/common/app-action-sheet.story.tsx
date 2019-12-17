@@ -37,17 +37,15 @@ const props = () => {
 
 storiesOf('Common', module)
 .addDecorator(AppRootDecorator)
-.add('Boot', () => {
-  return <Text>Booted</Text>
-})
-/*
-.add('Action Sheet', () => {
+.add('Action Sheet', () => <ActionSheetStory/> )
+
+const ActionSheetStory = () => {
   const [open, setOpen] = useState(true);
   return (
     <View style={{width: '100%', height: '100%'}}>
-      <Button title="Open Action Sheet" onPress={() => { setOpen(true) }} />
-      <AppActionSheet {...props()} open={open} onClose={ () => {setOpen(false) }} />
+      <Button title="Open Action Sheet" onPress={() => { setOpen(true)  }} />
+      <AppActionSheet {...props()} open={open} onClose={ () => { setOpen(false) }} />
     </View>
   )
-})
-*/
+}
+
