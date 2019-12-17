@@ -1,17 +1,26 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+import {Point} from '../../../models/point';
 
-function actionButtonsOnSkillHoc(WrappedComponent){
+const actionButtonsOnSkillHoc = (WrappedComponent) => {
 
-  function ActionButtonsOnSkillHoc (props){
+  interface ActionButtonsOnSkillHocProps {
+    open: boolean;
+    point: Point;
+    stage: string;
+    showReminding: boolean;
+    firstListening: boolean;
+  }
+
+  const ActionButtonsOnSkillHoc: React.FC<ActionButtonsOnSkillHocProps> = ({
+    point,
+    stage,
+    showReminding,
+    firstListening
+  }) => {
     
-    function calculateActiveButtons(){
+    const calculateActiveButtons = () => {
 
-      let activeButtons = {};
-      const stage = props.stage;
-      const point = props.point;
-      const showReminding = props.showReminding;
-      const firstListening = props.firstListening;
+      const activeButtons: any = {};
             
       const skill = point.reviewedSkill;
       const isPrivatePoint = point.isPrivate;
@@ -141,12 +150,14 @@ function actionButtonsOnSkillHoc(WrappedComponent){
     return <WrappedComponent {...props} activeButtons={calculateActiveButtons()} />
   }
 
+  /*
   ActionButtonsOnSkillHoc.propTypes = {
     point: PropTypes.object.isRequired,
     stage: PropTypes.string.isRequired,
     showReminding: PropTypes.bool.isRequired,
     firstListening: PropTypes.bool.isRequired,
   }
+  */
 
   return ActionButtonsOnSkillHoc;
 

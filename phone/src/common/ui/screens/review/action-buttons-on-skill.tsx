@@ -1,6 +1,5 @@
 import React from 'react';
 import {AppActionSheet} from '../../common/app-action-sheet';
-//import {actionButtonsOnSkillHoc} from './action-buttons-on-skill.hoc';
 
 interface ActionButtonsOnSkillProps{
   open: boolean;

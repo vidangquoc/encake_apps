@@ -5,7 +5,7 @@ import {ActionButtonsOnSkillHoc} from '../../ui/review/action-buttons-on-skill';
 import {ReviewPageDecorator} from '../decorators/decorators.deco';
 import {interpret as point} from '../test-data/point.data';
 
-let props = {
+const props = {
   stage: 'asking',
   point: point,
   open: true,

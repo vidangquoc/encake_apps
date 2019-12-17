@@ -17,10 +17,10 @@
 //require('./screens/recover-password.screen.story');
 //require('./screens/point-form.story');
 //require('./screens/point-list.screen.story');
-require('./screens/review/review-action-buttons-on-skill.story');
+//require('./screens/review/review-action-buttons-on-skill.story');
+require('./screens/review/review-action-buttons-on-skill-on-screen.story');
 
 //require('./review/review-action-buttons-on-skill.hoc.story');
-//require('./review/review-on-screen-action-buttons-on-skill.story');
 //require('./review/review-on-screen-action-buttons-on-skill.hoc.story');
 //require('./review/review-bottom-buttons.story');
 //require('./review/review-mode.story');
