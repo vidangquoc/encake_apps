@@ -1,5 +1,5 @@
 import React, {Fragment, useState, useEffect} from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, BackHandler} from 'react-native';
 import {Button, Divider} from 'react-native-elements';
 
 interface ActionSheetItemProps {
@@ -25,11 +25,6 @@ export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelI
 
   const [isOpen, setIsOpen] = useState(open);
 
-  const handleCancel = () => {
-    setIsOpen(false);
-    onClose();
-  }
-
   const close = () => {
     setIsOpen(false);
     onClose();
@@ -38,6 +33,23 @@ export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelI
   useEffect(() => {
     setIsOpen(open);
   }, [open]);
+
+  useEffect(() => {
+
+    const handler = () => {
+      if(isOpen){
+        close();
+        return true;
+      }
+      return false;
+    };
+
+    BackHandler.addEventListener('hardwareBackPress', handler);
+
+    return () => {
+      BackHandler.removeEventListener('hardwareBackPress', handler);
+    }
+  })
 
   if(!isOpen){
     return null;
