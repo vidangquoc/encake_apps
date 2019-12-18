@@ -19,8 +19,8 @@
 //require('./screens/point-list.screen.story');
 //require('./screens/review/review-action-buttons-on-skill.story');
 //require('./screens/review/review-action-buttons-on-skill-on-screen.story');
-require('./screens/review/review-bottom-buttons.story');
-//require('./review/review-mode.story');
+//require('./screens/review/review-bottom-buttons.story');
+require('./screens/review/review-mode.story');
 
 //require('./review/review-decorated-point-content.story');
 //require('./review/review-point-example.story');
