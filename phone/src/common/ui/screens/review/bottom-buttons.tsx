@@ -1,10 +1,10 @@
 import React, {useState} from 'react';
 import {Point} from '../../../models/point';
 import {ActionButtonsOnSkill} from './action-buttons-on-skill';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, StyleSheet, Text} from 'react-native';
 import {If} from '../../common/if';
-import {TextBig} from '../../common/app-texts';
-import {ButtonNormal, ButtonBig, ButtonBigger} from '../../common/app-buttons';
+import {TextBig, TextBig1, TextBig2, TextBig3} from '../../common/app-texts';
+import {ButtonBigger} from '../../common/app-buttons';
 import {Colors} from '../../styles/colors';
 
 interface BottomButtonsProps{
@@ -13,22 +13,14 @@ interface BottomButtonsProps{
   firstListening: boolean;
   showReminding: boolean;
   assertingQuestion: string;
-  onActionButtonOnSkillClick: () => void;
-  onAskingRemindButtonClick: () => void;
-  onAskingNextButtonClick: () => void;
-  onAssertingNoButtonClick: () => void;
-  onAssertingYesButtonClick: () => void;
+  onActionButtonOnSkillPress: () => void;
+  onAskingRemindButtonPress: () => void;
+  onAskingNextButtonPress: () => void;
+  onAssertingNoButtonPress: () => void;
+  onAssertingYesButtonPress: () => void;
   onReinforcingFinish: () => void; 
-  onFirstListeningClick: () => void;
+  onFirstListeningPress: () => void;
 }
-
-const style = StyleSheet.create({
-  buttonContainer: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-  }  
-})
 
 export const BottomButtons: React.FC<BottomButtonsProps> = ({
   point,
@@ -36,26 +28,26 @@ export const BottomButtons: React.FC<BottomButtonsProps> = ({
   firstListening,
   showReminding,
   assertingQuestion,
-  onActionButtonOnSkillClick,
-  onAskingRemindButtonClick,
-  onAskingNextButtonClick,
-  onAssertingNoButtonClick,
-  onAssertingYesButtonClick,
+  onActionButtonOnSkillPress,
+  onAskingRemindButtonPress,
+  onAskingNextButtonPress,
+  onAssertingNoButtonPress,
+  onAssertingYesButtonPress,
   onReinforcingFinish, 
-  onFirstListeningClick,
+  onFirstListeningPress,
 }) => {
   
   const [actionButtonsOnSkillShown, setActionButtonsOnSkillShown] = useState(false);
 
-  const handleMoreActionsButtonClicked = () => {
+  const handleMoreActionsButtonPressed = () => {
     setActionButtonsOnSkillShown(true);
   }
 
-  const handleAskingNextButtonClick = () => {
+  const handleAskingNextButtonPress = () => {
     if( firstListening ){
-      onFirstListeningClick();
+      onFirstListeningPress();
     }else{
-      onAskingNextButtonClick();
+      onAskingNextButtonPress();
     }
   }
 
@@ -64,58 +56,91 @@ export const BottomButtons: React.FC<BottomButtonsProps> = ({
   }
 
   return (
-    <View>
-      
+    <View style={style.container}>
       <If e={stage === 'asserting'}>
-        <View><TextBig>{assertingQuestion}</TextBig></View>
+        <View style={style.assertingQuestion}>
+          <TextBig3 style={style.assertingText}>{assertingQuestion}</TextBig3>
+        </View>
       </If>
-      
-      <View style={style.buttonContainer}>
+      <View style={style.buttons}>
         <If e={stage === 'asking' || stage === 'asserting'}>
-          <ButtonBigger icon={{name: 'list', size: 40}} onPress={handleMoreActionsButtonClicked} disabled={firstListening} />
+          <ButtonBigger 
+            buttonStyle={style.buttonMargin} 
+            icon={{name: 'list', size: 30}} 
+            onPress={handleMoreActionsButtonPressed} 
+            disabled={firstListening} 
+            color={Colors.light} 
+          />
         </If>
-        <If e = {stage === 'asking'}>
-          <ButtonBigger title="Nhắc" onPress={onAskingRemindButtonClick} disabled={firstListening} style={{backgroundColor: Colors.warning}} />
-          {/* 
-          <ButtonBigger onClick={handleAskingNextButtonClick} className='bottom-button' size='large'>
-            {!props.firstListening && <span>Tiếp </span>} <FontAwesomeIcon icon={faArrowRight} />
-          </ButtonBigger>
-          */}
+        <If e={stage === 'asking'}>
+          <ButtonBigger 
+            buttonStyle={[style.button, style.buttonMargin]} 
+            title="Nhắc" 
+            onPress={onAskingRemindButtonPress} 
+            disabled={firstListening} 
+            color={Colors.warning} 
+            icon={{name: 'help-outline', size: 30, color: 'white', type: 'material-community'}}
+            iconRight={true}
+          />
+          <ButtonBigger 
+            buttonStyle={[style.button, style.buttonMargin]} 
+            title={firstListening ? '' : 'Tiếp'} 
+            onPress={handleAskingNextButtonPress} 
+            icon={{name: 'arrow-forward', size: 30, color: 'white'}} 
+            iconRight={true} 
+          />
+        </If>
+        <If e={stage === 'asserting'}>
+          <ButtonBigger 
+            buttonStyle={[style.button, style.buttonMargin]} 
+            title="Không" 
+            onPress={onAssertingNoButtonPress} 
+            color={Colors.warning}
+            
+          />
+          <ButtonBigger 
+            buttonStyle={[style.button, , style.buttonMargin]} 
+            title="Đúng" 
+            onPress={onAssertingYesButtonPress}
+          />
+        </If>
+        <If e={stage === 'reinforcing'} >
+          <ButtonBigger 
+            buttonStyle={[style.button, style.buttonMargin]} 
+            title="Tiếp" onPress={onReinforcingFinish} 
+            icon={{name: 'arrow-forward', size: 30, color: 'white'}} 
+            iconRight={true} 
+          />
         </If>
       </View>
-
-      <ActionButtonsOnSkill onActionButtonOnSkillClick={onActionButtonOnSkillClick} activeButtons={{}} open={actionButtonsOnSkillShown} onClose={handleActionButtonsOnSkillClose} />
-
+      <ActionButtonsOnSkill onActionButtonOnSkillPress={onActionButtonOnSkillPress} activeButtons={{}} open={actionButtonsOnSkillShown} onClose={handleActionButtonsOnSkillClose} />
     </View>
   );
-
-/*
-  return (
-
-<div className="bottom_btns">
-  <div>
-    {props.stage === 'asserting' &&
-      <span>
-        <AppButton onClick={props.onAssertingNoButtonClick} className="bottom-button" size='large' color='warning' >
-          Không
-        </AppButton>
-        <AppButton onClick={props.onAssertingYesButtonClick} className="bottom-button" size='large' >
-            Đúng
-        </AppButton>
-      </span>
-    }
-
-    {props.stage === 'reinforcing' &&
-      <span>
-        <AppButton onClick={props.onReinforcingFinish} className="bottom-button" size='large' >
-            <span>Tiếp</span> <FontAwesomeIcon icon={faArrowRight} />
-        </AppButton>
-      </span>
-    }
-
-  </div>
-</div>
-
-  );
- */
 }
+
+const style = StyleSheet.create({
+  container: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+  },
+  assertingQuestion: {
+    textAlign: 'center',
+    paddingBottom: 5
+  },
+  assertingText: {
+    color: Colors.secondary
+  },
+  buttons: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingBottom: 3,
+  },
+  buttonMargin: {
+    marginHorizontal: 1,
+  },
+  button: {
+    minWidth: 120,
+  }  
+})

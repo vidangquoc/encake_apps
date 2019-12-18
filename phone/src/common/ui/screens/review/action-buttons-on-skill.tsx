@@ -5,13 +5,13 @@ interface ActionButtonsOnSkillProps{
   open: boolean;
   activeButtons: any;
   onClose: () => void;
-  onActionButtonOnSkillClick: (name: string) => void;
+  onActionButtonOnSkillPress: (name: string) => void;
 }
 
-export const ActionButtonsOnSkill: React.FC<ActionButtonsOnSkillProps> = ({open, onClose, activeButtons, onActionButtonOnSkillClick}) => {
+export const ActionButtonsOnSkill: React.FC<ActionButtonsOnSkillProps> = ({open, onClose, activeButtons, onActionButtonOnSkillPress}) => {
   
   const handlePress = (actioName: string) => {
-    onActionButtonOnSkillClick(actioName);
+    onActionButtonOnSkillPress(actioName);
   }
 
   const enabledButtons = activeButtons;

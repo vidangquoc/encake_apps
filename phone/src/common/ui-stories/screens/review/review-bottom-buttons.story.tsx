@@ -1,6 +1,6 @@
 import React from 'react';
 import {storiesOf} from '../../StoriesOf';
-import { action } from '@storybook/addon-actions';
+import {action} from '@storybook/addon-actions';
 import point from '../../test-data/point.data';
 import {BottomButtons} from '../../../ui/screens/review/bottom-buttons';
 import {ReviewPageDecorator} from '../../decorators/decorators.deco';
@@ -13,13 +13,13 @@ const props = () => {
     firstListening: false,
     showReminding: false,
     assertingQuestion: 'Bạn đoán đúng không?',
-    onAskingRemindButtonClick: () => {console.log('Asking Remind Click')},
-    onAskingNextButtonClick: () => {console.log('Asking Next Click')},
-    onAssertingNoButtonClick: () => {console.log('Asserting No Click')},
-    onAssertingYesButtonClick: () => {console.log('Asserting Yes Click')},
-    onActionButtonOnSkillClick: () => {console.log('Action Button Click')},
-    onFirstListeningClick: () => {console.log('First Listening Click')},
-    onReinforcingFinish: () => {console.log('Reinforcing Click')},
+    onAskingRemindButtonPress: action('Asking Remind Press'),
+    onAskingNextButtonPress: action('Asking Next Press'),
+    onAssertingNoButtonPress: action('Asserting No Press'),
+    onAssertingYesButtonPress: action('Asserting Yes Press'),
+    onActionButtonOnSkillPress: action('Action Button Press'),
+    onFirstListeningPress: action('First Listening Press'),
+    onReinforcingFinish: action('Reinforcing Press'),
   }
 }
 

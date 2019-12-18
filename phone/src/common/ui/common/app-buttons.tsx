@@ -11,12 +11,13 @@ interface AppButtonProps{
   loading?: boolean;
   type?: any;
   icon?: IconProps;
-  iconRight?: IconProps;
+  iconRight?: boolean;
+  buttonStyle?: any;
   onPress?: () => void;
 }
 
-const AppButton = ({height, color = Colors.primary, fontSize, ...otherProps}) => {
-  return <Button {...otherProps} buttonStyle={{height: height, backgroundColor: color}} titleStyle={{fontSize: fontSize}} />
+const AppButton = ({height, color = Colors.primary, fontSize, buttonStyle = {}, ...otherProps}) => {
+  return <Button {...otherProps} buttonStyle={[buttonStyle, {height: height, backgroundColor: color}]} titleStyle={{fontSize: fontSize}} />
 }
 
 export const ButtonNormal: React.FC<AppButtonProps> = ({...props}) => {

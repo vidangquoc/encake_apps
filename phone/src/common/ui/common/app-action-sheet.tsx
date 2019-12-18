@@ -121,7 +121,7 @@ const style = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     height: 2000,
-    backgroundColor: 'rgba(0,0,0,0.1)', //needsOffscreenAlphaCompositing
+    backgroundColor: 'rgba(0,0,0,0.7)', //needsOffscreenAlphaCompositing
   },  
   sheet: {
     width: '100%',
