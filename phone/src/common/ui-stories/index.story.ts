@@ -1,7 +1,7 @@
 //require('./test.story');
 //require('./common/app-loader.story');
 //require('./common/app-texts.story');
-//require('./common/app-buttons.story');
+require('./common/app-buttons.story');
 //require('./common/inline.story');
 //require('./common/app-search-bar.story');
 //require('./common/app-picker.story');
@@ -18,11 +18,9 @@
 //require('./screens/point-form.story');
 //require('./screens/point-list.screen.story');
 //require('./screens/review/review-action-buttons-on-skill.story');
-require('./screens/review/review-action-buttons-on-skill-on-screen.story');
+//require('./screens/review/review-action-buttons-on-skill-on-screen.story');
+require('./screens/review/review-bottom-buttons.story');
 
-//require('./review/review-action-buttons-on-skill.hoc.story');
-//require('./review/review-on-screen-action-buttons-on-skill.hoc.story');
-//require('./review/review-bottom-buttons.story');
 //require('./review/review-mode.story');
 //require('./review/review-decorated-point-content.story');
 //require('./review/review-point-example.story');
@@ -48,6 +46,8 @@ require('./screens/review/review-action-buttons-on-skill-on-screen.story');
 //require('./review/review-feedback-no-more-points.story');
 //require('./review/review.story');
 //require('./review/review.story.hoc');
+//require('./review/review-action-buttons-on-skill.hoc.story');
+//require('./review/review-on-screen-action-buttons-on-skill.hoc.story');
 
 //require('./profile.story');
 //require('./common/common.story');

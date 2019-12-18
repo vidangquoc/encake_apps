@@ -1,6 +1,6 @@
 import React, {Fragment, useState, useEffect} from 'react';
-import {View, Text, StyleSheet, BackHandler} from 'react-native';
-import {Button, Divider} from 'react-native-elements';
+import {View, StyleSheet, BackHandler} from 'react-native';
+import {Button} from 'react-native-elements';
 
 interface ActionSheetItemProps {
   title?: string;
@@ -20,7 +20,7 @@ interface ActionSheetProps{
   textColor?: string;
   iconSize?: number;
   iconColor?: string;
-  onClose: () => void,
+  onClose: () => void;
 }
 
 export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelItem = {}, textColor = 'black', iconColor = 'black', iconSize = 30, onClose}) => {
@@ -120,7 +120,7 @@ const style = StyleSheet.create({
     flexDirection: 'column-reverse',
     alignItems: 'center',
     width: '100%',
-    height: '100%',
+    height: 2000,
     backgroundColor: 'rgba(0,0,0,0.1)', //needsOffscreenAlphaCompositing
   },  
   sheet: {

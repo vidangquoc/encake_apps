@@ -1,33 +1,40 @@
 import React from 'react';
-import {Button} from 'react-native-elements';
-import {textStyle} from '../styles/text.style';
+import {Button, IconProps} from 'react-native-elements';
+import {ButtonSizes} from '../styles/button-sizes';
+import {FontSizes} from '../styles/font-sizes';
+import {Colors} from '../styles/colors';
 
 interface AppButtonProps{
-  title: any;
-  style?: any;
-  containerStyle?: any;
+  title?: string;
+  color?: Colors;
   disabled?: boolean;
   loading?: boolean;
   type?: any;
+  icon?: IconProps;
+  iconRight?: IconProps;
   onPress?: () => void;
 }
 
-export const ButtonNormal: React.FC<AppButtonProps> = ({style, ...otherProps}) => {
-  return <Button {...otherProps} buttonStyle={style} titleStyle={textStyle.textBig1} />
+const AppButton = ({height, color = Colors.primary, fontSize, ...otherProps}) => {
+  return <Button {...otherProps} buttonStyle={{height: height, backgroundColor: color}} titleStyle={{fontSize: fontSize}} />
+}
+
+export const ButtonNormal: React.FC<AppButtonProps> = ({...props}) => {
+  return <AppButton {...props} height={ButtonSizes.normal} fontSize={FontSizes.big1} />
 } 
 
-export const ButtonBig: React.FC<AppButtonProps> = ({style, ...otherProps}) => {
-  return <Button {...otherProps} titleStyle={textStyle.textBig2} />
+export const ButtonBig: React.FC<AppButtonProps> = (props) => {
+  return <AppButton {...props} height={ButtonSizes.big} fontSize={FontSizes.big2} />
 }
 
-export const ButtonBigger: React.FC<AppButtonProps> = ({style, ...otherProps}) => {
-  return <Button {...otherProps} titleStyle={textStyle.textBig4} />
+export const ButtonBigger: React.FC<AppButtonProps> = (props) => {
+  return <AppButton {...props} height={ButtonSizes.bigger} fontSize={FontSizes.big4} />
 }
 
-export const ButtonSmall: React.FC<AppButtonProps> = ({style, ...otherProps}) => {
-  return <Button {...otherProps} titleStyle={[textStyle.textBig, {paddingTop: 0, paddingBottom: 2}]} />
+export const ButtonSmall: React.FC<AppButtonProps> = (props) => {
+  return <AppButton {...props} height={ButtonSizes.small} fontSize={FontSizes.big} />
 }
 
-export const ButtonSmaller: React.FC<AppButtonProps> = ({style, ...otherProps}) => {
-  return <Button {...otherProps} titleStyle={[textStyle.textNormal, {paddingTop: 0, paddingBottom: 2}]} />
+export const ButtonSmaller: React.FC<AppButtonProps> = (props) => {
+  return <AppButton {...props} height={ButtonSizes.smaller} fontSize={FontSizes.normal} />
 }
