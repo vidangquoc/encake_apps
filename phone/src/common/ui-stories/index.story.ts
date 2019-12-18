@@ -1,7 +1,7 @@
 //require('./test.story');
 //require('./common/app-loader.story');
 //require('./common/app-texts.story');
-require('./common/app-buttons.story');
+//require('./common/app-buttons.story');
 //require('./common/inline.story');
 //require('./common/app-search-bar.story');
 //require('./common/app-picker.story');
@@ -20,8 +20,8 @@ require('./common/app-buttons.story');
 //require('./screens/review/review-action-buttons-on-skill.story');
 //require('./screens/review/review-action-buttons-on-skill-on-screen.story');
 require('./screens/review/review-bottom-buttons.story');
-
 //require('./review/review-mode.story');
+
 //require('./review/review-decorated-point-content.story');
 //require('./review/review-point-example.story');
 //require('./review/review-clickable-text.story');
