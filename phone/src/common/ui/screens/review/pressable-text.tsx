@@ -38,7 +38,8 @@ const style = StyleSheet.create({
     minWidth: 44,
   },
   wordMarginLeft: {
-    marginLeft: 5
+    marginLeft: 2,
+    marginBottom: 2
   },
   text: {
     color: Colors.secondary

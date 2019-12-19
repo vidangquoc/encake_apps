@@ -22,8 +22,8 @@
 //require('./screens/review/review-bottom-buttons.story');
 //require('./screens/review/review-mode.story');
 //require('./screens/review/review-decorated-point-content.story');
-require('./screens/review/review-pressable-text.story');
-//require('./screens/review/review-point-example.story');
+//require('./screens/review/review-pressable-text.story');
+require('./screens/review/review-point-example.story');
 
 //require('./review/review-illustrating-image-shower.story');
 //require('./review/review-insert-blank-to-question.story');

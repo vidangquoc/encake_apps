@@ -15,7 +15,7 @@ export const DecoratedPointContent: React.FC<DecoratedPointContentProps> = ({spl
     <Text>
       {groups.map((group, groupIndex) => {
         return (
-          <Text>
+          <Text key={groupIndex} >
             {group.map((item, itemIndex)=>{
               const itemStyle: any[] = [style.item];
               if(groupIndex % 2 === 0){
@@ -28,7 +28,7 @@ export const DecoratedPointContent: React.FC<DecoratedPointContentProps> = ({spl
               if(groupIndex === 0 && itemIndex === 0){
                 itemStyle.push(style.firstItem);
               }
-              return <Text style={itemStyle} >{item}</Text>
+              return <Text key={itemIndex} style={itemStyle} >{item}</Text>
             })}
           </Text>
         )
