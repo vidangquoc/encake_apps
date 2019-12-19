@@ -21,10 +21,10 @@
 //require('./screens/review/review-action-buttons-on-skill-on-screen.story');
 //require('./screens/review/review-bottom-buttons.story');
 //require('./screens/review/review-mode.story');
-require('./screens/review/review-decorated-point-content.story');
+//require('./screens/review/review-decorated-point-content.story');
+require('./screens/review/review-pressable-text.story');
+//require('./screens/review/review-point-example.story');
 
-//require('./review/review-point-example.story');
-//require('./review/review-clickable-text.story');
 //require('./review/review-illustrating-image-shower.story');
 //require('./review/review-insert-blank-to-question.story');
 //require('./review/review-asserting-question-setter.story');
