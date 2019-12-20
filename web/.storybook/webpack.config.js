@@ -19,13 +19,15 @@ module.exports = ({config, mode}) => {
       {
         loader: "react-native-web-image-loader",
         options: {
-          name: "[name].[ext]",
-          scalings: { "": 1, "@2x": 2, "@3x": 3 }
+          limit: 10000,
+          name: "static/media/[name].[hash:8].[ext]",
+          scalings: { "": 1}
         }
       }
     ]
   });
   
+  /*
   config.module.rules.unshift({
     test: [/\.bmp$/, /\.gif$/, /\.jpe?g$/, /\.png$/],
     loader: require.resolve("url-loader"),
@@ -34,6 +36,7 @@ module.exports = ({config, mode}) => {
       name: "static/media/[name].[hash:8].[ext]"
     }
   });
+  */
 
   /*
   config.module.rules.unshift({
