@@ -10,21 +10,21 @@ import big3 from './images/big_lovely_cat.jpg';
 import medium3 from './images/medium_lovely_cat.jpg';
 import small3 from './images/small_lovely_cat.jpg';
 
-let images = [
+const images = [
   {
-    bigUrl: big1,
-    mediumUrl: medium1,
-    smallUrl: small1,
+    big: big1,
+    medium: medium1,
+    small: small1,
   },
   {
-    bigUrl: big2,
-    mediumUrl: medium2,
-    smallUrl: small2,
+    big: big2,
+    medium: medium2,
+    small: small2,
   },
   {
-    bigUrl: big3,
-    mediumUrl: medium3,
-    smallUrl: small3,
+    big: big3,
+    medium: medium3,
+    small: small3,
   }
 ];
 
