@@ -1,0 +1,66 @@
+import {apiService} from './api.service';
+import {authDataService} from './auth-data.service';
+import {User} from '../../models/user';
+
+export class AuthService{
+
+  async logIn(credentials){
+    try{
+      const response: any = await apiService.post('sessions', {user: credentials});
+      authDataService.setCurrentUser(this.userFromJson(response.data));
+    }catch(error){
+      if(error.status === 422){
+        error.message = error.data.message;
+      }
+      throw(error);
+    }
+  }
+
+  logOut(){
+    authDataService.unsetCurrentUser(); 
+  }
+
+  async findCurrentUser(){
+
+    if(authDataService.currentUser){
+      return authDataService.currentUser;
+    }else if(authDataService.currentUserFromLocalStorage){
+      let user = authDataService.currentUserFromLocalStorage;
+      const credentials = {user_id: user.id, auth_token: user.authToken};
+      const response: any = await apiService.post('sessions/authenticate_by_token', {user: credentials});
+      user = this.userFromJson(response.data);
+      authDataService.setCurrentUser(user);
+      return user;
+    }else{
+      return null;
+    }
+  }
+
+  async requestAnonymousToken(){
+    if(authDataService.currentUser || authDataService.currentUserFromLocalStorage){
+      authDataService.unsetCurrentAnonymousToken();
+      return "Active User";
+    }else{
+      const anonymousToken = authDataService.currentAnonymousToken || authDataService.currentAnonymousTokenFromLocalStorage;
+      if(anonymousToken){
+        authDataService.setCurrentAnonymousToken(anonymousToken);
+        return anonymousToken;
+      }else{
+        const response: any = await apiService.post('sessions/create_anonymous');
+        authDataService.setCurrentAnonymousToken(response.data.auth_token);
+        return response.data.auth_token;
+      }
+    }  
+  }
+
+  private userFromJson(json: any): User{
+    const user = new User();
+    user.id = json.id;
+    user.firstName = json.first_name;
+    user.lastName = json.last_name;
+    user.authToken = json.auth_token;
+    return user;
+  }
+}
+
+export const authService = new AuthService();
