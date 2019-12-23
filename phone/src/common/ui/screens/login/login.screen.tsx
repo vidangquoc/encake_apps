@@ -100,7 +100,7 @@ const LoginScreen: React.FC<Props> = ({
           onPress={handleSubmit}
           disabled={isLogging}
           loading={isLogging}
-          style={{minWidth: 110}}
+          buttonStyle={{minWidth: 110}}
         />
         <View style={{paddingLeft: 20}}>
           <ButtonSmall

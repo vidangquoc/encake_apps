@@ -96,7 +96,7 @@ const RecoverPasswordScreen: React.FC<Props> = ({
               onPress={handleSubmit}
               disabled={isRecovering}
               loading={isRecovering}
-              style={{minWidth: 130}}
+              buttonStyle={{minWidth: 130}}
             />
         </View>
       </Fragment>

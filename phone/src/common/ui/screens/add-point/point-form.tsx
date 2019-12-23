@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {StyleSheet} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
-import {View, ScrollView} from 'react-native';
+import {View, ScrollView, SafeAreaView} from 'react-native';
 import {AppInput} from '../../common/app-input';
 import {AppLoader} from '../../common/app-loader';
 import {ButtonNormal} from '../../common/app-buttons';
@@ -59,71 +59,73 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
   }
 
   return (
-    <ScrollView style={style.container}>
-      <View style={[formStyle.group]}>
-        <AppInput
-          requiredLabel="Từ"
-          errorMessage={errors.content} 
-          value={ownPoint.content} 
-          onChangeText={(val) => {handleInputChange('content', val)}} 
-        />        
-      </View>
-      <View style={[formStyle.group]} >
-        <AppInput 
-          label="Tách Từ" 
-          value={ownPoint.splitContent} 
-          onChangeText={(val) => {handleInputChange('splitContent', val)}} 
-        />
-      </View>
-      <View style={[formStyle.group]} >
-        <AppPicker 
-          requiredLabel="Từ Loại"
-          blankItemLabel = " "
-          errorMessage = {errors.pointType}
-          selectedValue={ownPoint.pointType}
-          options={pointTypes}
-          onValueChange={(val) => { {handleInputChange('pointType', val)} }} 
-        />
-      </View>
-      <View style={[formStyle.group]} >
-        <AppInput 
-          label="Phiên Âm" 
-          value={ownPoint.pronunciation} 
-          onChangeText={(val) => {handleInputChange('pronunciation', val)}} 
-        />
-      </View>
-      <View style={[formStyle.group]} >
-        <AppInput 
-          requiredLabel="Nghĩa Tiếng Việt"
-          errorMessage = {errors.meaning}
-          value={ownPoint.meaning} 
-          onChangeText={(val) => {handleInputChange('meaning', val)}} 
-        />
-      </View>
-      <View style={[formStyle.group]} >
-        <AppInput 
-          requiredLabel="Ví Dụ" 
-          errorMessage = {errors['mainExample.content']}
-          value={example.content} 
-          onChangeText={(val) => {handleExampleChange('content', val)}} 
-        />
-      </View>
-      <View style={[formStyle.group]} >
-        <AppInput 
-          requiredLabel="Dịch Ví Dụ" 
-          errorMessage = {errors['mainExample.meaning']}
-          value={example.meaning} 
-          onChangeText={(val) => {handleExampleChange('meaning', val)}} 
-        />
-      </View>
-      <View style={[formStyle.group, formStyle.leftPadding]} >
-        <ButtonNormal 
-          title={mode == 'edit' ? 'Cập Nhật' : 'Thêm'}
-          onPress={handleSubmit}
-          disabled={isSubmitting}
-          loading={isSubmitting}
-          style={{minWidth: 100}}
-        />
+    <ScrollView >
+      <View style={style.container}>
+        <View style={[formStyle.group]}>
+          <AppInput
+            requiredLabel="Từ"
+            errorMessage={errors.content} 
+            value={ownPoint.content} 
+            onChangeText={(val) => {handleInputChange('content', val)}} 
+          />        
+        </View>
+        <View style={[formStyle.group]} >
+          <AppInput 
+            label="Tách Từ" 
+            value={ownPoint.splitContent} 
+            onChangeText={(val) => {handleInputChange('splitContent', val)}} 
+          />
+        </View>
+        <View style={[formStyle.group]} >
+          <AppPicker 
+            requiredLabel="Từ Loại"
+            blankItemLabel = " "
+            errorMessage = {errors.pointType}
+            selectedValue={ownPoint.pointType}
+            options={pointTypes}
+            onValueChange={(val) => { {handleInputChange('pointType', val)} }} 
+          />
+        </View>
+        <View style={[formStyle.group]} >
+          <AppInput 
+            label="Phiên Âm" 
+            value={ownPoint.pronunciation} 
+            onChangeText={(val) => {handleInputChange('pronunciation', val)}} 
+          />
+        </View>
+        <View style={[formStyle.group]} >
+          <AppInput 
+            requiredLabel="Nghĩa Tiếng Việt"
+            errorMessage = {errors.meaning}
+            value={ownPoint.meaning} 
+            onChangeText={(val) => {handleInputChange('meaning', val)}} 
+          />
+        </View>
+        <View style={[formStyle.group]} >
+          <AppInput 
+            requiredLabel="Ví Dụ" 
+            errorMessage = {errors['mainExample.content']}
+            value={example.content} 
+            onChangeText={(val) => {handleExampleChange('content', val)}} 
+          />
+        </View>
+        <View style={[formStyle.group]} >
+          <AppInput 
+            requiredLabel="Dịch Ví Dụ" 
+            errorMessage = {errors['mainExample.meaning']}
+            value={example.meaning} 
+            onChangeText={(val) => {handleExampleChange('meaning', val)}} 
+          />
+        </View>
+        <View style={[formStyle.group, formStyle.leftPadding]} >
+          <ButtonNormal 
+            title={mode == 'edit' ? 'Cập Nhật' : 'Thêm'}
+            onPress={handleSubmit}
+            disabled={isSubmitting}
+            loading={isSubmitting}
+            buttonStyle={{minWidth: 100}}
+          />
+        </View>
       </View>
     </ScrollView>
   );

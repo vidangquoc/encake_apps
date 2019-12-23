@@ -7,17 +7,22 @@ import {Colors} from '../styles/colors';
 interface AppButtonProps{
   title?: string;
   color?: Colors;
+  textColor?: Colors;
   disabled?: boolean;
   loading?: boolean;
-  type?: any;
+  type?: string;
   icon?: IconProps;
   iconRight?: boolean;
   buttonStyle?: any;
   onPress?: () => void;
 }
 
-const AppButton = ({height, color = Colors.primary, fontSize, buttonStyle = {}, ...otherProps}) => {
-  return <Button {...otherProps} buttonStyle={[buttonStyle, {height: height, backgroundColor: color}]} titleStyle={{fontSize: fontSize}} />
+const AppButton = ({height, color = Colors.primary as string, textColor = 'white',  fontSize, type = '', buttonStyle = {}, ...otherProps}) => {
+  if(type==='clear' || type === 'outline'){
+    color = 'transparent';
+    textColor = Colors.primary;
+  }
+  return <Button {...otherProps} buttonStyle={[buttonStyle, {height: height, backgroundColor: color}]} titleStyle={{fontSize: fontSize, color: textColor}} />
 }
 
 export const ButtonNormal: React.FC<AppButtonProps> = ({...props}) => {

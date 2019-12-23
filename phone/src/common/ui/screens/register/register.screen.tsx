@@ -111,7 +111,7 @@ const RegisterScreen: React.FC<Props> = ({
               onPress={handleSubmit}
               disabled={isRegistering}
               loading={isRegistering}
-              style={{minWidth: 100}}
+              buttonStyle={{minWidth: 100}}
             />
         </View>
       </View>

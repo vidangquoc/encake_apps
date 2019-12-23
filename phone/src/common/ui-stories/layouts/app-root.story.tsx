@@ -18,7 +18,7 @@ const  AppRootTest = () => {
   const [state, setState] = useState({
     toastMessage: 'The message',
     toastDuration: "1000",
-    toastColor: "primary",
+    toastColor: "green",
   });
 
   const showToast = ()=> {

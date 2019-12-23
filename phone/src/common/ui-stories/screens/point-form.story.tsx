@@ -42,3 +42,6 @@ storiesOf('Screens.PointForm', module)
 .add('Not Ready', () => {
   return <PointForm {...props} point={interpret} isReady={false} />
 })
+.add('Submitting', () => {
+  return <PointForm {...props} point={interpret} isSubmitting={true} />
+})
