@@ -15,17 +15,17 @@
 //require('./screens/register.screen.story');
 //require('./screens/login.screen.story');
 //require('./screens/recover-password.screen.story');
-require('./screens/point-form.story');
-require('./screens/point-list.screen.story');
-require('./screens/review/review-action-buttons-on-skill.story');
+//require('./screens/point-form.story');
+//require('./screens/point-list.screen.story');
+//require('./screens/review/review-action-buttons-on-skill.story');
 //require('./screens/review/review-action-buttons-on-skill-on-screen.story');
 //require('./screens/review/review-bottom-buttons.story');
 //require('./screens/review/review-mode.story');
 //require('./screens/review/review-decorated-point-content.story');
 //require('./screens/review/review-pressable-text.story');
 //require('./screens/review/review-point-example.story');
-//require('./screens/review/review-illustrating-image.story');
-//require('./screens/review/review-illustrating-image-shower.story');
+require('./screens/review/review-illustrating-image-shower.story');
+require('./screens/review/review-illustrating-image-slider.story');
 
 //require('./review/review-insert-blank-to-question.story');
 //require('./review/review-asserting-question-setter.story');

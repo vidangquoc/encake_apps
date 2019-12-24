@@ -1,16 +1,16 @@
 import React, {useState} from 'react';
 import {StyleSheet, View, LayoutChangeEvent, TouchableOpacity} from 'react-native';
-import {Button, Icon} from 'react-native-elements';
+import {Icon} from 'react-native-elements';
 import {IllustratingImage} from './illustrating-image';
-import {IllustratingImageProps} from './illustrating-image-props';
+import {IllustratingImageShower} from './illustrating-image-shower';
 import {ButtonSizes} from '../../../styles/button-sizes';
 import {Colors} from '../../../styles/colors';
 
 interface IllustratingImageShowerProps{
-  images: IllustratingImageProps[];
+  images: IllustratingImage[];
 }
 
-export const IllustratingImageShower: React.FC<IllustratingImageShowerProps> = ({images = []}) => {
+export const IllustratingImageSlider: React.FC<IllustratingImageShowerProps> = ({images = []}) => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [imageSquareSize, setImageContainerSquareSize] = useState(10);
@@ -18,6 +18,7 @@ export const IllustratingImageShower: React.FC<IllustratingImageShowerProps> = (
   const handleLayoutChange = (event: LayoutChangeEvent) => {
     const width = event.nativeEvent.layout.width;
     const height = event.nativeEvent.layout.height;
+    //console.log('Slider: ', width, height);
     setImageContainerSquareSize( width < height ? width : height );
   }
 
@@ -40,7 +41,7 @@ export const IllustratingImageShower: React.FC<IllustratingImageShowerProps> = (
   return (
     <View style={style.outerContainer} onLayout={handleLayoutChange} >
       <View style={[{width: imageSquareSize, height: imageSquareSize}]}>
-        <IllustratingImage small = {images[currentIndex].small} medium={images[currentIndex].medium} big={images[currentIndex].big} />
+        <IllustratingImageShower illustratingImages={images[currentIndex]} />
         <View style={style.buttons} >
           <NavigationButton 
             iconName='arrow-back' 
@@ -96,7 +97,6 @@ const style = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'flex-end',
-    //backgroundColor: 'red',
   },
   button: {
     height: ButtonSizes.smaller,

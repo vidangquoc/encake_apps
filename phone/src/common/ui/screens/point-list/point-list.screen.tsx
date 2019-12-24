@@ -70,38 +70,40 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
         <View style={style.searchBar}>
           <AppSearchBar value={searchedKey} onChangeText={handleSearchBarTextChange} containerStyle={{padding: 0}} />
         </View>
-        <ButtonNormal title='Tìm' style={style.searchButton} onPress={handleSubmit} disabled={searchStage==='searching'} loading={searchStage==='searching'} />
+        <ButtonNormal title='Tìm' buttonStyle={style.searchButton} onPress={handleSubmit} disabled={searchStage==='searching'} loading={searchStage==='searching'} />
         {/* <ButtonNormal title='Thêm Từ' /> */}
       </View>
-      <ScrollView style={style.listContainer}>
-        <PointList 
-          currentUser={currentUser}
-          points={points}
-          pointTypes={pointTypes}
-          pointBeingAddedToBag = {pointBeingAddedToBag}
-          pointBeingRemovedFromBag = {pointBeingRemovedFromBag}
-          pointBeingDeleted = {pointBeingDeleted}
-          onAddPointToBag = {onAddPointToBag}
-          onRemovePointFromBag = {onRemovePointFromBag}
-          onEditPoint = {onEditPoint}
-          onDeletePoint = {onDeletePoint}
-          onPlaySound = {onPlaySound}
-        />
-        <If e={points.length === 0 && searchStage === 'searched'} >
-          <View style={style.pad}>
-            <TextBig>Không từ nào được tìm thấy</TextBig>
-          </View>
-        </If>
-        <If e={hasMorePoints && (searchStage === 'searched' || searchStage === 'loaded_more') }>
-          <View style={[style.center, style.pad]} >
-            <ButtonNormal onPress={() =>{ call('load-more', onLoadMore) }} title='Xem Thêm' />
-          </View>
-        </If>
-        <If e={searchStage === "loading_more"} >
-          <View style={[style.center, style.pad]} >
-            <ActivityIndicator size='large' />
-          </View>
-        </If>
+      <ScrollView>
+        <View style={style.listContainer} >
+          <PointList 
+            currentUser={currentUser}
+            points={points}
+            pointTypes={pointTypes}
+            pointBeingAddedToBag = {pointBeingAddedToBag}
+            pointBeingRemovedFromBag = {pointBeingRemovedFromBag}
+            pointBeingDeleted = {pointBeingDeleted}
+            onAddPointToBag = {onAddPointToBag}
+            onRemovePointFromBag = {onRemovePointFromBag}
+            onEditPoint = {onEditPoint}
+            onDeletePoint = {onDeletePoint}
+            onPlaySound = {onPlaySound}
+          />
+          <If e={points.length === 0 && searchStage === 'searched'} >
+            <View style={style.pad}>
+              <TextBig>Không từ nào được tìm thấy</TextBig>
+            </View>
+          </If>
+          <If e={hasMorePoints && (searchStage === 'searched' || searchStage === 'loaded_more') }>
+            <View style={[style.center, style.pad]} >
+              <ButtonNormal onPress={() =>{ call('load-more', onLoadMore) }} title='Xem Thêm' />
+            </View>
+          </If>
+          <If e={searchStage === "loading_more"} >
+            <View style={[style.center, style.pad]} >
+              <ActivityIndicator size='large' />
+            </View>
+          </If>
+        </View>
       </ScrollView>
       <AddButton onPress={onAddNewPoint} />
     </View>

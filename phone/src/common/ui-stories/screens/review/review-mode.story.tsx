@@ -1,5 +1,5 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
 
 import {ReviewMode} from '../../../ui/screens/review/review-mode';

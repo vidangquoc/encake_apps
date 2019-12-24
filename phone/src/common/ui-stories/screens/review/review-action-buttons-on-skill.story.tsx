@@ -5,19 +5,21 @@ import {View, Button} from 'react-native';
 import {ActionButtonsOnSkill} from '../../../ui/screens/review/action-buttons-on-skill';
 import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
-let props = {
-  //stage: 'asking',
-  open: true,
-  activeButtons: {
-    'edit': true,
-    'viewExample': true,
-    'searchImage': true,
-    'viewLesson': true,
-    'master': true,
-    'playSound': true
-  },
-  onActionButtonOnSkillClick: action("Action button on skill clicked!"),
-}
+const props = () => { 
+  return {
+    //stage: 'asking',
+    open: true,
+    activeButtons: {
+      'edit': true,
+      'viewExample': true,
+      'searchImage': true,
+      'viewLesson': true,
+      'master': true,
+      'playSound': true
+    },
+    onActionButtonOnSkillPress: action("Action button on skill pressed!"),
+  }
+} 
 
 storiesOf('Review.ActionButtonsOnSkill', module)
 .addDecorator(story => ReviewPageDecorator(story))
@@ -30,7 +32,7 @@ const EnableAllStory = () => {
   return ( 
     <View style={{width: '100%', height: '100%'}}>
       <Button onPress={() => {setOpen(true)}} title="Open"  />
-      <ActionButtonsOnSkill {...props} open={open} onClose={()=> {setOpen(false)}} />
+      <ActionButtonsOnSkill {...props()} open={open} onClose={()=> {setOpen(false)}} />
     </View>
   )
 }
