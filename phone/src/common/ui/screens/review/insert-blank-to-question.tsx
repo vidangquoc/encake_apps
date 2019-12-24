@@ -21,7 +21,8 @@ export const InsertBlankToQuestion: React.FC<InsertBlankToQuestionProps> = ({que
           const plankStyle = {
             fontSize: FontSizes.normal,
             textDecorationLine: 'underline',
-            textDecorationColor: Colors.dark,
+            //textDecorationStyle: "solid",
+            //textDecorationColor: Colors.dark,
             color: Colors.secondary,
           } as TextStyle;
           return <TextNormal key={index} style={plankStyle}>{plank}</TextNormal>
