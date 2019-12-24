@@ -1,9 +1,9 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../../StoriesOf';
 
-import point from '../test-data/point.data';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
-import AnswerList from '../../ui/review/answer-list';
+import point from '../../test-data/point.data';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
+import {AnswerList} from '../../../ui/screens/review/answer-list';
 
 let props = {
   answers: point.question.answers,
