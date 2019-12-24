@@ -24,10 +24,10 @@
 //require('./screens/review/review-decorated-point-content.story');
 //require('./screens/review/review-pressable-text.story');
 //require('./screens/review/review-point-example.story');
-require('./screens/review/review-illustrating-image-shower.story');
-require('./screens/review/review-illustrating-image-slider.story');
+//require('./screens/review/review-illustrating-image-shower.story');
+//require('./screens/review/review-illustrating-image-slider.story');
+require('./screens/review/review-insert-blank-to-question.story');
 
-//require('./review/review-insert-blank-to-question.story');
 //require('./review/review-asserting-question-setter.story');
 //require('./review/review-answer-list.story');
 //require('./review/review-skill-interpret.story');
