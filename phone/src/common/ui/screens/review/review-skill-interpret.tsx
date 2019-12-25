@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, {Fragment, useState} from 'react'
 import {PointExample} from './point-example';
 import {DecoratedPointContent} from './decorated-point-content';
 import {IllustratingImageSlider} from './illustrating-image-slider/illustrating-image-slider';
@@ -8,8 +8,8 @@ import {Point} from '../../../models/point';
 import {Example} from '../../../models/example';
 import {View, StyleSheet} from 'react-native';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
-
-type ReviewStage = 'asking' | 'asserting' | 'reinforcing';
+import {ReviewStage} from './review-stage';
+import {reviewSkillStyle as skillStyle} from './review-skill.style';
 
 interface ReviewSkillInterpretProps{
   stage: ReviewStage;
@@ -62,7 +62,7 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
         <Fragment>
           {!showReminding && 
             <Fragment>
-              <View style={[style.section, style.title]} >
+              <View style={[skillStyle.section, skillStyle.title]} >
                 {point.pointType !== 'exp' && 
                   <TextNormal>Đọc lớn và nhẩm nghĩa từ này</TextNormal>
                 }
@@ -70,11 +70,11 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
                   <TextNormal>Đọc lớn và nhẩm nghĩa thành ngữ này</TextNormal>
                 }
               </View>
-              <View style={[style.section, style.content]}>
+              <View style={[skillStyle.section, skillStyle.content]}>
                 <TextNormal>
                   <DecoratedPointContent splitContent={point.splitContent || point.content}/>
                   {pointTypes[point.pointType] && 
-                    <TextNormal style={[style.pointType, style.emphasizedText]} >
+                    <TextNormal style={[skillStyle.pointType, skillStyle.emphasizedText]} >
                       &nbsp; ({pointTypes[point.pointType]})
                     </TextNormal>
                   }
@@ -88,7 +88,7 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
             </Fragment>
           }
           {!!showReminding &&
-            <View style={[style.section, style.content]}>
+            <View style={[skillStyle.section, skillStyle.content]}>
               <PointExample point={point} onExamplePress={onExamplePress} />
             </View>
           }
@@ -100,7 +100,7 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
         <Fragment>
           { ! showExample &&  
             <Fragment>
-              <View style={style.title}>
+              <View style={skillStyle.title}>
                 <TextNormal>Đáp án</TextNormal>
               </View>
               {point.images && point.images.length > 0 && (
@@ -121,7 +121,7 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
                     </View>
                 </View>
               )}
-              <View style={[style.pointMeaningSection, style.content]} >
+              <View style={[style.pointMeaningSection, skillStyle.content]} >
                   {!!point.pronunciation && 
                     <TextNormal style={style.pronunciation} >/{point.pronunciation}/&nbsp;</TextNormal>
                   }
@@ -136,10 +136,10 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
       }
       {stage === 'reinforcing' &&
         <View>
-          <View style={[style.section, style.title]}>
+          <View style={[skillStyle.section, skillStyle.title]}>
             <span>Đọc lớn {countPointSyllables(point) <= 2 ? 3 : 5} lần</span>
           </View>
-          <View style={[style.section, style.content]}>
+          <View style={[skillStyle.section, skillStyle.content]}>
             <DecoratedPointContent splitContent={point.splitContent || point.content}/>
             {!!point.pronunciation && 
               <View>
@@ -153,29 +153,7 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
   );
 }
 
-const style = StyleSheet.create({
-  section: {
-  },
-  content: {
-    padding: 14
-  },
-  title: {
-    backgroundColor: '#d9edf7'
-  },
-  emphasizedText: {
-    fontStyle: 'italic'
-  },
-  pointType: {
-
-  },
-  illustratingImageSection: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    minWidth: 300,
-    minHeight: 300,
-  },
+const style = StyleSheet.create({  
   pointMeaningSection: {
 
   },
