@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {StyleSheet, View, LayoutChangeEvent, TouchableOpacity} from 'react-native';
+import {StyleSheet, View, TouchableOpacity} from 'react-native';
 import {Icon} from 'react-native-elements';
 import {IllustratingImage} from './illustrating-image';
 import {IllustratingImageShower} from './illustrating-image-shower';
@@ -13,15 +13,7 @@ interface IllustratingImageShowerProps{
 export const IllustratingImageSlider: React.FC<IllustratingImageShowerProps> = ({images = []}) => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [imageSquareSize, setImageContainerSquareSize] = useState(10);
-
-  const handleLayoutChange = (event: LayoutChangeEvent) => {
-    const width = event.nativeEvent.layout.width;
-    const height = event.nativeEvent.layout.height;
-    //console.log('Slider: ', width, height);
-    setImageContainerSquareSize( width < height ? width : height );
-  }
-
+  
   const next = () => {
     let nextIndex = currentIndex + 1;
     if (nextIndex > images.length - 1) {
@@ -39,23 +31,21 @@ export const IllustratingImageSlider: React.FC<IllustratingImageShowerProps> = (
   }
 
   return (
-    <View style={style.outerContainer} onLayout={handleLayoutChange} >
-      <View style={[{width: imageSquareSize, height: imageSquareSize}]}>
-        <IllustratingImageShower illustratingImages={images[currentIndex]} />
-        <View style={style.buttons} >
-          <NavigationButton 
-            iconName='arrow-back' 
-            align='left' 
-            disabled={currentIndex === 0}
-            onPress={previous}
-          />
-          <NavigationButton 
-            iconName='arrow-forward' 
-            align='right' 
-            disabled={currentIndex === images.length - 1} 
-            onPress={next}
-          />
-        </View>
+    <View style={style.outerContainer} >
+      <IllustratingImageShower illustratingImages={images[currentIndex]} />
+      <View style={style.buttons} >
+        <NavigationButton 
+          iconName='arrow-back' 
+          align='left' 
+          disabled={currentIndex === 0}
+          onPress={previous}
+        />
+        <NavigationButton 
+          iconName='arrow-forward' 
+          align='right' 
+          disabled={currentIndex === images.length - 1} 
+          onPress={next}
+        />
       </View>
     </View>
   )
@@ -76,11 +66,7 @@ const NavigationButton = ({iconName, align, disabled, onPress}) => {
 const style = StyleSheet.create({
   outerContainer: {
     width: '100%',
-    height: '100%',
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    height: '100%',    
   },
   buttons: {
     position: 'absolute',
@@ -107,5 +93,4 @@ const style = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 5,
   }
-  
 });

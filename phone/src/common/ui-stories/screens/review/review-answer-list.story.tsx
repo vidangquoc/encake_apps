@@ -12,15 +12,5 @@ let props = {
 
 storiesOf('Review.AnswerList', module)
 .addDecorator(story => ReviewPageDecorator(story))
-.add('With an Answer', () => {
-  return ( 
-    <div className='grammar_question'>
-        <AnswerList {...props} />
-    </div>
-)})
-.add('Without an Answer', () => {
-  return ( 
-    <div className='grammar_question'>
-        <AnswerList {...props} rightAnswerId={null} />
-    </div>
-)})
+.add('With an Answer', () => <AnswerList {...props} />)
+.add('Without an Answer', () => <AnswerList {...props} rightAnswerId={null} />)

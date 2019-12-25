@@ -1,32 +1,34 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import {storiesOf} from '../../StoriesOf';
+import {action} from '@storybook/addon-actions';
 
-import ReviewSkillInterpret from '../../ui/review/review-skill-interpret';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
+import {ReviewSkillInterpret} from '../../../ui/screens/review/review-skill-interpret';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
-import point from '../test-data/point.data';
-import pointTypes from '../test-data/point-types.data';
-let props = {
-  stage: 'asking',
-  showExample: false,
-  showReminding: false,
-  point: point,
-  pointTypes: pointTypes,
-  onExampleClick: action('Example Clicked'),
-  onAssertingQuestionSet: action('Asserting Question Set')
+import point from '../../test-data/point.data';
+import pointTypes from '../../test-data/point-types.data';
+
+const props = () => { 
+  return {
+    showExample: false,
+    showReminding: false,
+    point: point,
+    pointTypes: pointTypes,
+    onExamplePress: action('Example Clicked'),
+    onAssertingQuestionSet: action('Asserting Question Set')
+  }
 }
 
 storiesOf('Review.ReviewSkillInterpret', module)
 .addDecorator(story => ReviewPageDecorator(story))
 .add('Asking', () => ( 
-  <ReviewSkillInterpret {...props} />
+  <ReviewSkillInterpret stage='asking' {...props()} />
 )).add('Asking Reminding', () => ( 
-  <ReviewSkillInterpret {...props} showReminding={true} />
+  <ReviewSkillInterpret stage='asking' {...props()} showReminding={true} />
 )).add('Asserting', () => ( 
-  <ReviewSkillInterpret {...props} stage='asserting' />
+  <ReviewSkillInterpret stage='asserting' {...props()}  />
 )).add('Asserting Show Example', () => ( 
-  <ReviewSkillInterpret {...props} stage='asserting' showExample={true} />
+  <ReviewSkillInterpret stage='asserting' {...props()}  showExample={true} />
 )).add('Reinforcing', () => ( 
-  <ReviewSkillInterpret {...props} stage='reinforcing' />
+  <ReviewSkillInterpret stage='reinforcing' {...props()}  />
 ));
