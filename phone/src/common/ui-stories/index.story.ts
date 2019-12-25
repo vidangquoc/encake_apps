@@ -33,9 +33,9 @@
 //require('./screens/review/review-skill-reverse-interpret.story');
 //require('./screens/review/review-skill-grammar.story');
 //require('./screens/review/review-skill-sentence-dictate.story');
-require('./screens/review/review-skill-listen-and-repeat.story');
+//require('./screens/review/review-skill-listen-and-repeat.story');
+require('./screens/review/review-pane.story');
 
-//require('./review/review-pane.story');
 //require('./review/review-level-and-progress.story');
 //require('./review/review-level-and-progress.hoc.story');
 //require('./review/review-feedback.story');

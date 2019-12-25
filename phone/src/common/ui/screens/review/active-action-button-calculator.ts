@@ -1,7 +1,6 @@
 import {Point} from '../../../models/point';
 
 interface Params {
-  open: boolean;
   point: Point;
   stage: string;
   showReminding: boolean;

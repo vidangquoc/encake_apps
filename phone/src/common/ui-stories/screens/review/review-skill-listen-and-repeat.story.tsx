@@ -2,7 +2,7 @@ import React from 'react';
 import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
 
-import {ReviewSkillListenAndRepeat} from '../../../ui/screens/review/review-skill-listen-and-repeat';
+import {ReviewSkillSentenceListenAndRepeat} from '../../../ui/screens/review/review-skill-listen-and-repeat';
 import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
 import point from '../../test-data/point.data';
@@ -17,13 +17,13 @@ const props = () => {
   }
 }
 
-storiesOf('Review.ReviewSkillListenAndRepeat', module)
+storiesOf('Review.ReviewSkillSentenceListenAndRepeat', module)
 .addDecorator(story => ReviewPageDecorator(story))
 
 .add('Asking First Listening', () => {
-  return (<ReviewSkillListenAndRepeat {...props()} stage='asking' firstListening={true} />)
+  return (<ReviewSkillSentenceListenAndRepeat {...props()} stage='asking' firstListening={true} />)
 })
 .add('Asking Show Reminding', () => {
-  return (<ReviewSkillListenAndRepeat {...props()} stage='asking' showReminding={true} />)
+  return (<ReviewSkillSentenceListenAndRepeat {...props()} stage='asking' showReminding={true} />)
 })
 ;

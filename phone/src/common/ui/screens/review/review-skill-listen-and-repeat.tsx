@@ -11,7 +11,7 @@ import {TextNormal} from '../../common/app-texts';
 import {Icon} from 'react-native-elements';
 import {Colors} from '../../styles/colors';
 
-interface ReviewSkillListenAndRepeatProps{
+interface ReviewSkillSentenceListenAndRepeatProps{
   stage: ReviewStage;
   point: Point;
   showReminding: boolean;
@@ -21,7 +21,7 @@ interface ReviewSkillListenAndRepeatProps{
   onAssertingQuestionSet: (question: string) => void;
 }
 
-export const ReviewSkillListenAndRepeat: React.FC<ReviewSkillListenAndRepeatProps> = ({
+export const ReviewSkillSentenceListenAndRepeat: React.FC<ReviewSkillSentenceListenAndRepeatProps> = ({
   stage,
   point,
   showReminding,
@@ -46,7 +46,7 @@ export const ReviewSkillListenAndRepeat: React.FC<ReviewSkillListenAndRepeatProp
           <View style={skillStyle.section}>
             {firstListening && 
               <View>
-                <Icon name='play-circle-filled' color={Colors.primary} size={40} onPress={onFirstListeningPress} />
+                <Icon name='play-circle-filled' color={Colors.primary} size={50} onPress={onFirstListeningPress} />
               </View>
             }
           </View>
