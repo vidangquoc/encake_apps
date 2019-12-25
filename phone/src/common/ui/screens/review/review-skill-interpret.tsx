@@ -104,7 +104,7 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
                 <TextNormal>Đáp án</TextNormal>
               </View>
               {point.images && point.images.length > 0 && (
-                <View style={style.illustratingImageSection} onLayout={(event) => {
+                <View style={skillStyle.illustratingImageSection} onLayout={(event) => {
                   const width = event.nativeEvent.layout.width;
                   const height = event.nativeEvent.layout.height; 
                   setImageContainerSize(width < height ? width : height);

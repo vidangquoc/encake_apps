@@ -5,7 +5,7 @@ class Question{
   pointId: number;
   questionType: string;
   content: string;
-  answer: Answer;
+  answer: string;
   answers: Answer[];
   rightAnswerId: number;
 

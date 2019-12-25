@@ -62,12 +62,13 @@ export const ReviewSkillReverseInterpret: React.FC<ReviewSkillReverseInterpretPr
             )
           }
           <View style={[skillStyle.section, skillStyle.content]}>
-            <TextNormal>{point.meaning}</TextNormal>
-            {!!pointTypes[point.pointType] && 
-              <TextSmall style={[skillStyle.pointType, skillStyle.pointType]}>
-                &nbsp; ( {pointTypes[point.pointType]} )
-              </TextSmall>
-            }
+            <TextNormal>{point.meaning}
+              {!!pointTypes[point.pointType] && 
+                <TextSmall style={[skillStyle.pointType, skillStyle.emphasizedText]}>
+                  &nbsp; ({pointTypes[point.pointType]})
+                </TextSmall>
+              }
+            </TextNormal>
           </View>
         </Fragment>
       }

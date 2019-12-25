@@ -29,10 +29,10 @@
 //require('./screens/review/review-insert-blank-to-question.story');
 //require('./screens/review/review-asserting-question-setter.story');
 //require('./screens/review/review-answer-list.story');
-require('./screens/review/review-skill-interpret.story');
-require('./screens/review/review-skill-reverse-interpret.story');
+//require('./screens/review/review-skill-interpret.story');
+//require('./screens/review/review-skill-reverse-interpret.story');
+require('./screens/review/review-skill-grammar.story');
 
-//require('./review/review-skill-grammar.story');
 //require('./review/review-skill-sentence-dictate.story');
 //require('./review/review-skill-listen-and-repeat.story');
 //require('./review/review-pane.story');
