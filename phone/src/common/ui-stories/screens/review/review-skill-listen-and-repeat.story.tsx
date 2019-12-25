@@ -1,33 +1,29 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
 
-import ReviewSkillListenAndRepeat from '../../ui/review/review-skill-listen-and-repeat';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
+import {ReviewSkillListenAndRepeat} from '../../../ui/screens/review/review-skill-listen-and-repeat';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
-import point from '../test-data/point.data';
-let props = {
-  stage: 'asking',
-  point: point,
-  firstListening: false,
-  onExampleClick: action("Example Click"),
-  onFirstListeningClick: action("First Listening Click"),
-  trackedData: {id: 1, something: "This is something"},
-  onAssertingQuestionSet: action('Asserting Question Set'),
+import point from '../../test-data/point.data';
+const props = () => { 
+  return {
+    point: point,
+    firstListening: false,
+    showReminding: false,
+    onExamplePress: action("Example Pressed"),
+    onFirstListeningPress: action("First Listening Pressed"),
+    onAssertingQuestionSet: action('Asserting Question Set'),
+  }
 }
 
 storiesOf('Review.ReviewSkillListenAndRepeat', module)
 .addDecorator(story => ReviewPageDecorator(story))
 
 .add('Asking First Listening', () => {
-  props.stage = 'asking';
-  props.showReminding = false;
-  props.firstListening = true;
-  return (<ReviewSkillListenAndRepeat {...props} />)
+  return (<ReviewSkillListenAndRepeat {...props()} stage='asking' firstListening={true} />)
 })
 .add('Asking Show Reminding', () => {
-  props.stage = 'asking';
-  props.showReminding = true;
-  return (<ReviewSkillListenAndRepeat {...props} />)
+  return (<ReviewSkillListenAndRepeat {...props()} stage='asking' showReminding={true} />)
 })
 ;
