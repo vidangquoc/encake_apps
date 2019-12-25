@@ -41,8 +41,8 @@ export const ReviewPane: React.FC<ReviewPaneProps> = (props) => {
     const reviewedSkill = props.point.reviewedSkill;
     
     return (
-<View style={style.pane}>
-  <div id="review-pane" >
+<View style={style.container}>
+  <View style={style.reviewPane} >
     {reviewedSkill === 'interpret' ? (
       <ReviewSkillInterpret {...props} />
     ) : reviewedSkill === 'interpret_reverse' ? (
@@ -54,25 +54,31 @@ export const ReviewPane: React.FC<ReviewPaneProps> = (props) => {
     ) : reviewedSkill === 'sentence_listen_and_repeat' ? (
       <ReviewSkillSentenceListenAndRepeat {...props} />
     ) : null}
-    <div id='on-screen-action-buttons'>
+    <View style={style.onScreenActionButtons}>
       <ActionButtonsOnSkillOnScreen {...props} activeButtons={activeActionButtonCalculator({
         point: props.point,
         stage: props.stage,
         showReminding: props.showReminding,
         firstListening: props.firstListening,
       })} />
-    </div>
-  </div>
+    </View>
+  </View>
 </View>
     );
 }
 
 const style = StyleSheet.create({
-  pane: {
+  container: {
     height: '100%',
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center'
+  },
+  reviewPane: {
+
+  },
+  onScreenActionButtons:{
+
   }
 })
