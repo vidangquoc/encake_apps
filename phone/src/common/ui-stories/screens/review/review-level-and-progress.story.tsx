@@ -1,11 +1,11 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../../StoriesOf';
 
-import {LevelAndProgress} from '../../ui/review/level-and-progress';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
+import {LevelAndProgress} from '../../../ui/screens/review/level-and-progress';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
-let props = {
-  level: {position: 100},
+const props = {
+  level: {position: 100, highestScore: 300},
   levelProgressPercent: 30,
   learningProgressPercent: 60,
 }

@@ -34,10 +34,10 @@
 //require('./screens/review/review-skill-grammar.story');
 //require('./screens/review/review-skill-sentence-dictate.story');
 //require('./screens/review/review-skill-listen-and-repeat.story');
-require('./screens/review/review-pane.story');
+//require('./screens/review/review-pane.story');
+require('./screens/review/review-level-and-progress.story');
+require('./screens/review/review-level-and-progress.hoc.story');
 
-//require('./review/review-level-and-progress.story');
-//require('./review/review-level-and-progress.hoc.story');
 //require('./review/review-feedback.story');
 //require('./review/review-feedback-new-level.story');
 //require('./review/review-feedback-opportunity.story');

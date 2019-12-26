@@ -23,19 +23,6 @@ interface ReviewPaneProps{
   onAssertingQuestionSet: (question: string) => void;
 }
 
-/*
-stage,
-  showExample,
-  showReminding,
-  firstListening,
-  point,
-  pointTypes: any;
-  onExamplePress: (word: string) => void;
-  onActionButtonOnSkillPress: (buttonName: string) => void;
-  onFirstListeningPress: () => void;
-  onAssertingQuestionSet: (question: string) => void;
-*/
-
 export const ReviewPane: React.FC<ReviewPaneProps> = (props) => {
   
     const reviewedSkill = props.point.reviewedSkill;
