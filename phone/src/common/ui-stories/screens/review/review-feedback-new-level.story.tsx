@@ -1,19 +1,16 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
+import { storiesOf } from '../../StoriesOf';
 import { action } from '@storybook/addon-actions';
 
-import {FeedbackNewLevel} from '../../ui/review/feedback-new-level';
-import {Level} from '../../logic';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
+import {FeedbackNewLevel} from '../../../ui/screens/review/feedback-new-level';
+import {Level} from '../../../models/level';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
-let props = {
-  newLevel: new Level({position: 2}),
-  onFeedbackClose: action('Feedback close!')
+const props = {
+  newLevel: Object.assign(new Level(), {position: 2}),
+  onFeedbackClose: action('Feedback closed!')
 };
 
 storiesOf('Review.FeedbackNewLevel', module)
 .addDecorator(ReviewPageDecorator)
-.add('Default', () => {
-  return ( 
-    <FeedbackNewLevel {...props} />
-)})
+.add('Default', () => <FeedbackNewLevel {...props} />)

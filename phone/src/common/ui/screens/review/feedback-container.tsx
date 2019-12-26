@@ -41,5 +41,6 @@ const style = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'center',
+    paddingBottom: 3
   }
 })
