@@ -1,14 +1,12 @@
-import React, { Fragment, useState } from 'react'
+import React, {Fragment, useState} from 'react'
 import processingImage from '../../images/opportunity_processing.gif';
 import {FeedbackContainer} from './feedback-container';
 import {Opportunity} from '../../../models/opportunity';
 import {ButtonBig} from '../../common/app-buttons';
-import {StyleSheet, View, Image, Text} from 'react-native';
+import {StyleSheet, View, Image} from 'react-native';
 import {Colors} from '../../styles/colors';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
 import {Picker} from 'react-native';
-import { useEffect } from '@storybook/addons';
-//import {feedbackOpportunityHoc} from '../../logic';
 
 type Stage = 'processing' | 'init' | 'taking' | 'finished';
 
