@@ -1,9 +1,9 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
-import {FeedbackOpportunity} from '../../ui/review/feedback-opportunity';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
-import opportunity from '../test-data/opportunity.data';
+import {FeedbackOpportunity} from '../../../ui/screens/review/feedback-opportunity';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
+import {opportunity} from '../../test-data/opportunity.data';
 
 function createProps(badgeType = 'diligent'){
   
@@ -23,7 +23,7 @@ function createProps(badgeType = 'diligent'){
 
   return {
     opportunity: opportunity,
-    starNumbers: [5, 10, 15, 20],
+    starNumbers: [0, 5, 10, 15, 20],
     possibility: 20,
     stage: 'init',
     isWon: false,
@@ -38,51 +38,11 @@ function createProps(badgeType = 'diligent'){
 
 storiesOf('Review.FeedbackOpportunity', module)
 .addDecorator(ReviewPageDecorator)
-.add('Diligent Init', () => {
-  let props = createProps();
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
-.add('Diligent Taking', () => {
-  let props = createProps();
-  props.stage = 'taking';
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
-.add('Diligent Processing', () => {
-  let props = createProps();
-  props.stage = 'processing';
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
-.add('Diligent Finished', () => {
-  let props = createProps();
-  props.stage = 'finished';
-  props.isWon = true;
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
-.add('Warrior Init', () => {
-  let props = createProps('warrior');
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
-.add('Warrior Taking', () => {
-  let props = createProps('warrior');
-  props.stage = 'taking';
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
-.add('Warrior Processing', () => {
-  let props = createProps('warrior');
-  props.stage = 'processing';
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
-.add('Warriort Finished', () => {
-  let props = createProps('warrior');
-  props.stage = 'finished';
-  props.isWon = true;
-  return ( 
-    <FeedbackOpportunity {...props} />
-)})
+.add('Diligent Init', () => <FeedbackOpportunity {...createProps()} stage='init' />)
+.add('Diligent Taking', () => <FeedbackOpportunity {...createProps()} stage='taking' />)
+.add('Diligent Processing', () => <FeedbackOpportunity {...createProps()} stage='processing' />)
+.add('Diligent Finished', () => <FeedbackOpportunity {...createProps()} stage='finished' isWon={true} />)
+.add('Warrior Init', () => <FeedbackOpportunity {...createProps('warrior')} stage='init' />)
+.add('Warrior Taking', () => <FeedbackOpportunity {...createProps('warrior')} stage='taking' />)
+.add('Warrior Processing', () => <FeedbackOpportunity {...createProps('warrior')} stage='processing' />)
+.add('Warriort Finished', () => <FeedbackOpportunity {...createProps('warrior')} stage='finished' isWon={true} />)
