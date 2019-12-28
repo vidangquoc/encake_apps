@@ -8,11 +8,11 @@ import {Colors} from '../../styles/colors';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
 import {Picker} from 'react-native';
 
-type Stage = 'processing' | 'init' | 'taking' | 'finished';
+export type OpportunityStage = 'processing' | 'init' | 'taking' | 'finished';
 
 interface FeedbackOpportunityProps{
   opportunity: Opportunity;
-  stage: Stage;
+  stage: OpportunityStage;
   starNumbers: number[];
   possibility: number;
   isWon: boolean;
@@ -21,7 +21,7 @@ interface FeedbackOpportunityProps{
   onOpportunityStartTaken: () => void;
   onOpportunityTaken: (opportunityId: number) => void;
   onFeedbackClose: () => void;
-  onFeedbackButtonsSet: () => void;
+  //onFeedbackButtonsSet: () => void;
 }
 
 export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
@@ -35,7 +35,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
   onOpportunityStartTaken,
   onOpportunityTaken,
   onFeedbackClose,
-  onFeedbackButtonsSet
+  //onFeedbackButtonsSet
 }) => {
   
   const badgeType = opportunity.badgeType
