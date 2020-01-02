@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, StyleSheet, TouchableOpacity} from 'react-native';
-import {TextNormal} from './app-texts';
+import {TextNormal} from '../common/app-texts';
 
 interface RadioButtonProps{
   title?: string;

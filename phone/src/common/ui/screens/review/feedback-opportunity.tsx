@@ -7,6 +7,7 @@ import {StyleSheet, View, Image} from 'react-native';
 import {Colors} from '../../styles/colors';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
 import {Picker} from 'react-native';
+import {feedbackStyle} from './feedback.style';
 
 export type OpportunityStage = 'processing' | 'init' | 'taking' | 'finished';
 
@@ -71,107 +72,103 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
   return (
     <FeedbackContainer buttons={buttons} >
       {stage === 'init' &&
-        <View style={style.container}>
-          <View style={style.opportunitySection} >
+        <View style={feedbackStyle.container}>
+          <View style={feedbackStyle.section} >
+            {badgeType.badgeType === 'warrior' &&
+              <TextNormal>
+                Tuyệt! Hôm nay, bạn đã học <TextStrong>{badgeType.numberOfEffortsToGet} mục</TextStrong> liên tục, bạn được trao cơ hội nhận huy chương
+              </TextNormal>
+            }
+            {badgeType.badgeType === 'diligent' &&
+              <TextNormal>
+                Tuyệt! bạn đã học <TextStrong>{badgeType.numberOfEffortsToGet} ngày</TextStrong> liên tục, bạn được trao cơ hội nhận huy chương
+              </TextNormal>
+            }
+          </View>
+          <View style={[feedbackStyle.section, feedbackStyle.center]}>
             <View>
+              <Image source={badgeType.imageUrl} />
+            </View>
+            <View style={style.badgeName}  >
+              <TextStrong>{badgeType.name}</TextStrong>
+            </View>
+          </View>
+          {nextBadgeType &&
+            <View style={feedbackStyle.section}>
               {badgeType.badgeType === 'warrior' &&
                 <TextNormal>
-                  Tuyệt! Hôm nay, bạn đã học <TextStrong>{badgeType.numberOfEffortsToGet} mục</TextStrong> liên tục, bạn được trao cơ hội nhận huy chương
+                  Bạn có thể bỏ qua cơ hội này để có cơ hội nhận huy chương <TextStrong>{nextBadgeType.name}</TextStrong>&nbsp;
+                  (học thêm <TextStrong>{nextBadgeType.numberOfEffortsToGet - badgeType.numberOfEffortsToGet} mục</TextStrong> trong hôm nay)
                 </TextNormal>
               }
               {badgeType.badgeType === 'diligent' &&
                 <TextNormal>
-                  Tuyệt! bạn đã học <TextStrong>{badgeType.numberOfEffortsToGet} ngày</TextStrong> liên tục, bạn được trao cơ hội nhận huy chương
+                  Bạn có thể bỏ qua cơ hội này để có cơ hội nhận huy chương <TextStrong>{nextBadgeType.name}</TextStrong>&nbsp;
+                  (học thêm <TextStrong>{nextBadgeType.numberOfEffortsToGet - badgeType.numberOfEffortsToGet} ngày</TextStrong> liên tục)
                 </TextNormal>
               }
             </View>
-            <View style={style.center}>
-              <View>
-                <Image source={badgeType.imageUrl} />
-              </View>
-              <View style={style.badgeName}  >
-                <TextStrong>{badgeType.name}</TextStrong>
-              </View>
-            </View>
-            {nextBadgeType &&
-              <View>
-                {badgeType.badgeType === 'warrior' &&
-                  <TextNormal>
-                    Bạn có thể bỏ qua cơ hội này để có cơ hội nhận huy chương <TextStrong>{nextBadgeType.name}</TextStrong>&nbsp;
-                    (học thêm <TextStrong>{nextBadgeType.numberOfEffortsToGet - badgeType.numberOfEffortsToGet} mục</TextStrong> trong hôm nay)
-                  </TextNormal>
-                }
-                {badgeType.badgeType === 'diligent' &&
-                  <TextNormal>
-                    Bạn có thể bỏ qua cơ hội này để có cơ hội nhận huy chương <TextStrong>{nextBadgeType.name}</TextStrong>&nbsp;
-                    (học thêm <TextStrong>{nextBadgeType.numberOfEffortsToGet - badgeType.numberOfEffortsToGet} ngày</TextStrong> liên tục)
-                  </TextNormal>
-                }
-              </View>
-            }  
-          </View>
+          }  
         </View>
       }
       {stage === 'taking' &&
-        <View style={style.container}>
-          <View style={[style.center, style.opportunitySection]} >
-            <View>
+        <View style={feedbackStyle.container}>
+          <View style={[feedbackStyle.section, feedbackStyle.center]}>
+            <View style={style.opportunitySection}>
               <TextStrong>{badgeType.name}</TextStrong>
             </View>
-            <View>
+            <View style={style.opportunitySection}>
               <Image source={badgeType.imageUrl} />
             </View>
-            <View>
+            <View style={style.opportunitySection}>
               <TextNormal>
                 Cơ hội trúng <TextNormal style={{color: Colors.secondary}}>{possibility}%</TextNormal>
               </TextNormal>
             </View>
-            <View>
-              <TextNormal>
-                Sử dụng &nbsp;
-                <Picker
-                  selectedValue={numberOfUsedLuckyStars}
-                  style={style.starPicker}
-                  onValueChange={handleNumberOfUsedLuckyStarsChange}
-                >
-                  {starNumbers.map( (number, index) => {
-                    return <Picker.Item key={index} value={number} label={number.toString()} />;
-                  })}
-                </Picker>
-                ngôi sao may mắn
-              </TextNormal>
-              <View >
-                <TextSmall1 style={{fontStyle:'italic'}} >( Hiện bạn có {opportunity.numberOfLuckyStars} ngôi sao may mắn )</TextSmall1>
-              </View>
+          </View>
+          <View style={feedbackStyle.section}>
+            <TextNormal>
+              Sử dụng &nbsp;
+              <Picker
+                selectedValue={numberOfUsedLuckyStars}
+                style={style.starPicker}
+                onValueChange={handleNumberOfUsedLuckyStarsChange}
+              >
+                {starNumbers.map( (number, index) => {
+                  return <Picker.Item key={index} value={number} label={number.toString()} />;
+                })}
+              </Picker>
+              ngôi sao may mắn
+            </TextNormal>
+            <View >
+              <TextSmall1 style={{fontStyle:'italic'}} >( Hiện bạn có {opportunity.numberOfLuckyStars} ngôi sao may mắn )</TextSmall1>
             </View>
           </View>
         </View>
       }
       {stage === 'finished' &&
-        <View style={style.container}>
-          <View style={style.opportunitySection}>
-            <View>
-              {isWon ?
-                <TextNormal>
-                  Tuyệt vời! Bạn đã nhận được huy chương
-                </TextNormal>
-              :
-                <TextNormal>
-                  Tiếc quá! Bạn không nhận được huy chương
-                </TextNormal>
-              }
-            </View>
-            <View style={style.center}>
-              <Image source={badgeType.imageUrl} />
-              <View style={style.badgeName} >
-                <TextStrong>{badgeType.name}</TextStrong>
-              </View>
+        <View style={feedbackStyle.container}>
+          <View style={feedbackStyle.section}>
+            {isWon ?
+              <TextNormal>
+                Tuyệt vời! Bạn đã nhận được huy chương
+              </TextNormal>
+            :
+              <TextNormal>
+                Tiếc quá! Bạn không nhận được huy chương
+              </TextNormal>
+            }
+          </View>
+          <View style={[feedbackStyle.section, feedbackStyle.center]} >
+            <Image source={badgeType.imageUrl} />
+            <View style={style.badgeName} >
+              <TextStrong>{badgeType.name}</TextStrong>
             </View>
           </View>
         </View>
       }
       {stage === 'processing' &&
-        <View style={style.center} >
+        <View style={feedbackStyle.center} >
           <Image source={processingImage} />
         </View>
       }
@@ -183,29 +180,12 @@ const TextStrong = ({children}) => {
   return <TextNormal style={{fontWeight: 'bold'}}>{children}</TextNormal>
 }
 
-const style = StyleSheet.create({
-  container: {
-    borderWidth: 1,
-    borderColor: 'pink',
-    padding: 20,
-    borderRadius: 10,
-    flexWrap: 'wrap',
-    maxWidth: '98%'
-  },
+const style = StyleSheet.create({  
   feedbackButton: {
     marginLeft: 5
   },
   opportunitySection: {
-
-  },
-  TextStrongText: {
-    //fontWeight: 'bold'
-  },
-  center: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    paddingVertical: 30
+    paddingVertical: 3
   },
   badgeName: {
     paddingTop: 10

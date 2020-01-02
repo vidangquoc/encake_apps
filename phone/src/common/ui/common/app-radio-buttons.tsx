@@ -15,10 +15,6 @@ interface RadioButtonsProps{
 
 export const RadioButtons: React.FC<RadioButtonsProps> = ({options = [], selectedValue = null, onChange = () => {}}) => {
 
-  const handleOptionPress = (value: any) => {
-    console.log(value);
-  }
-
   return (
     <View style={style.container}>
       {options.map((option, index) => {
@@ -40,8 +36,6 @@ export const RadioButtons: React.FC<RadioButtonsProps> = ({options = [], selecte
 
 const style = StyleSheet.create({
   container: {
-    borderWidth: 1,
-    borderColor: 'red',
   },
   optionContainer: {
     paddingVertical: 3

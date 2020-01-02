@@ -7,6 +7,8 @@
 //require('./common/app-picker.story');
 //require('./common/app-icon.story');
 //require('./common/app-action-sheet.story');
+require('./common/app-radio-button.story');
+require('./common/app-radio-buttons.story');
 //require('./layouts/app-root.story');
 //require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
@@ -39,9 +41,9 @@
 //require('./screens/review/review-level-and-progress.hoc.story');
 //require('./screens/review/review-feedback-container.story');
 //require('./screens/review/review-feedback-new-level.story');
-//require('./screens/review/review-feedback-opportunity.story');
+require('./screens/review/review-feedback-opportunity.story');
+require('./screens/review/review-feedback-friend-teaser.story');
 
-//require('./review/review-feedback-friend-teaser.story');
 //require('./review/review-feedback-notifications.story');
 //require('./review/review-feedback-point-search.story');
 //require('./review/review-feedback-no-more-points.story');

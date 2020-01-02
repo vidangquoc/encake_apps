@@ -1,4 +1,4 @@
-class FriendTeaser{
+export class FriendTeaser{
   id: number;
   teasingPhrase: string;
 
@@ -13,4 +13,3 @@ class FriendTeaser{
   }
 
 }
-export {FriendTeaser}
