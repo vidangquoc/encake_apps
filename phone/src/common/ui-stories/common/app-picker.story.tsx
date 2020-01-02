@@ -1,5 +1,5 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../StoriesOf';
 import {action} from '@storybook/addon-actions';
 import {AppPicker} from '../../ui/common/app-picker';
 import {AppRootDecorator} from '../decorators/decorators.deco';
