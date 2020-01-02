@@ -6,7 +6,6 @@ import {ButtonBig} from '../../common/app-buttons';
 import {TextNormal} from '../../common/app-texts';
 import {feedbackStyle} from './feedback.style';
 import {RadioButtons} from '../../common/app-radio-buttons';
-//import {feedbackFriendTeaserHoc} from '../../logic';
 
 interface FeedbackFriendTeaserProps{
   friendNames: string[];
