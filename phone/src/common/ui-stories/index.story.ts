@@ -43,8 +43,8 @@
 //require('./screens/review/review-feedback-new-level.story');
 //require('./screens/review/review-feedback-opportunity.story');
 //require('./screens/review/review-feedback-friend-teaser.story');
+require('./screens/review/review-feedback-notifications.story');
 
-//require('./review/review-feedback-notifications.story');
 //require('./review/review-feedback-point-search.story');
 //require('./review/review-feedback-no-more-points.story');
 //require('./review/review.story');

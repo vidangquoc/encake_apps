@@ -1,10 +1,10 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
-import FeedbackNotifications from '../../ui/review/feedback-notifications';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
+import {FeedbackNotifications} from '../../../ui/screens/review/feedback-notifications';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
 
-let props = {
+const props = {
   numberOfRewardedLuckyStars: 5,
   scoreChange: 10,
   onFeedbackClose: action('Feedback close!')
