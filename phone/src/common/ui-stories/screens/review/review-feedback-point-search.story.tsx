@@ -1,17 +1,17 @@
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
-import { FeedbackPointSearch } from '../../ui/review/feedback-point-search';
-import {ReviewPageDecorator} from '../decorators/decorators.deco';
-import {Point} from '../../logic/models';
-import {interpret} from '../test-data/point.data';
+import {storiesOf} from '../../StoriesOf';
+import {action} from '@storybook/addon-actions';
+import {FeedbackPointSearch} from '../../../ui/screens/review/feedback-point-search';
+import {ReviewPageDecorator} from '../../decorators/decorators.deco';
+import {Point} from '../../../models/point';
+import {interpret} from '../../test-data/point.data';
 
-let returnedPoints = [];
+const returnedPoints = [];
 for(let i = 1; i < 25; i ++ ){
-  returnedPoints.push(Object.assign({}, new Point(interpret), {id: i})) ;
+  returnedPoints.push(Object.assign(interpret, {id: i})) ;
 }
 
-let defaultProps = {
+const defaultProps = {
   returnedPoints: returnedPoints,
   onFeedbackClose: action('Feedback close!'),
   onResetEffectivelyReviewedTimes: action("Reset Effectively Reviewed Time"),

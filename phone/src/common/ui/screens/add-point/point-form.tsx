@@ -17,7 +17,6 @@ interface Props{
   errorMessages: any;
   isReady: boolean;
   isSubmitting: boolean;
-  //onChange: (point: Point) => void;
   onSubmit: (point: Point) => void;
 }
 
