@@ -3,7 +3,6 @@ import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
 import {FeedbackPointSearch} from '../../../ui/screens/review/feedback-point-search';
 import {ReviewPageDecorator} from '../../decorators/decorators.deco';
-import {Point} from '../../../models/point';
 import {interpret} from '../../test-data/point.data';
 
 const returnedPoints = [];
@@ -17,7 +16,7 @@ const defaultProps = {
   onResetEffectivelyReviewedTimes: action("Reset Effectively Reviewed Time"),
   resettingEffectivelyReviewedTimesPointId: -1,
   onSearch: action("Searching"),
-  searchedKey: "love",
+  initialSearchedKey: "love",
   isSearching: false,
 };
 

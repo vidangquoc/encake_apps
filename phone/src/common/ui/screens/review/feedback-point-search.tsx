@@ -1,4 +1,4 @@
-import React, {useState, Fragment} from 'react';
+import React, {useState, Fragment, useEffect} from 'react';
 import {Point} from '../../../models/point';
 import {DecoratedPointContent} from './decorated-point-content';
 import {FeedbackContainer} from './feedback-container';
@@ -29,14 +29,18 @@ export const FeedbackPointSearch: React.FC<FeedbackPointSearchProps> = ({
   onSearch
 }) => {
   
-  const[searchedKey, setSearchedKey] = useState(initialSearchedKey);
+  const[searchInputValue, setSearchInputValue] = useState(initialSearchedKey);
+
+  useEffect(() => {
+    setSearchInputValue(initialSearchedKey);
+  }, [initialSearchedKey]);
 
   const handleSearch = () => {
-    onSearch(searchedKey);
+    onSearch(searchInputValue);
   }
 
-  const handleSearchedKeyChange = (searchedKey: string) => {
-    setSearchedKey(searchedKey);
+  const handleSearchedKeyChange = (value: string) => {
+    setSearchInputValue(value);
   }
 
   function renderPoints(points){
@@ -92,7 +96,7 @@ export const FeedbackPointSearch: React.FC<FeedbackPointSearchProps> = ({
       <View style={style.container}>
         <View style={style.searchBarContainer}>
           <View style={style.searchBar}>
-            <AppSearchBar value={searchedKey} onChangeText={handleSearchedKeyChange} containerStyle={{padding: 0}} />
+            <AppSearchBar value={searchInputValue} onChangeText={handleSearchedKeyChange} containerStyle={{padding: 0}} />
           </View>
           <ButtonNormal title='Tìm' buttonStyle={style.searchButton} onPress={handleSearch} disabled={isSearching} loading={isSearching} />
         </View>
