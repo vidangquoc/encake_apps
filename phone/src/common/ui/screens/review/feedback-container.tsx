@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 
 interface FeedbackContainerProps{
-  buttons: any;
+  buttons?: any;
 }
 
 export const FeedbackContainer: React.FC<FeedbackContainerProps> = ({
@@ -15,9 +15,11 @@ export const FeedbackContainer: React.FC<FeedbackContainerProps> = ({
       <View style={style.body}>
         {children}
       </View>
-      <View style={style.buttons}>
-        {buttons}
-      </View>
+      {!!buttons && 
+        <View style={style.buttons}>
+          {buttons}
+        </View>
+      }
     </View>
   );
 }
