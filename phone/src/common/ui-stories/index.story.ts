@@ -45,9 +45,9 @@
 //require('./screens/review/review-feedback-friend-teaser.story');
 //require('./screens/review/review-feedback-notifications.story');
 //require('./screens/review/review-feedback-point-search.story');
-require('./screens/review/review-feedback-no-more-points.story');
+//require('./screens/review/review-feedback-no-more-points.story');
+require('./screens/review/review.story');
 
-//require('./review/review.story');
 //require('./review/review.story.hoc');
 //require('./review/review-action-buttons-on-skill.hoc.story');
 //require('./review/review-on-screen-action-buttons-on-skill.hoc.story');

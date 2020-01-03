@@ -29,26 +29,24 @@ export const ReviewPane: React.FC<ReviewPaneProps> = (props) => {
     
     return (
 <View style={style.container}>
-  <View style={style.reviewPane} >
-    {reviewedSkill === 'interpret' ? (
-      <ReviewSkillInterpret {...props} />
-    ) : reviewedSkill === 'interpret_reverse' ? (
-      <ReviewSkillReverseInterpret {...this.props} />
-    ): reviewedSkill === 'grammar' ? (
-      <ReviewSkillGrammar {...props} />
-    ) : reviewedSkill === 'sentence_dictate' ? (
-      <ReviewSkillSentenceDictate {...props} />
-    ) : reviewedSkill === 'sentence_listen_and_repeat' ? (
-      <ReviewSkillSentenceListenAndRepeat {...props} />
-    ) : null}
-    <View style={style.onScreenActionButtons}>
-      <ActionButtonsOnSkillOnScreen {...props} activeButtons={activeActionButtonCalculator({
-        point: props.point,
-        stage: props.stage,
-        showReminding: props.showReminding,
-        firstListening: props.firstListening,
-      })} />
-    </View>
+  {reviewedSkill === 'interpret' ? (
+    <ReviewSkillInterpret {...props} />
+  ) : reviewedSkill === 'interpret_reverse' ? (
+    <ReviewSkillReverseInterpret {...props} />
+  ): reviewedSkill === 'grammar' ? (
+    <ReviewSkillGrammar {...props} />
+  ) : reviewedSkill === 'sentence_dictate' ? (
+    <ReviewSkillSentenceDictate {...props} />
+  ) : reviewedSkill === 'sentence_listen_and_repeat' ? (
+    <ReviewSkillSentenceListenAndRepeat {...props} />
+  ) : null}
+  <View style={style.onScreenActionButtons}>
+    <ActionButtonsOnSkillOnScreen {...props} activeButtons={activeActionButtonCalculator({
+      point: props.point,
+      stage: props.stage,
+      showReminding: props.showReminding,
+      firstListening: props.firstListening,
+    })} />
   </View>
 </View>
     );
@@ -56,16 +54,20 @@ export const ReviewPane: React.FC<ReviewPaneProps> = (props) => {
 
 const style = StyleSheet.create({
   container: {
+    maxWidth: 600,
+    width: '100%',
     height: '100%',
     display: 'flex',
-    flexDirection: 'row',
+    flexDirection: 'column',
     justifyContent: 'center',
-    alignItems: 'center'
-  },
-  reviewPane: {
-
+    //borderWidth: 1,
+    //borderColor: 'green'
   },
   onScreenActionButtons:{
-
+    //display: 'flex',
+    //flexDirection: 'row',
+    //justifyContent: 'space-between',
+    //borderWidth: 1,
+    //borderColor: 'black'
   }
 })

@@ -109,23 +109,24 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
                   const height = event.nativeEvent.layout.height; 
                   setImageContainerSize(width < height ? width : height);
                 }}>
-                  <View style={{width: imageContainerSize, height: imageContainerSize}} >
-                    <IllustratingImageSlider images={point.images.map( (pointImage) => {
-                      const iImage: IllustratingImage = {
-                        small: {uri: pointImage.smallUrl},
-                        medium: {uri: pointImage.mediumUrl},
-                        big: {uri: pointImage.bigUrl}
-                      }
-                      return iImage;
-                    })} />
+                    <View style={{width: imageContainerSize, height: imageContainerSize}} >
+                      <IllustratingImageSlider images={point.images.map( (pointImage) => {
+                        return {
+                          small: {uri: pointImage.smallUrl},
+                          medium: {uri: pointImage.mediumUrl},
+                          big: {uri: pointImage.bigUrl}
+                        } as IllustratingImage;
+                      })} />
                     </View>
                 </View>
               )}
               <View style={[style.pointMeaningSection, skillStyle.content]} >
+                <TextNormal>
                   {!!point.pronunciation && 
                     <TextNormal style={style.pronunciation} >/{point.pronunciation}/&nbsp;</TextNormal>
                   }
                   <TextNormal style={style.meaning} >{point.meaning}</TextNormal>
+                </TextNormal>
               </View>
             </Fragment>
           }

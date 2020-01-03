@@ -7,9 +7,11 @@ export const reviewSkillStyle = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
-    minWidth: 300,
+    flex: 1,
     minHeight: 300,
+    maxHeight: 500,
+    //borderWidth: 1,
+    //borderColor: 'red'
   },
   content: {
     padding: 14

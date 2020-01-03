@@ -1,13 +1,13 @@
 import React from 'react';
-import {storiesOf} from '@storybook/react';
+import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
-import {Level} from '../../logic';
-import {Review} from '../../ui/review/review';
-import {LoggedLayoutDecorator} from '../decorators/decorators.deco';
-import point from '../test-data/point.data';
-import pointTypes from '../test-data/point-types.data';
+import {Level} from '../../../models/level';
+import {Review} from '../../../ui/screens/review/review';
+import {LoggedLayoutDecorator} from '../../decorators/decorators.deco';
+import point from '../../test-data/point.data';
+import pointTypes from '../../test-data/point-types.data';
 
-function createProps(){
+const props = () => {
 
   return {
     isLoading: false,
@@ -30,18 +30,19 @@ function createProps(){
     onReinforcingFinish: action('Reinforcing Finish Click'),
     onExampleClick: action("Example click"),
     //for level
-    previousLevel: new Level({position: 1, highestScore: 50}),
-    currentLevel: new Level({position: 2, highestScore: 100}),
+    previousLevel: Object.assign(new Level(), {position: 1, highestScore: 50}),
+    currentLevel: Object.assign(new Level(), {position: 2, highestScore: 100}),
     currentScore: 75,
     //for review mode
     mode: 'review',
+    forceMode: 'none',
     onModeSwitch: action("Mode Switch"),
     numberOfTotalPoints: 15000,
     numberOfDuePoints: 200,
     //feedbacks
     feedback: 'none',
     onFeedbackClose: action('Feedback close'),
-    newLevel: new Level({position: 3, highestScore: 150}),
+    newLevel: Object.assign(new Level(), {position: 3, highestScore: 150}),
     //opportunity: this.state.opportunity,
     //actionId: this.state.actionId,
     //overcomeFriends: this.state.overcomeFriends,
@@ -56,5 +57,5 @@ function createProps(){
 
 storiesOf('Review.Review', module)
 .addDecorator(LoggedLayoutDecorator)
-.add('Default', () => <Review {...createProps()} />)
-.add('Feedback', () => <Review {...createProps()} feedback='new-level' newLevel={ new Level({position: 2}) } />);
+.add('Default', () => <Review {...props()} />)
+.add('Feedback', () => <Review {...props()} feedback='new-level' newLevel={ Object.assign(new Level(), {position: 2}) } />);

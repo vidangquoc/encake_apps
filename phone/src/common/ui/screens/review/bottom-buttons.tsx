@@ -13,7 +13,7 @@ interface BottomButtonsProps{
   firstListening: boolean;
   showReminding: boolean;
   assertingQuestion: string;
-  onActionButtonOnSkillPress: () => void;
+  onActionButtonOnSkillPress: (action: string) => void;
   onAskingRemindButtonPress: () => void;
   onAskingNextButtonPress: () => void;
   onAssertingNoButtonPress: () => void;
@@ -59,7 +59,7 @@ export const BottomButtons: React.FC<BottomButtonsProps> = ({
     <View style={style.container}>
       <If e={stage === 'asserting'}>
         <View style={style.assertingQuestion}>
-          <TextBig3 style={style.assertingText}>{assertingQuestion}</TextBig3>
+          <TextBig3 style={{color: Colors.secondary}}>{assertingQuestion}</TextBig3>
         </View>
       </If>
       <View style={style.buttons}>
@@ -125,7 +125,6 @@ const style = StyleSheet.create({
     alignItems: 'center',
   },
   assertingQuestion: {
-    textAlign: 'center',
     paddingBottom: 5
   },
   assertingText: {
