@@ -1,2 +1,2 @@
 gulp configure_development
-ionic serve
+yarn start

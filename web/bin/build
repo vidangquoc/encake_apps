@@ -1,4 +1,4 @@
-
 gulp configure_production
-#npm run build
+yarn build
 #rsync -raP ./build/ ../encake/public/app --delete
+gulp configure_development
