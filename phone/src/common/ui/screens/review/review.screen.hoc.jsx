@@ -143,8 +143,8 @@ export class ReviewScreenHoc extends React.Component {
     this.setState({isLoading: true})
 
     reviewHttpService.init(forcedMode).then(response => {
-
-      let newStates = {
+      
+      const newStates = {
         feedback: 'none',
         mode: response.mode,
         forcedMode: forcedMode,
@@ -271,8 +271,8 @@ export class ReviewScreenHoc extends React.Component {
   }
 
   onTurnEnd() {
-    this.turnEnded = true; //$scope.review.phase_ended = true;
-    this.finishReview(); //if (!previewing_lesson) { return finish_review(); }
+    this.turnEnded = true;
+    this.finishReview();
   };
 
   finishReview(){
@@ -281,7 +281,6 @@ export class ReviewScreenHoc extends React.Component {
     
     this.setState({isLoading: true});
 
-    //$scope.disable_window_keyup();
     let remindedTimes = this.prepareRemindedTimes();
 
     reviewHttpService.process(this.state.forcedMode, remindedTimes).then(response => {

@@ -2,7 +2,7 @@ import { Point } from '../models/point';
 
 class ReviewedSkillBuilderService {
   
-  build(points) {
+  build(points: Point[]): Point[] {
     
     const pointsWithReviewedSkill = [];
     
@@ -114,8 +114,8 @@ class ReviewedSkillBuilderService {
   }
   
 
-  clonePointForSkill(point, skill) {
-    const newPoint = {...point} as Point;
+  clonePointForSkill(point: Point, skill: string): Point {
+    const newPoint = Object.assign(new Point(), point);
     newPoint.reviewedSkill = skill;
     return newPoint;
   }
