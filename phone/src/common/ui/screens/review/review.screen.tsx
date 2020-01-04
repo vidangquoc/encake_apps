@@ -16,12 +16,12 @@ import {ReviewStage} from './review-stage';
 import {Point} from '../../../models/point';
 import {Level} from '../../../models/level';
 import {Opportunity} from '../../../models/opportunity';
-import {View, ScrollView, StyleSheet} from 'react-native';
+import {View, StyleSheet} from 'react-native';
 import {Colors} from '../../styles/colors';
 
 type ReviewFeedback = 'new-level' | 'opportunity' | 'overcome-friends' | 'notifications' | 'point-search' | 'no-more-points' | 'none';
 
-interface ReviewProps{
+interface ReviewScreenProps{
   isLoading: boolean;
   //Review
   mode: string;
@@ -59,7 +59,7 @@ interface ReviewProps{
   //searchedExample: PropTypes.object,
 }
 
-export const Review: React.FC<ReviewProps> = (props) => {
+export const ReviewScreen: React.FC<ReviewScreenProps> = (props) => {
   
   const[assertingQuestion, setAssertingQuestion] = useState('');
   const feedback = props.feedback;

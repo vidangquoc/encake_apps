@@ -46,7 +46,7 @@
 //require('./screens/review/review-feedback-notifications.story');
 //require('./screens/review/review-feedback-point-search.story');
 //require('./screens/review/review-feedback-no-more-points.story');
-require('./screens/review/review.story');
+require('./screens/review/review.screen.story');
 
 //require('./review/review.story.hoc');
 //require('./review/review-action-buttons-on-skill.hoc.story');

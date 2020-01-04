@@ -6,6 +6,7 @@ import {If} from '../../common/if';
 import {TextBig, TextBig1, TextBig2, TextBig3} from '../../common/app-texts';
 import {ButtonBigger} from '../../common/app-buttons';
 import {Colors} from '../../styles/colors';
+import {activeActionButtonCalculator} from './active-action-button-calculator';
 
 interface BottomButtonsProps{
   point: Point;
@@ -113,7 +114,17 @@ export const BottomButtons: React.FC<BottomButtonsProps> = ({
           />
         </If>
       </View>
-      <ActionButtonsOnSkill onActionButtonOnSkillPress={onActionButtonOnSkillPress} activeButtons={{}} open={actionButtonsOnSkillShown} onClose={handleActionButtonsOnSkillClose} />
+      <ActionButtonsOnSkill 
+        onActionButtonOnSkillPress={onActionButtonOnSkillPress} 
+        activeButtons={activeActionButtonCalculator({
+          point: point,
+          stage: stage,
+          showReminding: showReminding,
+          firstListening: firstListening,
+        })} 
+        open={actionButtonsOnSkillShown} 
+        onClose={handleActionButtonsOnSkillClose} 
+      />
     </View>
   );
 }

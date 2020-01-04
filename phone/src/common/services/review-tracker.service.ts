@@ -1,5 +1,4 @@
 import {Point} from '../models/point';
-import { number } from 'prop-types';
 
 class ReviewTrackerService{
   points: Point[];

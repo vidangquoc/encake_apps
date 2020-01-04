@@ -2,7 +2,7 @@ import React from 'react';
 import {storiesOf} from '../../StoriesOf';
 import {action} from '@storybook/addon-actions';
 import {Level} from '../../../models/level';
-import {Review} from '../../../ui/screens/review/review';
+import {ReviewScreen} from '../../../ui/screens/review/review.screen';
 import {LoggedLayoutDecorator} from '../../decorators/decorators.deco';
 import point from '../../test-data/point.data';
 import pointTypes from '../../test-data/point-types.data';
@@ -55,7 +55,7 @@ const props = () => {
   }
 }
 
-storiesOf('Review.Review', module)
+storiesOf('Review.ReviewScreen', module)
 .addDecorator(LoggedLayoutDecorator)
-.add('Default', () => <Review {...props()} />)
-.add('Feedback', () => <Review {...props()} feedback='new-level' newLevel={ Object.assign(new Level(), {position: 2}) } />);
+.add('Default', () => <ReviewScreen {...props()} />)
+.add('Feedback', () => <ReviewScreen {...props()} feedback='new-level' newLevel={ Object.assign(new Level(), {position: 2}) } />);
