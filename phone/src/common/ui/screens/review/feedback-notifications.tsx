@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import luckyStarImage from '../../images/lucky_star.png';
 import {FeedbackContainer} from './feedback-container';
-import {View, Image, StyleSheet} from 'react-native';
+import {View, Image, StyleSheet, ImageURISource} from 'react-native';
 import {ButtonBig} from '../../common/app-buttons';
 import {feedbackStyle} from './feedback.style';
 import {TextNormal} from '../../common/app-texts';
@@ -26,7 +26,7 @@ export const FeedbackNotifications: React.FC<FeedbackNotificationsProps> = ({
         {!!numberOfRewardedLuckyStars && 
           <View style={[feedbackStyle.section, style.luckyStarContainer]} >
             <TextHighLight>+ {numberOfRewardedLuckyStars} ngôi sao may mắn </TextHighLight>
-            <Image source={luckyStarImage} />
+            <Image source={luckyStarImage as ImageURISource} />
           </View>
         }
         {!!scoreChange &&

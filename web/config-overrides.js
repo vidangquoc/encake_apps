@@ -23,6 +23,20 @@ module.exports = function override(config, env) {
       }
     }
   })
+
+  config.module.rules.unshift({
+    test: /\.(png|jpe?g|gif)$/,
+    use: [
+      {
+        loader: "react-native-web-image-loader",
+        options: {
+          limit: 10000,
+          name: "static/media/[name].[hash:8].[ext]",
+          scalings: { "": 1}
+        }
+      }
+    ]
+  });
   
   return config;
 }

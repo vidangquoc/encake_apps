@@ -3,7 +3,7 @@ import processingImage from '../../images/opportunity_processing.gif';
 import {FeedbackContainer} from './feedback-container';
 import {Opportunity} from '../../../models/opportunity';
 import {ButtonBig} from '../../common/app-buttons';
-import {StyleSheet, View, Image} from 'react-native';
+import {StyleSheet, View, Image, ImageURISource} from 'react-native';
 import {Colors} from '../../styles/colors';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
 import {Picker} from 'react-native';
@@ -87,7 +87,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
           </View>
           <View style={[feedbackStyle.section, feedbackStyle.center]}>
             <View>
-              <Image source={badgeType.imageUrl} />
+              <Image source={badgeType.imageSource} />
             </View>
             <View style={style.badgeName}  >
               <TextStrong>{badgeType.name}</TextStrong>
@@ -118,7 +118,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
               <TextStrong>{badgeType.name}</TextStrong>
             </View>
             <View style={style.opportunitySection}>
-              <Image source={badgeType.imageUrl} />
+              <Image source={badgeType.imageSource} />
             </View>
             <View style={style.opportunitySection}>
               <TextNormal>
@@ -160,7 +160,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
             }
           </View>
           <View style={[feedbackStyle.section, feedbackStyle.center]} >
-            <Image source={badgeType.imageUrl} />
+            <Image source={badgeType.imageSource} />
             <View style={style.badgeName} >
               <TextStrong>{badgeType.name}</TextStrong>
             </View>
@@ -169,7 +169,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
       }
       {stage === 'processing' &&
         <View style={feedbackStyle.center} >
-          <Image source={processingImage} />
+          <Image source={processingImage as ImageURISource} />
         </View>
       }
     </FeedbackContainer>

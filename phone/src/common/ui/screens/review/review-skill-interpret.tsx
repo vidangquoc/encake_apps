@@ -5,6 +5,7 @@ import {IllustratingImageSlider} from './illustrating-image-slider/illustrating-
 import {IllustratingImage} from './illustrating-image-slider/illustrating-image';
 import {AssertingQuestionSetter} from './asserting-question-setter';
 import {Point} from '../../../models/point';
+import {PointImage} from '../../../models/point-image';
 import {Example} from '../../../models/example';
 import {View, StyleSheet} from 'react-native';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
@@ -110,11 +111,11 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
                   setImageContainerSize(width < height ? width : height);
                 }}>
                     <View style={{width: imageContainerSize, height: imageContainerSize}} >
-                      <IllustratingImageSlider images={point.images.map( (pointImage) => {
+                      <IllustratingImageSlider images={point.images.map( (pointImage: PointImage) => {
                         return {
-                          small: {uri: pointImage.smallUrl},
-                          medium: {uri: pointImage.mediumUrl},
-                          big: {uri: pointImage.bigUrl}
+                          small: pointImage.smallSource,
+                          medium: pointImage.mediumSource,
+                          big: pointImage.bigSource
                         } as IllustratingImage;
                       })} />
                     </View>
