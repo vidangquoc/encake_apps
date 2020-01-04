@@ -1,0 +1,2 @@
+gulp configure_remote_development
+ionic serve

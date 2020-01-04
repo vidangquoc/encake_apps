@@ -1,0 +1,4 @@
+
+gulp configure_production
+#npm run build
+#rsync -raP ./build/ ../encake/public/app --delete
