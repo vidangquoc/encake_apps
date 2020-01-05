@@ -8,12 +8,20 @@ import {utilService} from '../../../services/util.service';
 import {ReviewScreen} from './review.screen';
 
 export class ReviewScreenHoc extends React.Component {
+  props: any;
+  turnEnded: boolean = false;
+  state: any = {
+    isLoading: false
+  }
   
   constructor(props){
     
     super(props);
     
-    this.state = {isLoading: true};
+    //this.state = {
+    //  isLoading: true,
+    //  points: []
+    //};
     this.onAssertingQuestionSet = this.onAssertingQuestionSet.bind(this);
     this.onActionButtonOnSkillPress = this.onActionButtonOnSkillPress.bind(this);
     this.onFirstListeningPress = this.onFirstListeningPress.bind(this);
@@ -285,7 +293,7 @@ export class ReviewScreenHoc extends React.Component {
 
     reviewHttpService.process(this.state.forcedMode, remindedTimes).then(response => {
 
-      let newStates = {
+      let newStates: any = {
         mode: response.mode,
         points: response.points,
         numberOfDuePoints: response.numberOfDuePoints,
@@ -356,9 +364,7 @@ export class ReviewScreenHoc extends React.Component {
     return remindedTimes;
   }
 
-  nextReviewStage(isRight){
-
-    if (isRight == null) { isRight = true; }
+  nextReviewStage(isRight = true){
 
     var currentStage = this.state.stage;
 

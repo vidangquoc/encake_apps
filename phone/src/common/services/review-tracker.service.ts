@@ -9,13 +9,12 @@ class ReviewTrackerService{
   maxBigTurns: number;
   currentIndex: number;
 
-  setup(data, onFinish, maxBigTurns) {
+  setup(data, onFinish = null, maxBigTurns = 1) {
     this.points = data.points;
     this.turn = data.turn || 1;
     this.bigTurn = data.bigTurn || 1;
     this.remindedIndexes = data.remindedIndexes || {};
     this.onFinish = onFinish || null;
-    this.maxBigTurns = maxBigTurns || 1;
     this.currentIndex = data.currentIndex || 0;
   }
 
