@@ -1,5 +1,5 @@
 import React, {Fragment} from 'react';
-import {Text, TextStyle, TextProps} from 'react-native';
+import {Text, TextProps} from 'react-native';
 import {FontSizes} from '../styles/font-sizes';
 import {Colors} from '../styles/colors';
 
@@ -8,8 +8,8 @@ interface AppTextProps extends TextProps{
 }
 
 const AppText: React.FC<AppTextProps> = ({style = {}, fontSize = FontSizes.normal, children, ...otherProps}) => {
-  const textStyle = Object.assign(style, {fontSize: fontSize});
-  return <Text {...otherProps} style={textStyle} >{children}</Text>
+  const textStyle = Object.assign({}, style, {fontSize: fontSize});
+  return <Text {...otherProps} style={style} >{children}</Text>
 }
 
 export const TextNormal: React.FC<TextProps> = (props) => {

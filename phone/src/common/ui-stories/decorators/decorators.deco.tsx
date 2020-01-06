@@ -31,7 +31,7 @@ function LoggedLayoutDecorator(story){
   return(
     <Router basename='app'>
       <AppRoot>
-        <LoggedLayout isAuthenticating={false} isLoggingOut={false}>
+        <LoggedLayout isAuthenticationChecked={true} isLoggingOut={false}>
           {story()}
         </LoggedLayout>
       </AppRoot>
@@ -43,7 +43,7 @@ function ReviewPageDecorator(story){
   return(
     <Router basename='app'>
       <AppRoot>
-        <LoggedLayout isAuthenticating={false} isLoggingOut={false}>
+        <LoggedLayout isAuthenticationChecked={true} isLoggingOut={false}>
           {story()}
         </LoggedLayout>
       </AppRoot>

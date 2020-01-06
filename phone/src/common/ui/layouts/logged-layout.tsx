@@ -6,14 +6,14 @@ import {AppErrorBoundary} from '../../ui/layouts/app-error-boundary';
 
 interface LoggedLayoutProps{
   isLoggingOut: boolean;
-  isAuthenticating: boolean;
+  isAuthenticationChecked: boolean;
   onIconPress?: (path: string) => void;
   onLogout?: () => void;
 }
 
-export const LoggedLayout: React.FC<LoggedLayoutProps> = ({onIconPress, onLogout, isLoggingOut, isAuthenticating, children}) => {
+export const LoggedLayout: React.FC<LoggedLayoutProps> = ({onIconPress, onLogout, isLoggingOut, isAuthenticationChecked, children}) => {
 
-  if(isLoggingOut || isAuthenticating){
+  if(!isAuthenticationChecked || isLoggingOut){
     return <AppLoader/>
   }
 

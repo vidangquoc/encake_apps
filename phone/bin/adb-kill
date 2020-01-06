@@ -1,0 +1,8 @@
+avdName=$1
+if test -z "$avdName" 
+then
+  echo "Please provide adb name"
+  adb devices
+  exit 1
+fi
+adb -s $avdName emu kill

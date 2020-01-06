@@ -21,14 +21,16 @@ const App = () => {
     <Router basename='app'>
       <AppRoot>
         <Switch>
-          <AnonymousRoute path="/recover-password" component={RecoverPasswordScreenHoc} />
           <AnonymousRoute path="/register" component={RegisterScreenHoc} />
           <AnonymousRoute path="/login" component={LoginScreenHoc} />
-          <LoggedRoute path="/review" component = {ReviewScreenHoc} />
+          <AnonymousRoute path="/recover-password" component={RecoverPasswordScreenHoc} />
           <LoggedRoute path="/point-list" component = {PointListScreenHoc} />
           <LoggedRoute path="/add-point" component = {AddPointScreenHoc} />
           <LoggedRoute path="/edit-point/:pointId" component = {EditPointScreenHoc} />
-          <Redirect from="/" to="/review" />
+          {/*
+          <LoggedRoute path="/review" component = {ReviewScreenHoc} />
+          */}
+          <Redirect from="/" to="/point-list" />
         </Switch>
       </AppRoot>
     </Router>

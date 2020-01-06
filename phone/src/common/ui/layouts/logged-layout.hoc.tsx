@@ -8,12 +8,13 @@ const LoggedLayoutHoc: React.FC = ({children}) =>{
   const history = useHistory();
   const [state, setState] = useState({
     isLoggingOut: false,
-    isAuthenticating: false,
+    isAuthenticationChecked: false,
   });
 
   const redirectToLogin = useCallback(() => {
     history.push('/login');
   },[history])
+
 
   useEffect(()=>{
 
@@ -24,7 +25,7 @@ const LoggedLayoutHoc: React.FC = ({children}) =>{
           redirectToLogin();
         }else{
           setState((s) => { return {...s,
-            isLoggedIn: true,
+            isAuthenticationChecked: true,
           }});
         }
       }catch(error){
@@ -37,21 +38,21 @@ const LoggedLayoutHoc: React.FC = ({children}) =>{
     }
   
     checkIfUserLoggedIn();
-  }, [history, redirectToLogin]);
+  }, [redirectToLogin]);
 
-  function logOut(){
+  const logOut = () => {
     authService.logOut();
     redirectToLogin();
   }
 
-  function goTo(path: string){
+  const goTo = (path: string) => {
     history.push(path);
   }
 
   return (
     <LoggedLayout 
       isLoggingOut={state.isLoggingOut} 
-      isAuthenticating={state.isAuthenticating}
+      isAuthenticationChecked={state.isAuthenticationChecked}
       onLogout = {logOut}
       onIconPress = {goTo}
     >

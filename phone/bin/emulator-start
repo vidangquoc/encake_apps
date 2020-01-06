@@ -1,0 +1,14 @@
+emulatorName=$1
+if test -z "$emulatorName" 
+then
+  echo "Please provide emulator name"
+  emulator -list-avds
+  exit 1
+fi
+
+echo $emulatorName;
+
+currentPath=`pwd`
+cd "/home/vidaica/Android/Sdk/tools"
+emulator @$emulatorName &
+cd $currentPath

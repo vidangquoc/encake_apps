@@ -13,7 +13,7 @@
 //require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
 //require('./decorators.story');
-//require('./common/app-input.story');
+require('./common/app-input.story');
 //require('./screens/register.screen.story');
 //require('./screens/login.screen.story');
 //require('./screens/recover-password.screen.story');
@@ -46,7 +46,7 @@
 //require('./screens/review/review-feedback-notifications.story');
 //require('./screens/review/review-feedback-point-search.story');
 //require('./screens/review/review-feedback-no-more-points.story');
-require('./screens/review/review.screen.story');
+//require('./screens/review/review.screen.story');
 
 //require('./review/review.story.hoc');
 //require('./review/review-action-buttons-on-skill.hoc.story');
