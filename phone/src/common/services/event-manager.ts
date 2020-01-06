@@ -1,6 +1,6 @@
 import NanoEvents from 'nanoevents';
 import unbindAll from 'nanoevents/unbind-all';
-import {Constants} from '../config/constants';
+import {environmentVariables as envVars} from '../config/env-variables';
 import {logService as logger} from '../services/log.service';
 import {utilService as util} from '../services/util.service';
 
@@ -14,7 +14,7 @@ class EventManager{
   constructor(){
     this.globalBindings = {};
     this.nanoEvents = new NanoEvents();
-    this.enableLogging = Constants.eventManagerLogging || false;
+    this.enableLogging = envVars.eventManagerLogging || false;
   }
   
   bindGlobal(eventName, callback){

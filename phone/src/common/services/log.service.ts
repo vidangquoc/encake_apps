@@ -1,11 +1,11 @@
 import {localStorage} from './local-storage';
-import {Constants} from '../config/constants';
+import {environmentVariables as envVars} from '../config/env-variables'
 
 class LogService{
   logCount = 0;
   
   log(...args: any[]){
-    if(Constants.environment !== "production"){
+    if(envVars.environment !== "production"){
       for(let i=0; i<args.length; i++){
         console.log(args[i]);
       }
@@ -13,7 +13,7 @@ class LogService{
   }
 
   logToStorage(message: string){
-    if(Constants.environment !== "production"){
+    if(envVars.environment !== "production"){
       localStorage.set(this.logCount.toString(), message);
       this.logCount ++;
     }

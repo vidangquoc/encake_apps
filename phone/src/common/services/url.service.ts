@@ -1,14 +1,14 @@
-import {Constants} from '../config/constants';
+import {environmentVariables as envVars} from '../config/env-variables';
 import queryStringParser from 'query-string';
 
 class UrlService {
   
   apiUrl(path){
-    return Constants.apiEndpoint + this.removeSlashesAtBegining(path);
+    return envVars.apiEndpoint + this.removeSlashesAtBegining(path);
   }
 
   assetUrl(path){
-    return Constants.assetHost + this.removeSlashesAtBegining(path);
+    return envVars.assetHost + this.removeSlashesAtBegining(path);
   }
 
   removeSlashesAtBegining(path){

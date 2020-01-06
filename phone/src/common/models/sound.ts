@@ -1,4 +1,4 @@
-import {Constants} from '../config/constants';
+import {environmentVariables as envVars} from '../config/env-variables'
 
 export default class Sound{
   id: number;
@@ -10,7 +10,7 @@ export default class Sound{
 
     const sound = new Sound();
     sound.id = json.id;
-    sound.url = (json.url === null ? null : (Constants.apiEndpoint + json.url.replace(/^\/+/, '')));
+    sound.url = (json.url === null ? null : (envVars.apiEndpoint + json.url.replace(/^\/+/, '')));
 
     return sound;
   }
