@@ -1,7 +1,7 @@
 import store from 'store';
-import {LocalStorageInterface} from './local-storage-interface';
+import {ILocalStorage} from './local-storage.interface';
 
-class LocalStorage implements LocalStorageInterface{
+class LocalStorage implements ILocalStorage{
   
   set(key: string, obj: any){
     store.set(key, obj);

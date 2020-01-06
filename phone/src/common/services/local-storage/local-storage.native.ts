@@ -1,15 +1,7 @@
 import SyncStorage from 'sync-storage';
-import {LocalStorageInterface} from './local-storage-interface';
+import {ILocalStorage} from './local-storage.interface';
 
-class LocalStorage implements LocalStorageInterface{
-
-  constructor(){
-    SyncStorage.init().then((data) => {
-      console.log('AsyncStorage is ready!', data)    
-    }).catch(e => {
-      throw e;
-    })
-  }
+class LocalStorage implements ILocalStorage{
 
   set(key: string, obj: any){
     SyncStorage.set(key, obj);

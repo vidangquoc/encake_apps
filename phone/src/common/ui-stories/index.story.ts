@@ -13,7 +13,7 @@
 //require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
 //require('./decorators.story');
-require('./common/app-input.story');
+//require('./common/app-input.story');
 //require('./screens/register.screen.story');
 //require('./screens/login.screen.story');
 //require('./screens/recover-password.screen.story');

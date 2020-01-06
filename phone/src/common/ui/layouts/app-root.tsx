@@ -1,7 +1,8 @@
-import React, {useEffect, useContext} from 'react';
+import React, {useEffect, useContext, useState} from 'react';
 import {useHistory} from 'react-router';
-import {SafeAreaView, Text} from 'react-native';
+import {SafeAreaView} from 'react-native';
 import {observer} from 'mobx-react-lite';
+import SyncStorage from 'sync-storage';
 import {appRootController} from './app-root.ctl';
 import {eventManager} from '../../services/event-manager';
 import {logService as logger} from '../../services/log.service';
@@ -17,6 +18,15 @@ export const AppRoot: React.FC = observer( ({children}) => {
   useEffect(() => {
     history.listen(ctl.closeToast);
   });
+
+  const [isSyncStorageReady, setIsSyncStorageReady] = useState(false);
+  useEffect(() => {
+    SyncStorage.init().then((data) => {
+      setIsSyncStorageReady(true);
+    }).catch(e => {
+      ctl.logError(e);
+    })
+  }, []);
 
   useEffect(()=>{
     
@@ -36,6 +46,8 @@ export const AppRoot: React.FC = observer( ({children}) => {
       eventManager.unbindGlobal('GO_TO');
     }
   }, [ctl, history]);
+
+  if(!isSyncStorageReady) return null;
 
   return (
     <SafeAreaView style={{flex: 1}}>

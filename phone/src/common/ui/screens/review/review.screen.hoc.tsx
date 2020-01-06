@@ -1,8 +1,8 @@
 import React from 'react';
-import {soundPlayerService as soundPlayer} from '../../../services/sound-player.howler.service';
+import {soundPlayerService as soundPlayer} from '../../../services/sound-player.service';
+import {reviewDataStoreService} from '../../../services/review-data-store.service';
 import {reviewTrackerService as reviewTracker} from '../../../services/review-tracker.service';
 import {reviewHttpService} from '../../../services/http/review.service';
-import {reviewDataStoreService} from '../../../services/review-data-store.service';
 import {urlService} from '../../../services/url.service';
 import {utilService} from '../../../services/util.service';
 import {ReviewScreen} from './review.screen';
@@ -18,10 +18,6 @@ export class ReviewScreenHoc extends React.Component {
     
     super(props);
     
-    //this.state = {
-    //  isLoading: true,
-    //  points: []
-    //};
     this.onAssertingQuestionSet = this.onAssertingQuestionSet.bind(this);
     this.onActionButtonOnSkillPress = this.onActionButtonOnSkillPress.bind(this);
     this.onFirstListeningPress = this.onFirstListeningPress.bind(this);

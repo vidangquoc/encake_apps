@@ -11,7 +11,6 @@ interface AppInputProps extends InputProps{
 }
 
 export const AppInput: React.FC<AppInputProps> = forwardRef(({errorMessage, label, requiredLabel, value, ...otherProps}, ref: RefObject<Input>) => {
-  //errorMessage = errorMessage ? <TextError>{errorMessage}</TextError> : null;
   label = !requiredLabel ? label : (<RequiredLabel label={requiredLabel} />);
   value = value || '';
 

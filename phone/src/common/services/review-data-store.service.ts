@@ -1,4 +1,4 @@
-import localStorage from 'store';
+import {localStorage} from './local-storage';
 import dateFormat from 'dateformat';
 import {authDataService} from './http/auth-data.service';
 

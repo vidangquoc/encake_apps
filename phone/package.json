@@ -6,7 +6,8 @@
     "start": "REACT_APP_ENV=development react-native start",
     "android": "REACT_APP_ENV=development react-native run-android",
     "test": "jest",
-    "storybook": "REACT_APP_ENV=development start-storybook -p 7007"
+    "storybook": "REACT_APP_ENV=development start-storybook -p 7007",
+    "log-android": "react-native log-android"
   },
   "dependencies": {
     "@react-native-community/async-storage": "^1.7.1",

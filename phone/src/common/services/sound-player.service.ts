@@ -1,118 +1,34 @@
-const soundManager = require('soundmanager2/script/soundmanager2.js').soundManager;
+import {Sound} from '../models/sound';
+import {ISoundPlayer} from './sound-player.interface';
+import {Howl} from 'howler';
 
-class SoundPlayer {
-  isReady: boolean;
-  onReadyCallbacks: Function[];
-  playingSoundKey: string;
+class SoundPlayerService implements ISoundPlayer{
+  sounds: any = {};
     
-  constructor() {
-    
-    this.isReady = false;
-    this.onReadyCallbacks = [];
-
-    soundManager.setup({
-    
-      url: null, //this.options.swf_files_path,
-      
-      debugMode: false,
-      
-      flashVersion: 9,
-      
-      onready: () => { 
-        if(!soundManager.supported()){ 
-          throw new Error('SoundManager2: Sound is not supported');
-        }else{
-          for(const callback of this.onReadyCallbacks ){
-            callback();
-          }
-          this.onReadyCallbacks = [];
-        } 
-      }
-    });
+  playSound(sound: Sound, options = {}) {
+    this._createSound(sound, options).play();
   }
   
-  playSound(sound) {
-
-    if (this._soundRegistered(sound)) {
-      
-      if (this.playingSoundKey != null) { soundManager.stop(this.playingSoundKey); }       
-      
-      const soundM = soundManager.getSoundById(this._soundKey(sound)); 
-      if( soundM ){
-        soundM.play({volume: 100})
-      }
-      
-      this.playingSoundKey = this._soundKey(sound);
-      
-    } else {
-      return this._registerSound(sound, true);
+  registerSounds(sounds: Sound[]){
+    for(let i = 0; i < sounds.length; i++){
+      const sound = sounds[i];
+      this._createSound(sound);
     }
   }
-  
-  registerSounds(sounds){
 
-    let index = 0;
-    
-    const register = ()=> {
-      const sound = sounds[index];
-      if( sound ){
-        this._registerSound(sound, false, ()=> {
-          index += 1;
-          register();
-        });
-      }
-    }
+  _createSound(sound, options = {}){
+    const opts = { ...{
+      src: sound.url,
+      autoplay: false,
+      loop: false,
+      volume: 1,
+      onend: () => {}
+    }, options}
 
-    if(this.isReady){
-      register();
-    }else{
-      this.onReadyCallbacks.push( ()=>{
-        register();
-      })
-    }
+    return new Howl(opts);
   }
-      
-  releaseAllSounds(stopPlayingSound){
-    
-    if (stopPlayingSound == null){ 
-      stopPlayingSound = false; 
-    }
-    //do nothing
-  }
-
-  _registerSound(sound, play, callback = null) {
-    
-    if (play == null) { play = false; }
-    if (this._soundRegistered(sound)) { return; }
-
-    return soundManager.createSound({
-            
-      id: this._soundKey(sound),
-      
-      url: sound.url,
-      
-      autoLoad: true,
-      
-      autoPlay: false,
-      
-      onload: () => { 
-        if(play){ 
-          this.playSound(sound); 
-        }
-        if(callback){
-          callback();
-        }
-      }
-    });
-  }
-      
-  _soundKey(sound) {
-    return sound.id; 
-  }
-    
-  _soundRegistered(sound){ return (soundManager.getSoundById(this._soundKey(sound)) != null); }
 }
 
-const soundPlayer = new SoundPlayer();
+const soundPlayerService = new SoundPlayerService();
 
-export default soundPlayer;
+export {soundPlayerService, SoundPlayerService};

@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useState, useEffect} from "react";
 import {AppRoot} from './ui/layouts/app-root';
 import {Router, Switch} from './ui/router';
 import {Redirect} from "react-router";
@@ -11,11 +11,8 @@ import {AddPointScreenHoc} from './ui/screens/add-point/add-point.screen.hoc';
 import {EditPointScreenHoc} from './ui/screens/edit-point/edit-point.screen.hoc';
 import {PointListScreenHoc} from './ui/screens/point-list/point-list.screen.hoc';
 import {ReviewScreenHoc} from './ui/screens/review/review.screen.hoc';
-//import {Text} from 'react-native';
 
 const App = () => {
-
-  //return <Text> THE ENV: {process.env['REACT_APP_ENV']} </Text> 
 
   return (
     <Router basename='app'>
@@ -27,14 +24,12 @@ const App = () => {
           <LoggedRoute path="/point-list" component = {PointListScreenHoc} />
           <LoggedRoute path="/add-point" component = {AddPointScreenHoc} />
           <LoggedRoute path="/edit-point/:pointId" component = {EditPointScreenHoc} />
-          {/*
           <LoggedRoute path="/review" component = {ReviewScreenHoc} />
-          */}
-          <Redirect from="/" to="/point-list" />
+          <Redirect from="/" to="/review" />
         </Switch>
       </AppRoot>
     </Router>
-  )
+  );
 
 }
 
