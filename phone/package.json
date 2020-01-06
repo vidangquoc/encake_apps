@@ -3,9 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "react-native start",
+    "start": "REACT_APP_ENV=development react-native start",
+    "android": "REACT_APP_ENV=development react-native run-android",
     "test": "jest",
-    "storybook": "start-storybook -p 7007"
+    "storybook": "REACT_APP_ENV=development start-storybook -p 7007"
   },
   "dependencies": {
     "@react-native-community/async-storage": "^1.7.1",

@@ -1,4 +1,4 @@
-import {observable, action} from 'mobx';
+import {decorate, observable, action} from 'mobx';
 import {createContext} from 'react';
 import {pointHttpService} from '../../../services/http/point.service';
 import {Point} from '../../../models/point';
@@ -6,13 +6,13 @@ import {eventManager} from '../../../services/event-manager';
 
 class EditPointScreenController{
   
-  @observable errorMessages = {}; 
-  @observable pointTypes = {}; 
-  @observable isReady = false; 
-  @observable isSubmitting = false; 
-  @observable point = new Point();
+  errorMessages = {}; 
+  pointTypes = {}; 
+  isReady = false; 
+  isSubmitting = false; 
+  point = new Point();
   
-  @action onScreenInit = async(pointId: number) => {
+  onScreenInit = async(pointId: number) => {
     try{
       this.pointTypes = await pointHttpService.getTypes();
       this.point = await pointHttpService.getPoint(pointId); 
@@ -22,7 +22,7 @@ class EditPointScreenController{
     }
   }
 
-  @action handleSubmit = async (point: Point) => {
+  handleSubmit = async (point: Point) => {
     this.isSubmitting = true;
     this.errorMessages = {};
 
@@ -40,5 +40,15 @@ class EditPointScreenController{
 
   }
 }
+
+decorate(EditPointScreenController, {
+  errorMessages: observable,
+  pointTypes: observable,
+  isReady: observable,
+  isSubmitting: observable,
+  point: observable,
+  onScreenInit: action,
+  handleSubmit: action,
+})
 
 export const editPointScreenController = createContext(new EditPointScreenController());  

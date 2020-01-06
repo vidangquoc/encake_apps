@@ -1,16 +1,16 @@
-import {observable, action} from 'mobx';
+import {decorate, observable, action} from 'mobx';
 import {createContext} from 'react';
 import {userHttpService} from '../../../services/http/user.service';
 import {eventManager} from '../../../services/event-manager';
 
 class RecoverPassordScreenController{
-  @observable isRecovering = false;
-  @observable isPasswordSent = false;
-  @observable initialEmail = '';
-  @observable recoveredEmail = '';
-  @observable errorMessage = '';
+  isRecovering = false;
+  isPasswordSent = false;
+  initialEmail = '';
+  recoveredEmail = '';
+  errorMessage = '';
   
-  @action handleSubmit = async ({email}) => {
+  handleSubmit = async ({email}) => {
 
     this.isRecovering = true;
     this.errorMessage = '';
@@ -30,9 +30,18 @@ class RecoverPassordScreenController{
     }
   }
 
-  @action handleLoginButtonClick = ({recoveredEmail}) => {
+  handleLoginButtonClick = ({recoveredEmail}) => {
     eventManager.emitGlobal('GO_TO',{path: '/login', state: {initialEmail: recoveredEmail}});
   }
 }
+
+decorate(RecoverPassordScreenController, {
+  isRecovering: observable,
+  isPasswordSent: observable,
+  initialEmail: observable,
+  recoveredEmail: observable,
+  errorMessage: observable,
+  handleSubmit: action,
+})
 
 export const recoverPasswordScreenController = createContext(new RecoverPassordScreenController());  

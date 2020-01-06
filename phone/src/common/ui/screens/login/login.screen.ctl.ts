@@ -1,15 +1,15 @@
-import {observable, action} from 'mobx';
+import {decorate, observable, action} from 'mobx';
 import {createContext} from 'react';
 import {authService} from '../../../services/http/auth.service';
 import {eventManager} from '../../../services/event-manager';
 
 class LoginScreenController{
   
-  @observable isLogging = false 
-  @observable errorMessage = '' 
-  @observable initialEmail = ''
+  isLogging = false 
+  errorMessage = '' 
+  initialEmail = ''
 
-  @action handleSubmit = async (credentials: {email: string; password: string}) => {
+  handleSubmit = async (credentials: {email: string; password: string}) => {
     
     this.isLogging = true;
     this.errorMessage = '';
@@ -28,13 +28,22 @@ class LoginScreenController{
     }
   }
 
-  @action handleRegisterButtonClick = () => {
+  handleRegisterButtonClick = () => {
     eventManager.emitGlobal('GO_TO', {path: '/register'} )
   }
 
-  @action handleForgotPasswordButtonClick = ({email}) => {
+  handleForgotPasswordButtonClick = ({email}) => {
     eventManager.emitGlobal('GO_TO', {path: '/recover-password', state: {initialEmail: email}} )
   }
 }
+
+decorate(LoginScreenController, {
+  isLogging: observable, 
+  errorMessage: observable,
+  initialEmail: observable,
+  handleSubmit: action,
+  handleRegisterButtonClick: action,
+  handleForgotPasswordButtonClick: action,
+})
 
 export const loginScreenController = createContext(new LoginScreenController());  

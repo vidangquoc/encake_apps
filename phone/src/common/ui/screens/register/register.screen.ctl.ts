@@ -1,16 +1,16 @@
-import {observable, action} from 'mobx';
+import {observable, action, decorate} from 'mobx';
 import {createContext} from 'react';
 import {userHttpService} from '../../../services/http/user.service';
 import {eventManager} from '../../../services/event-manager';
 import {User} from '../../../models/user';
 
 class RegisterScreenController{
-  @observable isRegisteredSuccessfully = false;
-  @observable isRegistering = false;
-  @observable registeredEmail = '';
-  @observable errorMessages = {};
+  isRegisteredSuccessfully = false;
+  isRegistering = false;
+  registeredEmail = '';
+  errorMessages = {};
 
-  @action handleSubmit = async (formData: {firstName: string; lastName: string; email: string}) => {
+  handleSubmit = async (formData: {firstName: string; lastName: string; email: string}) => {
     
     this.isRegistering = true;
     this.errorMessages = {};
@@ -30,9 +30,18 @@ class RegisterScreenController{
     }
   }
 
-  @action handleLoginButtonClick = ({registeredEmail}) => {
+  handleLoginButtonClick = ({registeredEmail}) => {
     eventManager.emitGlobal('GO_TO',{path: '/login', state: {initialEmail: registeredEmail}});
   }
 }
+
+decorate(RegisterScreenController, {
+  isRegisteredSuccessfully: observable,
+  isRegistering: observable,
+  registeredEmail: observable,
+  errorMessages: observable,
+  handleSubmit: action,
+  handleLoginButtonClick: action,
+})
 
 export const registerScreenController = createContext(new RegisterScreenController());  

@@ -1,4 +1,4 @@
-import {observable, action} from 'mobx';
+import {decorate, observable, action} from 'mobx';
 import {createContext} from 'react';
 import {authService} from '../../../services/http/auth.service';
 import {eventManager} from '../../../services/event-manager';
@@ -13,21 +13,22 @@ class PointListScreenController{
   page = 0;
   searchedKey = '';
 
-  @observable currentUser: User = new User();
-  @observable points: Point[] = [];
-  @observable pointTypes: any = {};
-  @observable pointBeingAddedToBag: Point = new Point();
-  @observable pointBeingRemovedFromBag: Point = new Point();
-  @observable pointBeingDeleted: Point = new Point();
-  @observable searchStage: string = 'initial'; //'initial', 'searching', 'searched', 'loading_more', 'loaded_more'
-  @observable hasMorePoints: boolean = false;
+  //observables
+  currentUser: User = new User();
+  points: Point[] = [];
+  pointTypes: any = {};
+  pointBeingAddedToBag: Point = new Point();
+  pointBeingRemovedFromBag: Point = new Point();
+  pointBeingDeleted: Point = new Point();
+  searchStage: string = 'initial'; //'initial', 'searching', 'searched', 'loading_more', 'loaded_more'
+  hasMorePoints: boolean = false;
 
-  @action onScreenInit = async() => {
+  onScreenInit = async() => {
     this.pointTypes = await pointHttpService.getTypes();
     this.currentUser = await authService.findCurrentUser();
   }
 
-  @action search = async ({searchedKey}) => {
+  search = async ({searchedKey}) => {
     try{
       this.searchStage = 'searching';
       this.points = await pointHttpService.search(searchedKey, this.itemsPerPage, 1); 
@@ -41,7 +42,7 @@ class PointListScreenController{
     }
   }
 
-  @action loadMore = async () => {
+  loadMore = async () => {
     if(!this.hasMorePoints) return;
 
     this.searchStage = 'loading_more';
@@ -97,24 +98,31 @@ class PointListScreenController{
     this.pointBeingDeleted = new Point();
   }
 
-  @action addNewPoint = () => {
+  addNewPoint = () => {
     eventManager.emitGlobal('GO_TO', {path: '/add-point'})
   }
 
-  @action editPoint = (point: Point) => {
+  editPoint = (point: Point) => {
     eventManager.emitGlobal('GO_TO', {path: '/edit-point/' + point.id})
   }
-
-  /*
-  const history = useHistory();
-  const addNewPoint = () => {
-    history.push('/add-point');
-  }
-
-  const playSound = (sound) => {
-    soundPlayer.playSound(sound);
-  }
-  */
 }
+
+decorate(PointListScreenController, {
+  currentUser: observable,
+  points: observable,
+  pointTypes: observable,
+  pointBeingAddedToBag: observable,
+  pointBeingRemovedFromBag: observable,
+  pointBeingDeleted: observable,
+  searchStage: observable,
+  hasMorePoints: observable,
+  onScreenInit: action,
+  search: action,
+  loadMore: action,
+  addPointToBag: action,
+  removePointFromBag: action,
+  deletePoint: action,
+})
+
 
 export const pointListScreenController = createContext(new PointListScreenController());  

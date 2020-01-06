@@ -1,5 +1,4 @@
 import React from "react"
-/*
 import {AppRoot} from './ui/layouts/app-root';
 import {Router, Switch} from './ui/router';
 import {Redirect} from "react-router";
@@ -12,18 +11,15 @@ import {AddPointScreenHoc} from './ui/screens/add-point/add-point.screen.hoc';
 import {EditPointScreenHoc} from './ui/screens/edit-point/edit-point.screen.hoc';
 import {PointListScreenHoc} from './ui/screens/point-list/point-list.screen.hoc';
 import {ReviewScreenHoc} from './ui/screens/review/review.screen.hoc';
-*/
-import {Text} from 'react-native';
+//import {Text} from 'react-native';
 
 const App = () => {
 
-  return <Text> THE ENV: {process.env['REACT_APP_ENV']} </Text> 
+  //return <Text> THE ENV: {process.env['REACT_APP_ENV']} </Text> 
 
-  /*
   return (
     <Router basename='app'>
       <AppRoot>
-        <Text> ENV: {process.env.REACT_APP_ENV} </Text>
         <Switch>
           <AnonymousRoute path="/recover-password" component={RecoverPasswordScreenHoc} />
           <AnonymousRoute path="/register" component={RegisterScreenHoc} />
@@ -37,7 +33,6 @@ const App = () => {
       </AppRoot>
     </Router>
   )
-  */
 
 }
 

@@ -15,8 +15,6 @@ class ReviewHttpService{
         const jsonPoints = response.data.points || []; 
         const points = jsonPoints.map((jsonPoint) => { return Point.fromApiJson(jsonPoint); });
 
-        console.log(points[0].constructor.name)
-
         resolve({
           mode: response.data.mode,
           forcedMode: forcedMode,
