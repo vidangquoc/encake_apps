@@ -139,7 +139,7 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
       {stage === 'reinforcing' &&
         <View>
           <View style={[skillStyle.section, skillStyle.title]}>
-            <span>Đọc lớn {countPointSyllables(point) <= 2 ? 3 : 5} lần</span>
+            <TextNormal>Đọc lớn {countPointSyllables(point) <= 2 ? 3 : 5} lần</TextNormal>
           </View>
           <View style={[skillStyle.section, skillStyle.content]}>
             <DecoratedPointContent splitContent={point.splitContent || point.content}/>
