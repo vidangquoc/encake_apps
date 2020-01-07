@@ -77,7 +77,7 @@ export const BottomButtons: React.FC<BottomButtonsProps> = ({
             onPress={onAskingRemindButtonPress} 
             disabled={firstListening} 
             color={Colors.warning} 
-            icon={{name: 'help-outline', size: 30, color: 'white', type: 'material-community'}}
+            //icon={{name: 'help-outline', size: 30, color: 'white', type: 'material-community'}}
             iconRight={true}
           />
           <ButtonBigger 
