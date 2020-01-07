@@ -13,6 +13,7 @@ class ReviewTrackerService{
     this.points = data.points;
     this.turn = data.turn || 1;
     this.bigTurn = data.bigTurn || 1;
+    this.maxBigTurns = maxBigTurns;
     this.remindedIndexes = data.remindedIndexes || {};
     this.onFinish = onFinish || null;
     this.currentIndex = data.currentIndex || 0;
@@ -165,15 +166,20 @@ class ReviewTrackerService{
           break;
         }
       }  
-        
+
       if(indexFound) break; 
-      
+
       if ( this._currentTurnHasNoRemindedIndexes() ) {
         if (this.bigTurn >= this.maxBigTurns) {
-          if (this.onFinish != null) this.onFinish(this.bigTurn);
+          if (this.onFinish != null){
+            this.onFinish(this.bigTurn);
+          }
+          //reset turn and bigTurn
+          this.bigTurn = 1;
+          this.turn = 1;
           break;
         }else{
-          this.bigTurn += 1;
+          this.bigTurn += 1; // increase bigTurn, don't reset turn because it will break the reminding data
         }
       }
       

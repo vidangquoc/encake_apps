@@ -96,7 +96,7 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = (props) => {
   }
 
   function handleAskingNextButtonPress(){
-    call('asking-remind-button-click', props.onAskingNextButtonPress)
+    call('asking-next-button-click', props.onAskingNextButtonPress)
   }
 
   function handleAssertingNoButtonPress(){
