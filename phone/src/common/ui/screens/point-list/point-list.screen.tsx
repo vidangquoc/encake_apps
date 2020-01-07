@@ -5,7 +5,7 @@ import {User} from '../../../models/user';
 import {functionCallerService as functionCaller} from '../../../services/function-caller.service';
 import {AppSearchBar} from '../../common/app-search-bar';
 import {View, ScrollView} from 'react-native';
-import {TextBig} from '../../common/app-texts';
+import {TextBig, TextNormal} from '../../common/app-texts';
 import {ButtonNormal} from '../../common/app-buttons';
 import {PointList} from './point-list';
 import {If} from '../../common/if';

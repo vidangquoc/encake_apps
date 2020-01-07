@@ -3,7 +3,7 @@ import {Point} from '../../../models/point';
 import {ActionButtonsOnSkill} from './action-buttons-on-skill';
 import {View, StyleSheet, Text} from 'react-native';
 import {If} from '../../common/if';
-import {TextBig, TextBig1, TextBig2, TextBig3} from '../../common/app-texts';
+import {TextBig3} from '../../common/app-texts';
 import {ButtonBigger} from '../../common/app-buttons';
 import {Colors} from '../../styles/colors';
 import {activeActionButtonCalculator} from './active-action-button-calculator';

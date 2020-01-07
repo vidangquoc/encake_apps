@@ -50,7 +50,7 @@ class PointListScreenController{
     this.points = this.points.concat(morePoints);
     this.searchStage = 'loaded_more';
     this.page ++;
-    this.hasMorePoints = (this.points.length < this.itemsPerPage ? false : true);
+    this.hasMorePoints = (morePoints.length < this.itemsPerPage ? false : true);
   }
 
   addPointToBag = async (point: Point) => {
