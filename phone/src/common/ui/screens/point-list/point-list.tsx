@@ -1,7 +1,8 @@
-import React, {useState, Fragment} from 'react';
+import React, {Fragment} from 'react';
 import {Point} from '../../../models/point';
 import {User} from '../../../models/user';
-import {Sound} from '../../../models/sound';
+//import {Sound} from '../../../models/sound';
+import {soundPlayerService as soundPlayer} from '../../../services/sound-player.service';
 import {View} from 'react-native';
 import {TextNormal, TextSmall1, TextBig} from '../../common/app-texts';
 import {If} from '../../common/if';
@@ -21,7 +22,7 @@ interface PointListProps{
   onRemovePointFromBag:(point: Point) => void,
   onEditPoint:(point: Point) => void,
   onDeletePoint: (point: Point) => void,
-  onPlaySound:(sound: Sound) => void,
+  //onPlaySound:(sound: Sound) => void,
 }
 
 export const PointList: React.FC<PointListProps> = ({
@@ -35,7 +36,7 @@ export const PointList: React.FC<PointListProps> = ({
   onRemovePointFromBag,
   onEditPoint,
   onDeletePoint,
-  onPlaySound,
+  //onPlaySound,
 }) => {
   return (
     <Fragment>
@@ -45,7 +46,7 @@ export const PointList: React.FC<PointListProps> = ({
             <View style={style.listItem} key={point.id}>
               <View style={style.point} >
                   <If e={point.hasSound()} >
-                    <SoundButton onPress={() => onPlaySound(point.sound)} />
+                    <SoundButton onPress={() => soundPlayer.playSound(point.sound)} />
                   </If>
                   <View>
                     <View>
@@ -70,7 +71,7 @@ export const PointList: React.FC<PointListProps> = ({
               <If e={point.mainExample}>
                 <View style={style.example}>
                   <If e={point.hasExampleSound()} >
-                    <SoundButton onPress={() => onPlaySound(point.mainExample.sound)} />
+                    <SoundButton onPress={() => soundPlayer.playSound(point.mainExample.sound)} />
                   </If>
                   <View style={{flexShrink: 1}} >
                     <TextNormal style={{color: Colors.secondary}}>{point.mainExample.content}</TextNormal>

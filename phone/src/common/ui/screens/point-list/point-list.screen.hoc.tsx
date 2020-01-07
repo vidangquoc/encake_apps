@@ -22,7 +22,7 @@ const PointListScreenHoc: React.FC = observer(({}) => {
       hasMorePoints = {ctl.hasMorePoints}
       onSearch = {ctl.search}
       onLoadMore= {ctl.loadMore}
-      onPlaySound= {() => {}}
+      //onPlaySound= {() => {}}
       onAddPointToBag = {ctl.addPointToBag}
       onRemovePointFromBag = {ctl.removePointFromBag}
       onEditPoint= {ctl.editPoint}

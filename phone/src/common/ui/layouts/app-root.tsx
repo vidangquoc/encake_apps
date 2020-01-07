@@ -2,7 +2,6 @@ import React, {useEffect, useContext, useState} from 'react';
 import {useHistory} from 'react-router';
 import {SafeAreaView} from 'react-native';
 import {observer} from 'mobx-react-lite';
-//import SyncStorage from 'sync-storage';
 import {localStorage} from '../../services/local-storage';
 import {appRootController} from './app-root.ctl';
 import {eventManager} from '../../services/event-manager';
@@ -20,6 +19,7 @@ export const AppRoot: React.FC = observer( ({children}) => {
     history.listen(ctl.closeToast);
   });
 
+  //Initialize local storage
   const [isSyncStorageReady, setIsSyncStorageReady] = useState(false);
   useEffect(() => {
     localStorage.init().then((data) => {

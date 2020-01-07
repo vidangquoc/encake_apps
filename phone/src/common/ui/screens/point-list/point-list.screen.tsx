@@ -1,4 +1,4 @@
-import React, {useState, Fragment} from 'react';
+import React, {useState} from 'react';
 import {StyleSheet} from 'react-native';
 import {Point} from '../../../models/point';
 import {User} from '../../../models/user';
@@ -24,7 +24,7 @@ interface PointListScreenProps{
   hasMorePoints: boolean,
   onSearch: ({searchedKey: string}) => void,
   onLoadMore: () => void,
-  onPlaySound: () => void,
+  //onPlaySound: () => void,
   onAddPointToBag: (point: Point) => void,
   onRemovePointFromBag: (point: Point) => void,
   onEditPoint: (point: Point) => void,
@@ -43,7 +43,7 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
   hasMorePoints,
   onSearch,
   onLoadMore,
-  onPlaySound,
+  //onPlaySound,
   onAddPointToBag,
   onRemovePointFromBag,
   onEditPoint,
@@ -86,7 +86,7 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
             onRemovePointFromBag = {onRemovePointFromBag}
             onEditPoint = {onEditPoint}
             onDeletePoint = {onDeletePoint}
-            onPlaySound = {onPlaySound}
+            //onPlaySound = {onPlaySound}
           />
           <If e={points.length === 0 && searchStage === 'searched'} >
             <View style={style.pad}>
@@ -109,7 +109,6 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
     </View>
   );
 }
-
 
 const AddButton = ({onPress}) => {
   return(
