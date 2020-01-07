@@ -3,6 +3,10 @@ import {ILocalStorage} from './local-storage.interface';
 
 class LocalStorage implements ILocalStorage{
 
+  async init(){
+    return SyncStorage.init();
+  }
+
   set(key: string, obj: any){
     SyncStorage.set(key, obj);
   }

@@ -2,6 +2,10 @@ import store from 'store';
 import {ILocalStorage} from './local-storage.interface';
 
 class LocalStorage implements ILocalStorage{
+
+  async init() {
+    return 'ok';
+  }
   
   set(key: string, obj: any){
     store.set(key, obj);
