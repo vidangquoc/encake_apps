@@ -17,7 +17,6 @@ import {Point} from '../../../models/point';
 import {Level} from '../../../models/level';
 import {Opportunity} from '../../../models/opportunity';
 import {View, StyleSheet} from 'react-native';
-import {Colors} from '../../styles/colors';
 
 type ReviewFeedback = 'new-level' | 'opportunity' | 'overcome-friends' | 'notifications' | 'point-search' | 'no-more-points' | 'none';
 

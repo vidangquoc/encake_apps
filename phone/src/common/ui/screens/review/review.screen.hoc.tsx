@@ -275,7 +275,6 @@ export class ReviewScreenHoc extends React.Component {
   }
 
   onTurnEnd() {
-    alert('Endded!')
     this.turnEnded = true;
     this.finishReview();
   };

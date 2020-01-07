@@ -64,15 +64,12 @@ export const BottomButtons: React.FC<BottomButtonsProps> = ({
         </View>
       </If>
       <View style={style.buttons}>
-        <If e={stage === 'asking' || stage === 'asserting'}>
-          <ButtonBigger 
-            buttonStyle={style.buttonMargin} 
-            icon={{name: 'list', size: 30}} 
-            onPress={handleMoreActionsButtonPressed} 
-            disabled={firstListening} 
-            color={Colors.light} 
-          />
-        </If>
+        <ButtonBigger 
+          icon={{name: 'list', size: 30}} 
+          onPress={handleMoreActionsButtonPressed} 
+          disabled={firstListening} 
+          color={Colors.light} 
+        />
         <If e={stage === 'asking'}>
           <ButtonBigger 
             buttonStyle={[style.button, style.buttonMargin]} 
@@ -100,14 +97,14 @@ export const BottomButtons: React.FC<BottomButtonsProps> = ({
             
           />
           <ButtonBigger 
-            buttonStyle={[style.button, , style.buttonMargin]} 
+            buttonStyle={[style.button, style.buttonMargin]} 
             title="Đúng" 
             onPress={onAssertingYesButtonPress}
           />
         </If>
         <If e={stage === 'reinforcing'} >
           <ButtonBigger 
-            buttonStyle={[style.button, style.buttonMargin]} 
+            buttonStyle={[style.reenforcingButton, style.buttonMargin]} 
             title="Tiếp" onPress={onReinforcingFinish} 
             icon={{name: 'arrow-forward', size: 30, color: 'white'}} 
             iconRight={true} 
@@ -148,9 +145,12 @@ const style = StyleSheet.create({
     paddingBottom: 3,
   },
   buttonMargin: {
-    marginHorizontal: 1,
+    marginLeft: 2,
   },
   button: {
-    minWidth: 120,
-  }  
+    width: 100,
+  },
+  reenforcingButton: {
+    width: 202
+  }
 })
