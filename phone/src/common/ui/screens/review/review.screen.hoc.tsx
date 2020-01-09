@@ -287,9 +287,10 @@ export const ReviewScreenHoc = () => {
       reviewHttpService.process(state.forcedMode, remindedTimes).then(response => {
   
         const newStates: any = {
+          isLoading: false,
           mode: response.mode,
           numberOfDuePoints: response.numberOfDuePoints,
-          numberOfTotalPoints: this.state.numberOfTotalPoints + response.numberOfLearntPoints,
+          numberOfTotalPoints: state.numberOfTotalPoints + response.numberOfLearntPoints,
           currentScore: response.currentScore,
         };
   
@@ -309,7 +310,7 @@ export const ReviewScreenHoc = () => {
           newStates.actionId = response.actionId;
           newStates.feedback = 'overcome-friends';
         }else if(response.points.length === 0){
-          newStates.forcedMode = this.state.forcedMode;
+          newStates.forcedMode = state.forcedMode;
           newStates.feedback = 'no-more-points';
         }else{
           
@@ -465,7 +466,7 @@ export const ReviewScreenHoc = () => {
       }).catch( (error) => {
   
         if (error.response && error.response.status === 409) { //reviewed skills have been updated
-          this.loadReviewDataFromServer();
+          loadReviewDataFromServer();
         }else{
           eventManager.emitGlobal('HANDLE_ERROR', {error: error});
         }
