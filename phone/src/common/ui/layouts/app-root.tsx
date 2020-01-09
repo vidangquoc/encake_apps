@@ -27,7 +27,7 @@ export const AppRoot: React.FC = observer( ({children}) => {
     }).catch(e => {
       ctl.logError(e);
     })
-  }, []);
+  }, [ctl]);
 
   useEffect(()=>{
     

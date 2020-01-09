@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
+import {useLocation} from 'react-router';
 import {soundPlayerService as soundPlayer} from '../../../services/sound-player.service';
 import {reviewDataStoreService} from '../../../services/review-data-store.service';
 import {reviewTrackerService as reviewTracker} from '../../../services/review-tracker.service';
@@ -6,215 +7,87 @@ import {reviewHttpService} from '../../../services/http/review.service';
 import {urlService} from '../../../services/url.service';
 import {utilService} from '../../../services/util.service';
 import {ReviewScreen} from './review.screen';
+import {Point} from '../../../models/point';
+import {Level} from '../../../models/level';
+import {Opportunity } from '../../../models/opportunity';
+import {ReviewStage} from './review-stage';
+import {ReviewFeedback} from './review-feedback';
+import {eventManager} from '../../../services/event-manager';
 
-export class ReviewScreenHoc extends React.Component {
-  props: any;
-  turnEnded: boolean = false;
-  state: any = {
-    isLoading: false
-  }
-  
-  constructor(props){
-    
-    super(props);
-    
-    this.onAssertingQuestionSet = this.onAssertingQuestionSet.bind(this);
-    this.onActionButtonOnSkillPress = this.onActionButtonOnSkillPress.bind(this);
-    this.onFirstListeningPress = this.onFirstListeningPress.bind(this);
-    this.onAskingRemindButtonPress = this.onAskingRemindButtonPress.bind(this);
-    this.onAskingNextButtonPress = this.onAskingNextButtonPress.bind(this);
-    this.onAssertingNoButtonPress = this.onAssertingNoButtonPress.bind(this);
-    this.onAssertingYesButtonPress = this.onAssertingYesButtonPress.bind(this);
-    this.onReinforcingFinish = this.onReinforcingFinish.bind(this);
-    this.onExamplePress = this.onExamplePress.bind(this);
-    this.onModeSwitch = this.onModeSwitch.bind(this);
-    this.onTurnEnd = this.onTurnEnd.bind(this);
-    this.initializeReview = this.initializeReview.bind(this);
-    this.handleFeedbackClose = this.handleFeedbackClose.bind(this);
-    //this.updateSearchedKey = this.updateSearchedKey.bind(this);
-    //this.initializeReview(true);
-  }
+export const ReviewScreenHoc = () => {
 
-  initializeReview(restoredReviewData = null){
+  const [state, setState] = useState({
+    isLoading: true,
+    currentPoint: new Point(),
+    currentPointReminded: false,
+    pointTypes: {} as any,
+    stage: 'asking' as ReviewStage,
+    showReminding: false,
+    showExample: false,
+    firstListening: false,
+    assertingQuestion: '',
+    learningProgressPercent: 0,
+    masteredSkills: {} as any,
+    //level
+    previousLevel: new Level(),
+    currentLevel: new Level(),
+    currentScore: 0,
+    //review mode
+    mode: 'none',
+    numberOfTotalPoints: 0,
+    numberOfDuePoints: 0,
+    //feedbacks
+    feedback: 'none' as ReviewFeedback,
+    newLevel: new Level(),
+    opportunity: new Opportunity(),
+    actionId: 0,
+    overcomeFriends: [],
+    numberOfRewardedLuckyStars: 0,
+    scoreChange: 0,
+    searchedKey: '',
+    forcedMode: 'none',
+    turnEnded: false,
+  });
 
-    let isRestored = !!restoredReviewData;
-    let reviewData = restoredReviewData || {};
-    
-    reviewData.points = this.state.points;
-    reviewTracker.setup(reviewData, this.onTurnEnd);
-    this.registerSounds(this.state.points);
-    this.turnEnded = false;
-    let currentPoint = reviewTracker.currentPoint();
-
-    let states = {
-      isLoading: false,
-    };
-
-    this.setState(states, () => {
-      if(currentPoint){
-        if( isRestored ){
-          this.setState({currentPoint: currentPoint});
-        }else{
-          this.displayPoint( currentPoint );
-        }
-      }
-    });
-
-  }
-  
-  componentDidMount(){
-    let forceReload = urlService.getUrlParam(this.props.location.search, 'reload') === 'true';
-    
-    if( reviewDataStoreService.dataAvailable() && !forceReload ){
-      this.restoreReviewData();
-    }else{
-      this.loadReviewDataFromServer();
-    }
-  }
-
-  componentDidUpdate(prevProps, prevState){
-    this.storeReviewData();
-  }
-
-  storeReviewData(){
-    let storedStages = Object.assign({}, this.state, {points: null, currentPoint: null});
-    reviewDataStoreService.store(storedStages, reviewTracker.data());
-  }
-
-  restoreReviewData(){
-  
-    let storedData = reviewDataStoreService.restore();
-    
-    let postedSkills = [];
-    
-    for (var skill of storedData.reviewData.skills) {
-      
-      let newSkill = [skill[0], skill[1]];
-      
-      if (newSkill[1] === 'sentence_dictate' || newSkill[1] === 'sentence_reverse_interpret' || newSkill[1] === 'sentence_listen_and_repeat') {
-        
-        newSkill[1] = 'verbal';
-      }
-        
-      postedSkills.push(newSkill);
-    }
-
-    reviewHttpService.loadPointsBeingReviewed(storedData.states.mode, postedSkills).then( (response) => {
-
-      let points = response.points;
-      
-      //restore reviewed state for verbal skills
-      for (let point of points) {
-        
-        if (point.reviewedSkill === 'verbal') {
-          
-          for (skill of storedData.reviewData.skills) {
-            
-            if (point.id === skill[0]) { 
-              point.reviewedSkill = skill[1]; 
-            }
-          }
-        }
-      }
-        
-      let newStates = {
-        isLoading: true,
-        points: points,
-        previousLevel: response.previousLevel,
-        currentLevel: response.currentLevel,
-      }
-
-      let states = Object.assign({}, storedData.states, newStates)
-
-      this.setState(states, () => {
-        this.initializeReview(storedData.reviewData);
-      })
-
-    }).catch( (error) => {
-
-      if (error.response && error.response.status === 409) { //reviewed skills have been updated
-        this.loadReviewDataFromServer();
-      }else{
-        throw error;
-      }
-    });
-  }
-
-  loadReviewDataFromServer(forcedMode = null){
-
-    forcedMode = (forcedMode != null) ? forcedMode : this.state.forcedMode || 'none';
-
-    this.setState({isLoading: true})
-
-    reviewHttpService.init(forcedMode).then(response => {
-      
-      const newStates = {
-        feedback: 'none',
-        mode: response.mode,
-        forcedMode: forcedMode,
-        points: response.points,
-        numberOfDuePoints: response.numberOfDuePoints,
-        numberOfTotalPoints: response.numberOfTotalPoints,
-        previousLevel: response.previousLevel,
-        currentLevel: response.currentLevel,
-        currentScore: response.currentScore,
-      }
-
-      if( response.points.length  === 0){
-          newStates.feedback = 'no-more-points';
-          newStates.forcedMode = forcedMode;
-      }
-      
-      this.setState(newStates, () => {
-        this.initializeReview();
-      })
-
-    }).catch(error => {
-      throw error;
-    })
-    
-  }
-
-  onAssertingQuestionSet(assertingQuestion){
-    this.setState({
+  const handleAssertingQuestionSet = (assertingQuestion: string) => {
+    setState({...state, 
       assertingQuestion: assertingQuestion
     })
   }
 
-  onAssertingNoButtonPress(){
-    this.nextReviewStage(false);
+  const handleAssertingNoButtonPress = () => {
+    nextReviewStage(false);
   }
 
-  onActionButtonOnSkillPress({action}){
-    
+  const handleActionButtonOnSkillPress = ({action}) => {
     switch(action){
       case 'play_sound' :{
-        this.playSound();
+        playSound(state.currentPoint);
         break;
       }
       case 'master': {
-        this.markCurrentPointAsMastered();
+        markCurrentPointAsMastered();
         break;
       }
       case 'view_example': {
-        this.setState({
+        setState( (s) => {return { ...s,
           showExample: true,
-        });
+        }});
         break;
       }
       case 'search_image': {
-        let key = this.state.currentPoint.googleSearchKey || this.state.currentPoint.content;
-        let url = "https://www.google.com/search?safe=active&tbm=isch&q=" + key;
+        const key = state.currentPoint.googleSearchKey || state.currentPoint.content;
+        const url = "https://www.google.com/search?safe=active&tbm=isch&q=" + key;
         window.open(url);
         break;
       }
       case 'view_lesson': {
-        alert("View Lesson");
+        console.log("View Lesson");
         //this.onLessonView(this.state.currentPoint.lessonId);
         break;
       }
       case 'edit' : {
-        this.props.history.push('/edit-point/' + this.state.currentPoint.id);
+        eventManager.emitGlobal('GO_TO', {path: '/edit-point/' + state.currentPoint.id});
         break;
       }
       default : {
@@ -223,315 +96,446 @@ export class ReviewScreenHoc extends React.Component {
     }
   }
 
-  onFirstListeningPress(){
-    this.playSound();
-    this.setState({
+  const handleFirstListeningPress = () => {
+    playSound(state.currentPoint);
+    setState({...state,
       firstListening: false,
     })
   }
 
-  onAskingRemindButtonPress(){
-    
-    this.setState({
+  const handleAskingRemindButtonPress = () => {
+    setState({...state,
       showReminding: true,
       currentPointReminded: true,
     })
     
     reviewTracker.recordReminding();
     
-    let playedSoundSkills = ['interpret', 'reverse_interpret', 'sentence_dictate', 'sentence_reverse_interpret', 'sentence_listen_and_repeat']; 
+    const playedSoundSkills = ['interpret', 'reverse_interpret', 'sentence_dictate', 'sentence_reverse_interpret', 'sentence_listen_and_repeat']; 
     
-    if( playedSoundSkills.indexOf(this.state.currentPoint.reviewedSkill) !== -1 ){
-      this.playSound();
+    if( playedSoundSkills.indexOf(state.currentPoint.reviewedSkill) !== -1 ){
+      playSound(state.currentPoint);
     }
   }
 
-  onAskingNextButtonPress(){
-    this.nextReviewStage();  
+  const handleAskingNextButtonPress = () => {
+    nextReviewStage();
   }
 
-  onAssertingYesButtonPress(){
-    this.nextReviewStage();
+  const handleAssertingYesButtonPress = () => {
+    nextReviewStage();
   }
 
-  onReinforcingFinish(){
-    this.nextReviewStage()
+  const handleReinforcingFinish = () => {
+    nextReviewStage();
   }
 
-  onExamplePress({word}){
-    this.setState({
+  const handleExamplePress = ({word}) => {
+    setState({...state,
       feedback: 'point-search',
       searchedKey: word,
-      searchedExample: this.state.currentPoint.mainExample,
+      //searchedExample: state.currentPoint.mainExample,
     })
   }
 
-  onModeSwitch({mode}){
-    this.loadReviewDataFromServer(mode)
+  const handleModeSwitch = ({mode}) => {
+    loadReviewDataFromServer(mode)
   }
 
-  handleFeedbackClose(){
-    this.setState({feedback: 'none'});
+  const handleFeedbackClose = () => {
+    setState({...state, feedback: 'none'});
   }
 
-  onTurnEnd() {
-    this.turnEnded = true;
-    this.finishReview();
-  };
+  const markCurrentPointAsMastered = () => {
 
-  finishReview(){
-
-    if(this.state.points.length === 0) { return; }
+    const masteredSkills = state.masteredSkills;
+    masteredSkills[state.currentPoint.id + ':' + state.currentPoint.reviewedSkill] = true;
+    setState({...state, masteredSkills: masteredSkills});
     
-    this.setState({isLoading: true});
-
-    let remindedTimes = this.prepareRemindedTimes();
-
-    reviewHttpService.process(this.state.forcedMode, remindedTimes).then(response => {
-
-      let newStates: any = {
-        mode: response.mode,
-        points: response.points,
-        numberOfDuePoints: response.numberOfDuePoints,
-        numberOfTotalPoints: this.state.numberOfTotalPoints + response.numberOfLearntPoints,
-        currentScore: response.currentScore,
-      };
-
-      if(response.levelChanged){
-        newStates.previousLevel = response.previousLevel;
-        newStates.currentLevel = response.currentLevel;
-      }
-
-      if(response.opportunity){
-        newStates.opportunity = response.opportunity;
-        newStates.feedback = 'opportunity';
-      }else if(response.levelChanged){
-        newStates.newLevel = response.currentLevel;
-        newStates.feedback = 'new-level';
-      }else if(response.overcomeFriends.length > 0){
-        newStates.overcomeFriends = response.overcomeFriends;
-        newStates.actionId = response.actionId;
-        newStates.feedback = 'overcome-friends';
-      }else if(response.points.length === 0){
-        newStates.forcedMode = this.state.forcedMode;
-        newStates.feedback = 'no-more-points';
-      }else{
-        
-        if(response.numberOfRewardedLuckyStars > 0){
-          newStates.numberOfRewardedLuckyStars = response.numberOfRewardedLuckyStars;
-          newStates.feedback = 'notifications';
-        }
-
-        if(response.scoreChange > 0){
-          newStates.scoreChange = response.scoreChange;
-          newStates.feedback = 'notifications';
-        }
-      }
-
-      this.setState( newStates, () => {
-        this.initializeReview();
-      })
-
-    }).catch(error => {
-      throw error;
-    })
+    reviewTracker.clearRemindingOfCurrentPoint();
+    
+    nextPointWithoutChecking();
   }
 
-  prepareRemindedTimes(){
-
-    let remindedTimes = reviewTracker.remindedTimes();
-    
-    for (let item of remindedTimes) {
-      
-      let isMastered = false;
-      
-      for (let masteredSkill in this.state.masteredSkills) {
-        
-        let pointIdAndSkill = masteredSkill.split(':');
-        
-        if ((item.pointId === parseInt(pointIdAndSkill[0], 10)) && (item.skillSymbol === pointIdAndSkill[1])) {
-          isMastered = true;
-        }
-      }
-          
-      item.isMastered = isMastered;
-    }
-    
-    return remindedTimes;
+  const nextPointWithoutChecking = () => {
+    displayPoint(reviewTracker.nextPoint());
   }
 
-  nextReviewStage(isRight = true){
+  const nextReviewStage = (isRight = true) => {
 
-    var currentStage = this.state.stage;
+    const stage = state.stage;
 
-    if (currentStage === 'asking') {
+    if (stage === 'asking') {
       
-      if ( this.state.currentPoint.isNotSkill('grammar') && this.state.currentPoint.isNotSkill('sentence_listen_and_repeat') ) { 
-        this.playSound();
+      if ( state.currentPoint.isNotSkill('grammar') && state.currentPoint.isNotSkill('sentence_listen_and_repeat') ) { 
+        playSound(state.currentPoint);
       }
 
-      if(this.state.currentPoint.isSkill('sentence_dictate'))
+      if(state.currentPoint.isSkill('sentence_dictate'))
       {
       
-        this.playSound();
-        this.displayPoint(reviewTracker.nextPoint());
+        playSound(state.currentPoint);
+        displayPoint(reviewTracker.nextPoint());
       
-      } else if ( this.state.currentPointReminded  ) {
+      } else if (state.currentPointReminded  ) {
 
-        if(this.state.currentPoint.isSkill('interpret')){
-          this.setState({stage: 'reinforcing'});
+        if(state.currentPoint.isSkill('interpret')){
+          setState({...state, stage: 'reinforcing'});
         }else{
-          this.displayPoint(reviewTracker.nextPoint());
+          displayPoint(reviewTracker.nextPoint());
         }
 
       } else {
-        this.setState({stage: 'asserting'});
+        setState({...state, stage: 'asserting'});
       }
 
-    } else if (currentStage === 'asserting') { //stage is asserting
+    } else if (stage === 'asserting') { //stage is asserting
       
       if (!isRight) {
         reviewTracker.recordReminding();
       }
       
-      if(this.state.currentPoint.isSkill('interpret')){
-        this.setState({stage: 'reinforcing'});
+      if(state.currentPoint.isSkill('interpret')){
+        setState({...state, stage: 'reinforcing'});
       }else{
-        this.displayPoint(reviewTracker.nextPoint());
+        displayPoint(reviewTracker.nextPoint());
       }
     }
     else
     {
-      this.displayPoint(reviewTracker.nextPoint());
+      displayPoint(reviewTracker.nextPoint());
     }
   }
 
-  displayPoint(point) {
+  const displayPoint = (point: Point) => {
 
-    if(this.turnEnded){ return; }
-    
-    let firstListening = (this.state.currentPoint == null || this.state.currentPoint.isNotSkill('sentence_listen_and_repeat') ) && point.isSkill('sentence_listen_and_repeat');
-    
-    let newStates = Object.assign({}, this.reviewResetStates(), {
-      firstListening: firstListening,
-      currentPoint: point,
-      learningProgressPercent: reviewTracker.progress(),
+    setState( (s) => {
+
+      if(s.turnEnded) {
+        return s;
+      }
+      
+      const firstListening = (s.currentPoint == null || s.currentPoint.isNotSkill('sentence_listen_and_repeat') ) && point.isSkill('sentence_listen_and_repeat');
+      
+      if(point.isSkill('sentence_listen_and_repeat') && !firstListening) {
+        playSound(point);
+      }
+
+      return { ...s, 
+        stage: 'asking',
+        showReminding: false,
+        showExample: false,
+        currentPointReminded: false,
+        firstListening: firstListening,
+        currentPoint: point,
+        learningProgressPercent: reviewTracker.progress(),
+      }
     })
 
-    this.setState(newStates, () => {
-      if( this.state.currentPoint.isSkill('sentence_listen_and_repeat') && !firstListening) {
-        this.playSound();
-      }
-      utilService.detectInvalidPoint(this.state.currentPoint);
-    });
-  }
+    utilService.detectInvalidPoint(point);
+  };
 
-  reviewResetStates() {
-
-    return {
-      stage: 'asking',
-      showReminding: false,
-      showExample: false,
-      currentPointReminded: false,
-      //recorded: null,
-    };
-  }
-
-  registerSounds(points){
-
-    //soundPlayer.releaseAllSounds();
-    let sounds = [];
-
-    for( let point of points){
-      if( point.hasSound() ){ sounds.push(point.sound); }
-      if( point.hasExampleSound() ){ sounds.push( point.mainExample.sound ); }
-    }
-
-    soundPlayer.registerSounds(sounds);
-  }
-
-  playSound(){
+  const playSound = (point: Point) => {
     
-    if ( this.state.currentPoint.isNotSkill('interpret') && this.state.currentPoint.isNotSkill('reverse_interpret') ) {
-      if ( this.state.currentPoint.hasExampleSound() ) {
-        return soundPlayer.playSound(this.state.currentPoint.mainExample.sound); 
+    if ( point.isNotSkill('interpret') && point.isNotSkill('reverse_interpret') ) {
+      if ( point.hasExampleSound() ) {
+        return soundPlayer.playSound(point.mainExample.sound); 
       }
     } else {
-      if( this.state.currentPoint.hasSound() ){
-        return soundPlayer.playSound(this.state.currentPoint.sound); 
+      if( point.hasSound() ){
+        return soundPlayer.playSound(point.sound); 
       }
     }
   }
 
-  markCurrentPointAsMastered() {
-  
-    if( !this.state.masteredSkills  ){
-      this.setState({masteredSkills: {}});
+  const startReviewBatch = (points: Point[] = [], restoredReviewData = null) => {
+
+    const prepareRemindedTimes = () => {
+
+      const remindedTimes = reviewTracker.remindedTimes();
+      
+      for (const item of remindedTimes) {
+        
+        let isMastered = false;
+        
+        for (const masteredSkill in state.masteredSkills) {
+          
+          const pointIdAndSkill = masteredSkill.split(':');
+          
+          if ((item.pointId === parseInt(pointIdAndSkill[0], 10)) && (item.skillSymbol === pointIdAndSkill[1])) {
+            isMastered = true;
+          }
+        }
+            
+        item.isMastered = isMastered;
+      }
+      
+      return remindedTimes;
     }
 
-    let masteredSkills = this.state.masteredSkills || {};
-    masteredSkills[this.state.currentPoint.id + ':' + this.state.currentPoint.reviewedSkill] = true;
-    this.setState({masteredSkills: masteredSkills});
-    
-    reviewTracker.clearReminding();
-    
-    this.nextPointWithoutChecking();
-  }
-
-  nextPointWithoutChecking(){
-    this.displayPoint( reviewTracker.nextPoint() );
-  }
+    const endReviewBatch = () => {
   
-  //updateSearchedKey(key){
-  //  this.setState({searchedKey: key});
-  //}
+      if(reviewTracker.points.length === 0) { return; }
+      
+      setState((s) => { return {...s,
+        isLoading: true, 
+        turnEnded: true
+      }});
+  
+      const remindedTimes = prepareRemindedTimes();
+  
+      reviewHttpService.process(state.forcedMode, remindedTimes).then(response => {
+  
+        const newStates: any = {
+          mode: response.mode,
+          numberOfDuePoints: response.numberOfDuePoints,
+          numberOfTotalPoints: this.state.numberOfTotalPoints + response.numberOfLearntPoints,
+          currentScore: response.currentScore,
+        };
+  
+        if(response.levelChanged){
+          newStates.previousLevel = response.previousLevel;
+          newStates.currentLevel = response.currentLevel;
+        }
+  
+        if(response.opportunity){
+          newStates.opportunity = response.opportunity;
+          newStates.feedback = 'opportunity';
+        }else if(response.levelChanged){
+          newStates.newLevel = response.currentLevel;
+          newStates.feedback = 'new-level';
+        }else if(response.overcomeFriends.length > 0){
+          newStates.overcomeFriends = response.overcomeFriends;
+          newStates.actionId = response.actionId;
+          newStates.feedback = 'overcome-friends';
+        }else if(response.points.length === 0){
+          newStates.forcedMode = this.state.forcedMode;
+          newStates.feedback = 'no-more-points';
+        }else{
+          
+          if(response.numberOfRewardedLuckyStars > 0){
+            newStates.numberOfRewardedLuckyStars = response.numberOfRewardedLuckyStars;
+            newStates.feedback = 'notifications';
+          }
+  
+          if(response.scoreChange > 0){
+            newStates.scoreChange = response.scoreChange;
+            newStates.feedback = 'notifications';
+          }
+        }
 
-  render(){
-
-    let props = {
-      isLoading: this.state.isLoading,
-      point: this.state.currentPoint || {},
-      pointTypes: this.state.pointTypes || {},
-      stage: this.state.stage || 'asking',
-      showReminding: this.state.showReminding || false,
-      showExample: this.state.showExample || false,
-      firstListening: this.state.firstListening || false,
-      assertingQuestion: this.state.assertingQuestion || '',
-      learningProgressPercent: this.state.learningProgressPercent || 0,
-      //onRemindButtonPressed: this.onRemindButtonPressed,
-      onAssertingQuestionSet: this.onAssertingQuestionSet,
-      onAssertingNoButtonPress: this.onAssertingNoButtonPress,
-      onActionButtonOnSkillPress: this.onActionButtonOnSkillPress,
-      onFirstListeningPress: this.onFirstListeningPress,
-      onAskingRemindButtonPress: this.onAskingRemindButtonPress,
-      onAskingNextButtonPress: this.onAskingNextButtonPress,
-      onAssertingYesButtonPress: this.onAssertingYesButtonPress,
-      onReinforcingFinish: this.onReinforcingFinish,
-      onExamplePress: this.onExamplePress,
-      //for level
-      previousLevel: this.state.previousLevel,
-      currentLevel: this.state.currentLevel,
-      currentScore: this.state.currentScore || 0,
-      //for review mode
-      mode: this.state.mode || '',
-      onModeSwitch: this.onModeSwitch,
-      numberOfTotalPoints: this.state.numberOfTotalPoints || 0,
-      numberOfDuePoints: this.state.numberOfDuePoints || 0,
-      //feedbacks
-      feedback: this.state.feedback || 'none',
-      onFeedbackClose: this.handleFeedbackClose,
-      newLevel: this.state.newLevel,
-      opportunity: this.state.opportunity,
-      actionId: this.state.actionId,
-      overcomeFriends: this.state.overcomeFriends,
-      numberOfRewardedLuckyStars: this.state.numberOfRewardedLuckyStars,
-      scoreChange: this.state.scoreChange,
-      searchedKey: this.state.searchedKey,
-      searchedExample: this.state.searchedExample,
-      //onSearchedKeyChange: this.updateSearchedKey,
-      forcedMode: this.state.forcedMode || 'none',
+        setState((s) => {
+          return {...s, ...newStates}
+        });
+  
+        startReviewBatch(response.points);
+  
+      }).catch(error => {
+        throw error;
+      })
     }
 
-    return <ReviewScreen {...props} />
+    const registerSounds = (points) => {
+      //soundPlayer.releaseAllSounds();
+      const sounds = [];
+      for( const point of points){
+        if( point.hasSound() ){ sounds.push(point.sound); }
+        if( point.hasExampleSound() ){ sounds.push( point.mainExample.sound ); }
+      }
+      soundPlayer.registerSounds(sounds);
+    }
+
+    const isRestored = !!restoredReviewData;
+    const reviewData = restoredReviewData || {};
+    
+    reviewData.points = points;
+    reviewTracker.setup(reviewData, endReviewBatch);
+    registerSounds(points);
+    const currentPoint = reviewTracker.currentPoint();
+
+    if(isRestored){
+      setState((s) => {
+        return {...s, 
+          turnEnded: false,
+          currentPoint: currentPoint,
+        }
+      })
+    }else{
+      setState((s) => {
+        return {...s, 
+          turnEnded: false,
+        }
+      })
+      displayPoint(currentPoint)
+    }
   };
+  
+  const loadReviewDataFromServer = async(forcedMode = null) => {
+
+    forcedMode = (forcedMode != null) ? forcedMode : state.forcedMode || 'none';
+
+    setState((s) => {
+      return {...s, isLoading: true};
+    });
+
+    try{
+
+      const response = await reviewHttpService.init(forcedMode);
+
+      const newStates = {
+        isLoading: false,
+        feedback: 'none' as ReviewFeedback,
+        mode: response.mode,
+        forcedMode: forcedMode,
+        numberOfDuePoints: response.numberOfDuePoints,
+        numberOfTotalPoints: response.numberOfTotalPoints,
+        previousLevel: response.previousLevel,
+        currentLevel: response.currentLevel,
+        currentScore: response.currentScore,
+      }
+
+      if( response.points.length  === 0){
+        newStates.feedback = 'no-more-points';
+        newStates.forcedMode = forcedMode;
+      }
+
+      setState((s) => {
+        return {...s, ...newStates};
+      });
+
+      startReviewBatch(response.points);
+
+    }catch(error){
+      throw error;
+    }
+    
+  };  
+
+  
+
+  //On Component Loaded
+  const location = useLocation();
+  useEffect(()=> {
+
+    const restoreReviewData = () => {
+
+      console.log('Restoring data')
+  
+      const storedData = reviewDataStoreService.restore();
+      
+      const postedSkills = [];
+      
+      for (const skill of storedData.reviewData.skills) {
+        
+        const newSkill = [skill[0], skill[1]];
+        
+        if (newSkill[1] === 'sentence_dictate' || newSkill[1] === 'sentence_reverse_interpret' || newSkill[1] === 'sentence_listen_and_repeat') {
+          
+          newSkill[1] = 'verbal';
+        }
+          
+        postedSkills.push(newSkill);
+      }
+  
+      setState({...state, isLoading: true});
+  
+      reviewHttpService.loadPointsBeingReviewed(storedData.states.mode, postedSkills).then( (response) => {
+  
+        const points = response.points;
+        
+        //restore reviewed state for verbal skills
+        for (const point of points) {
+          
+          if (point.reviewedSkill === 'verbal') {
+            
+            for (const skill of storedData.reviewData.skills) {
+              
+              if (point.id === skill[0]) { 
+                point.reviewedSkill = skill[1]; 
+              }
+            }
+          }
+        }
+          
+        const newStates = {
+          isLoading: false,
+          previousLevel: response.previousLevel,
+          currentLevel: response.currentLevel,
+        }
+  
+        setState({...storedData.states, ...newStates});
+  
+        startReviewBatch(points, storedData.reviewData);
+  
+      }).catch( (error) => {
+  
+        if (error.response && error.response.status === 409) { //reviewed skills have been updated
+          this.loadReviewDataFromServer();
+        }else{
+          throw error;
+        }
+      });
+    }
+
+    const forceReload = urlService.getUrlParam(location.search, 'reload') === 'true';
+    if( reviewDataStoreService.dataAvailable() && !forceReload ){
+      restoreReviewData();
+    }else{
+      loadReviewDataFromServer();
+    } 
+
+  },[]);
+
+  //Save review data on every state change
+  useEffect(() => {
+    console.log('Changed');
+    reviewDataStoreService.store(Object.assign({}, state, {points: null, currentPoint: null}), reviewTracker.data());
+  });
+  //
+
+  const props = {
+    isLoading: state.isLoading,
+    point: state.currentPoint,
+    pointTypes: state.pointTypes,
+    stage: state.stage,
+    showReminding: state.showReminding,
+    showExample: state.showExample,
+    firstListening: state.firstListening,
+    assertingQuestion: state.assertingQuestion,
+    learningProgressPercent: state.learningProgressPercent,
+    //onRemindButtonPressed: handleRemindButtonPressed,
+    onAskingRemindButtonPress: handleAskingRemindButtonPress,
+    onAskingNextButtonPress: handleAskingNextButtonPress,
+    onAssertingQuestionSet: handleAssertingQuestionSet,
+    onAssertingNoButtonPress: handleAssertingNoButtonPress,
+    onAssertingYesButtonPress: handleAssertingYesButtonPress,
+    onActionButtonOnSkillPress: handleActionButtonOnSkillPress,
+    onFirstListeningPress: handleFirstListeningPress,
+    onReinforcingFinish: handleReinforcingFinish,
+    onExamplePress: handleExamplePress,
+    //for level
+    previousLevel: state.previousLevel,
+    currentLevel: state.currentLevel,
+    currentScore: state.currentScore || 0,
+    //for review mode
+    mode: state.mode || '',
+    numberOfTotalPoints: state.numberOfTotalPoints || 0,
+    numberOfDuePoints: state.numberOfDuePoints || 0,
+    onModeSwitch: handleModeSwitch,
+    //feedbacks
+    feedback: state.feedback || 'none',
+    newLevel: state.newLevel,
+    opportunity: state.opportunity,
+    actionId: state.actionId,
+    overcomeFriends: state.overcomeFriends,
+    numberOfRewardedLuckyStars: state.numberOfRewardedLuckyStars,
+    scoreChange: state.scoreChange,
+    searchedKey: state.searchedKey,
+    onFeedbackClose: handleFeedbackClose,
+    //searchedExample: state.searchedExample,
+    //onSearchedKeyChange: this.updateSearchedKey,
+    forcedMode: state.forcedMode || 'none'
+  }
+
+  return <ReviewScreen {...props} />
 }

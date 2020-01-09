@@ -74,7 +74,7 @@ class ReviewTrackerService{
     
   }
 
-  clearReminding(){
+  clearRemindingOfCurrentPoint(){
 
     if( this.remindedIndexes[this.turn] != null){
       const remainingIndexes = [];

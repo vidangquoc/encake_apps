@@ -17,8 +17,7 @@ import {Point} from '../../../models/point';
 import {Level} from '../../../models/level';
 import {Opportunity} from '../../../models/opportunity';
 import {View, StyleSheet} from 'react-native';
-
-type ReviewFeedback = 'new-level' | 'opportunity' | 'overcome-friends' | 'notifications' | 'point-search' | 'no-more-points' | 'none';
+import {ReviewFeedback} from './review-feedback';
 
 interface ReviewScreenProps{
   isLoading: boolean;
