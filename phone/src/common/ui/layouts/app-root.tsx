@@ -3,7 +3,6 @@ import {useHistory} from 'react-router';
 import {SafeAreaView} from 'react-native';
 import {observer} from 'mobx-react-lite';
 import {localStorage} from '../../services/local-storage';
-import {appRootController} from './app-root.ctl';
 import {eventManager} from '../../services/event-manager';
 import {logService as logger} from '../../services/log.service';
 import {Toast} from './toast';
@@ -57,8 +56,6 @@ export const AppRoot: React.FC = observer( ({children}) => {
     console.log(error);
     console.log(info);
   }
-
-  const ctl = useContext(appRootController);
 
   const history = useHistory();
   useEffect(() => {
