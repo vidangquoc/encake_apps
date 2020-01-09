@@ -14,7 +14,7 @@ export const Toast: React.FC<ToastProps> = ({isOpen = false, message='', duratio
 
   useEffect( () => {
     let timeOutId = null;
-    if(duration !== 0){
+    if(isOpen && duration !== 0){
       timeOutId = setTimeout(onClose, duration);
     }
     return () => {

@@ -1,38 +1,65 @@
-import React, {useEffect, useContext, useState} from 'react';
+import React, {useEffect, useState, useCallback} from 'react';
 import {useHistory} from 'react-router';
-import {SafeAreaView} from 'react-native';
-import {observer} from 'mobx-react-lite';
+import {SafeAreaView, StyleSheet} from 'react-native';
 import {localStorage} from '../../services/local-storage';
 import {eventManager} from '../../services/event-manager';
 import {logService as logger} from '../../services/log.service';
 import {Toast} from './toast';
 import {Colors} from '../styles/colors';
+import {View} from 'react-native';
+import { TextError } from '../common/app-texts';
+import {ButtonNormal} from '../common/app-buttons';
 
-export const AppRoot: React.FC = observer( ({children}) => {
+export const AppRoot: React.FC = ({children}) => {
 
-  logger.log("RENDER: AppRoot");
+  logger.log("RENDER: The AppRoot");
 
   const [state, setState] = useState({
+    isSyncStorageReady: false,
     isToastOpen: false,
     toastMessage: '',
     toastDuration: 0,
     toastColor: Colors.primary,
-  })
+    showErrorBox: false,
+    errorMessage: '',
+  });
 
-  const openToast = ({message = '', duration = 3000, color = Colors.success}) => {
-    this.toastMessage = message;
-    this.isToastOpen = true;
-    this.toastDuration = duration;
-    this.toastColor = color;
-  }
+  const safeSetState = useCallback( (newStates: any) => {
+    setState( (s) => { 
+      return {...s, ...newStates} 
+    });
+  }, []);
 
-  const closeToast = () => {
-    this.isToastOpen = false;
-    this.toastMessage = '';
-  }
+  const openToast = useCallback( ({message = '', duration = 3000, color = Colors.success}) => {
+    safeSetState({
+      toastMessage: message,
+      isToastOpen: true,
+      toastDuration: duration,
+      toastColor: color, 
+    });
+  }, [safeSetState]);
 
-  const handleError = ({error, duration = 3000}) => {
-    
+  const closeToast = useCallback( () => {
+    safeSetState({
+      isToastOpen: false,
+      toastMessage: ''
+    });
+  }, [safeSetState])
+
+  const displayErrorBox = useCallback(({message = ''}) => {
+    safeSetState({
+      errorMessage: message,
+      showErrorBox: true,
+    })
+  }, [safeSetState]);
+
+  const logError = useCallback( ({error, info = {}}) => {
+    console.log(error);
+    console.log(info);
+  }, []);
+
+  const handleError = useCallback( ({error, toastDuration = 3000, showErrorBox = false}) => {
+
     let message = '';
     if(error.constructor.name === 'AjaxErrorResponse'){
       if(error.isNetworkError()){
@@ -48,29 +75,28 @@ export const AppRoot: React.FC = observer( ({children}) => {
       message = 'Lỗi không xác định';
       logError({error})
     }
-    this.openToast({message, duration, color: Colors.danger});
 
-  }
+    if(showErrorBox){
+      displayErrorBox({message});
+    }else{
+      openToast({message, duration: toastDuration, color: Colors.danger});
+    }
 
-  const logError = ({error, info = {}}) => {
-    console.log(error);
-    console.log(info);
-  }
+  }, [openToast, logError, displayErrorBox]);
 
   const history = useHistory();
   useEffect(() => {
     history.listen(closeToast);
-  });
+  }, [history, closeToast]);
 
   //Initialize local storage
-  const [isSyncStorageReady, setIsSyncStorageReady] = useState(false);
   useEffect(() => {
     localStorage.init().then((data) => {
-      setIsSyncStorageReady(true);
+      safeSetState({isSyncStorageReady: true});
     }).catch(e => {
       logError(e);
     })
-  }, [ctl]);
+  }, [safeSetState, logError]);
 
   useEffect(()=>{
     
@@ -89,21 +115,48 @@ export const AppRoot: React.FC = observer( ({children}) => {
       eventManager.unbindGlobal('RELOAD');
       eventManager.unbindGlobal('GO_TO');
     }
-  }, []);
+  }, [openToast, handleError, logError, history]);
 
-  if(!isSyncStorageReady) return null;
+  if(!state.isSyncStorageReady) return null;
 
   return (
     <SafeAreaView style={{flex: 1}}>
-      {children}
+      {!!state.showErrorBox && 
+        <View style={style.errorBox} >
+            <View style={style.errorText}>
+              <TextError>{state.errorMessage}</TextError>
+            </View>
+            <View>
+              <ButtonNormal onPress={() => {history.go(0)}} title='Tải Lại' buttonStyle={style.reloadButton} />
+            </View>
+        </View>
+      }
+      {!state.showErrorBox &&
+        children    
+      }
       <Toast 
-        isOpen={ctl.isToastOpen}
-        message={ctl.toastMessage}
-        onClose={ctl.closeToast}
-        duration={ctl.toastDuration}
-        color = {ctl.toastColor}
+        isOpen={state.isToastOpen}
+        message={state.toastMessage}
+        onClose={closeToast}
+        duration={state.toastDuration}
+        color = {state.toastColor}
       />
     </SafeAreaView>
   );
+}
 
+const style = StyleSheet.create({
+  errorBox: {
+    flex: 1,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  reloadButton: {
+    width: 100
+  },
+  errorText: {
+    paddingBottom: 10,
+  }
 })

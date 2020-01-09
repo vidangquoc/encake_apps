@@ -20,8 +20,8 @@ class PointListScreenController{
   pointBeingAddedToBag: Point = new Point();
   pointBeingRemovedFromBag: Point = new Point();
   pointBeingDeleted: Point = new Point();
-  searchStage: string = 'initial'; //'initial', 'searching', 'searched', 'loading_more', 'loaded_more'
-  hasMorePoints: boolean = false;
+  searchStage = 'initial'; //'initial', 'searching', 'searched', 'loading_more', 'loaded_more'
+  hasMorePoints = false;
 
   onScreenInit = async() => {
     this.pointTypes = await pointHttpService.getTypes();
@@ -61,7 +61,7 @@ class PointListScreenController{
       point.isInBag = true;
       eventManager.emitGlobal('OPEN_TOAST', {message: 'Đã thêm vào sổ từ'});
     }catch(error){
-      eventManager.emitGlobal('HANDLE_ERROR', error);
+      eventManager.emitGlobal('HANDLE_ERROR', {error});
     }
     
     this.pointBeingAddedToBag = new Point();
@@ -75,7 +75,7 @@ class PointListScreenController{
       point.isInBag = false;
       eventManager.emitGlobal('OPEN_TOAST', {message: 'Đã loại khỏi sổ từ'});
     }catch(error){
-      eventManager.emitGlobal('HANDLE_ERROR', error);
+      eventManager.emitGlobal('HANDLE_ERROR', {error});
     }
 
     this.pointBeingRemovedFromBag = new Point();
@@ -86,13 +86,13 @@ class PointListScreenController{
     
     try{
       await pointHttpService.deletePoint(point.id);
-      for( const i = 0; i < this.points.length; i++){ 
+      for( let i = 0; i < this.points.length; i++){ 
         if ( this.points[i].id === point.id) {
           this.points.splice(i, 1); 
         }
       }
     }catch(error){
-      eventManager.emitGlobal('HANDLE_ERROR', error);
+      eventManager.emitGlobal('HANDLE_ERROR', {error});
     }
 
     this.pointBeingDeleted = new Point();

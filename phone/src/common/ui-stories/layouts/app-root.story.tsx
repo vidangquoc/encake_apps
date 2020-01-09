@@ -1,12 +1,11 @@
-import React, {useContext, useState} from 'react';
-//import {storiesOf} from '@storybook/react';
+import React, {useContext, useState, Fragment} from 'react';
 import {storiesOf} from '../StoriesOf';
 import {Button, TextInput} from 'react-native';
 
 import {AppRoot} from '../../ui/layouts/app-root';
-import {appRootController} from '../../ui/layouts/app-root.ctl';
 import {AjaxErrorResponse} from '../../classes/ajax-error-response';
 import {AppRootDecorator} from '../decorators/decorators.deco';
+import {eventManager} from '../../services/event-manager';
 
 storiesOf('Layout', module)
 .addDecorator(AppRootDecorator)
@@ -14,7 +13,6 @@ storiesOf('Layout', module)
 
 const  AppRootTest = () => {
   
-  const appRootStore = useContext(appRootController);
   const [state, setState] = useState({
     toastMessage: 'The message',
     toastDuration: "1000",
@@ -25,19 +23,24 @@ const  AppRootTest = () => {
     const message = state.toastMessage;
     const duration = parseInt(state.toastDuration);
     const color = state.toastColor;
-    appRootStore.openToast({message, duration, color});
+    eventManager.emitGlobal('OPEN_TOAST', {message, duration, color});
   }
 
-  const handleAjaxError = () => {
+  const showErrorToast = () => {
     const error = new AjaxErrorResponse("Network Error");
     const duration = parseInt(state.toastDuration);
-    appRootStore.handleAjaxError({error, duration})
+    eventManager.emitGlobal('HANDLE_ERROR', {error: error, toastDuration: duration});
+  }
+
+  const showErrorBox = () => {
+    const error = new AjaxErrorResponse("Network Error");
+    eventManager.emitGlobal('HANDLE_ERROR', {error: error, showErrorBox: true});
   }
 
   const logError = () => {
     const error = new Error('A test Error');
     const info = {info: 'some extra info'};
-    appRootStore.logError({error, info});
+    eventManager.emitGlobal('LOG_ERROR', {error: error, info: info});
   }
 
   const handleChangeText = (inputName: string, inputValue: string) => {
@@ -45,14 +48,15 @@ const  AppRootTest = () => {
   }
   
   return (
-    <AppRoot>
+    <Fragment>
         <TextInput value={state.toastMessage} onChangeText={(value) => {handleChangeText('toastMessage', value)}} placeholder="Message"  />
         <TextInput value={state.toastDuration} onChangeText={(value) => {handleChangeText('toastDuration', value)}} placeholder="duration" />
         <TextInput value={state.toastColor} onChangeText={(value) => {handleChangeText('toastColor', value)}} placeholder="color" />
         <Button onPress={showToast} title="Show Toast"></Button>
-        <Button onPress={handleAjaxError} title="Show Ajax Error"></Button>
+        <Button onPress={showErrorToast} title="Show Error Toast"></Button>
+        <Button onPress={showErrorBox} title="Show Error Box"></Button>
         <Button onPress={logError} title="Log Error"></Button>
         {/*<Button onPress={reload} title="Reload"></Button>*/}
-    </AppRoot>
+    </Fragment>
   );
 }

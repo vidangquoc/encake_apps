@@ -2,6 +2,7 @@ import React, {useState, useEffect, useCallback} from 'react';
 import {useHistory} from 'react-router';
 import {authService} from '../../services/http/auth.service';
 import {LoggedLayout} from '../../ui/layouts/logged-layout';
+import {eventManager} from '../../services/event-manager';
 
 const LoggedLayoutHoc: React.FC = ({children}) =>{
   
@@ -32,7 +33,7 @@ const LoggedLayoutHoc: React.FC = ({children}) =>{
         if(error.status === 401){
           redirectToLogin();
         }else{
-          throw error;
+          eventManager.emitGlobal('HANDLE_ERROR', {error, showErrorBox: true});
         }
       }
     }

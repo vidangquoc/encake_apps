@@ -331,10 +331,7 @@ export const ReviewScreenHoc = () => {
         startReviewBatch(response.points);
   
       }).catch(error => {
-
-        console.log("Error processing review data", error);
-
-        throw error;
+        eventManager.emitGlobal('HANDLE_ERROR', {error: error});
       })
     }
 
@@ -409,9 +406,8 @@ export const ReviewScreenHoc = () => {
       startReviewBatch(response.points);
 
     }catch(error){
-      throw error;
+      eventManager.emitGlobal('HANDLE_ERROR', {error: error});
     }
-    
   };  
 
   //On Component Loaded
@@ -471,8 +467,7 @@ export const ReviewScreenHoc = () => {
         if (error.response && error.response.status === 409) { //reviewed skills have been updated
           this.loadReviewDataFromServer();
         }else{
-          console.log("Error loading points being reviewed");
-          throw error;
+          eventManager.emitGlobal('HANDLE_ERROR', {error: error});
         }
       });
     }
