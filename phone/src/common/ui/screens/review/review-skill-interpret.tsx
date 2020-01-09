@@ -11,6 +11,7 @@ import {View, StyleSheet} from 'react-native';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
 import {ReviewStage} from './review-stage';
 import {reviewSkillStyle as skillStyle} from './review-skill.style';
+import {If} from '../../common/if';
 
 interface ReviewSkillInterpretProps{
   stage: ReviewStage;
@@ -22,7 +23,7 @@ interface ReviewSkillInterpretProps{
   onAssertingQuestionSet: (question: string) => void;
 }
 
-export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
+export const ReviewSkillInterpret: React.FC<ReviewSkillInterpretProps> = ({
   stage,
   showExample,
   showReminding,
@@ -42,12 +43,12 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
     }
     else
     {
-      var word = point.content;
+      let word = point.content;
       word = word.toLowerCase();                                     
       word = word.replace(/(?:[^laeiouy]|[^laeiouy]e)$/, '');   
       word = word.replace(/^y/, '');                                 
       
-      var syl = word.match(/[aeiouy]{1,2}/g);
+      const syl = word.match(/[aeiouy]{1,2}/g);
       if(syl)
       {
           return syl.length;
@@ -74,11 +75,11 @@ export const ReviewSkillInterpret:React.FC<ReviewSkillInterpretProps> = ({
               <View style={[skillStyle.section, skillStyle.content]}>
                 <TextNormal>
                   <DecoratedPointContent splitContent={point.splitContent || point.content}/>
-                  {pointTypes[point.pointType] && 
+                  <If e={pointTypes[point.pointType]} >
                     <TextNormal style={[skillStyle.pointType, skillStyle.emphasizedText]} >
                       &nbsp; ({pointTypes[point.pointType]})
                     </TextNormal>
-                  }
+                  </If>
                 </TextNormal>
                 {!!mainExample.content && 
                   <View>

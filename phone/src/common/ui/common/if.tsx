@@ -1,7 +1,7 @@
 import React, {Fragment} from 'react';
 
 interface Props{
-  e: any
+  e: any;
 }
 
 export const If: React.FC<Props> = ({e, children}) => {

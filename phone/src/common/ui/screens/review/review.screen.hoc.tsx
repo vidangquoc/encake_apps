@@ -4,6 +4,7 @@ import {soundPlayerService as soundPlayer} from '../../../services/sound-player.
 import {reviewDataStoreService} from '../../../services/review-data-store.service';
 import {reviewTrackerService as reviewTracker} from '../../../services/review-tracker.service';
 import {reviewHttpService} from '../../../services/http/review.service';
+import {pointHttpService} from '../../../services/http/point.service';
 import {urlService} from '../../../services/url.service';
 import {utilService} from '../../../services/util.service';
 import {ReviewScreen} from './review.screen';
@@ -332,7 +333,7 @@ export const ReviewScreenHoc = () => {
         startReviewBatch(response.points);
   
       }).catch(error => {
-        eventManager.emitGlobal('HANDLE_ERROR', {error: error});
+        eventManager.emitGlobal('HANDLE_ERROR', {error: error, showErrorBox: true});
       })
     }
 
@@ -381,10 +382,13 @@ export const ReviewScreenHoc = () => {
 
     try{
 
+      const pointTypes = await pointHttpService.getTypes();
+
       const response = await reviewHttpService.init(forcedMode);
 
       const newStates = {
         isLoading: false,
+        pointTypes: pointTypes,
         feedback: 'none' as ReviewFeedback,
         mode: response.mode,
         forcedMode: forcedMode,
@@ -407,7 +411,7 @@ export const ReviewScreenHoc = () => {
       startReviewBatch(response.points);
 
     }catch(error){
-      eventManager.emitGlobal('HANDLE_ERROR', {error: error});
+      eventManager.emitGlobal('HANDLE_ERROR', {error: error, showErrorBox: true});
     }
   };  
 
@@ -468,7 +472,7 @@ export const ReviewScreenHoc = () => {
         if (error.response && error.response.status === 409) { //reviewed skills have been updated
           loadReviewDataFromServer();
         }else{
-          eventManager.emitGlobal('HANDLE_ERROR', {error: error});
+          eventManager.emitGlobal('HANDLE_ERROR', {error: error, showErrorBox: true});
         }
       });
     }
