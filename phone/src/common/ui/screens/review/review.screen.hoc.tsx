@@ -331,6 +331,9 @@ export const ReviewScreenHoc = () => {
         startReviewBatch(response.points);
   
       }).catch(error => {
+
+        console.log("Error processing review data", error);
+
         throw error;
       })
     }
@@ -411,16 +414,12 @@ export const ReviewScreenHoc = () => {
     
   };  
 
-  
-
   //On Component Loaded
   const location = useLocation();
   useEffect(()=> {
 
     const restoreReviewData = () => {
 
-      console.log('Restoring data')
-  
       const storedData = reviewDataStoreService.restore();
       
       const postedSkills = [];
@@ -472,6 +471,7 @@ export const ReviewScreenHoc = () => {
         if (error.response && error.response.status === 409) { //reviewed skills have been updated
           this.loadReviewDataFromServer();
         }else{
+          console.log("Error loading points being reviewed");
           throw error;
         }
       });
@@ -488,7 +488,6 @@ export const ReviewScreenHoc = () => {
 
   //Save review data on every state change
   useEffect(() => {
-    console.log('Changed');
     reviewDataStoreService.store(Object.assign({}, state, {points: null, currentPoint: null}), reviewTracker.data());
   });
   //

@@ -25,7 +25,7 @@ class RecoverPassordScreenController{
       if (error.status === 422) {
         this.errorMessage = error.message;
       }else{
-        eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error});
+        eventManager.emitGlobal('HANDLE_ERROR',{error});
       }
     }
   }

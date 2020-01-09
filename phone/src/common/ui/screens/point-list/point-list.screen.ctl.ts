@@ -38,7 +38,7 @@ class PointListScreenController{
       this.searchStage = 'searched'; 
     }catch(error){
       this.searchStage = 'initial';
-      eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error});
+      eventManager.emitGlobal('HANDLE_ERROR',{error});
     }
   }
 
@@ -61,7 +61,7 @@ class PointListScreenController{
       point.isInBag = true;
       eventManager.emitGlobal('OPEN_TOAST', {message: 'Đã thêm vào sổ từ'});
     }catch(error){
-      eventManager.emitGlobal('HANDLE_AJAX_ERROR', error);
+      eventManager.emitGlobal('HANDLE_ERROR', error);
     }
     
     this.pointBeingAddedToBag = new Point();
@@ -75,7 +75,7 @@ class PointListScreenController{
       point.isInBag = false;
       eventManager.emitGlobal('OPEN_TOAST', {message: 'Đã loại khỏi sổ từ'});
     }catch(error){
-      eventManager.emitGlobal('HANDLE_AJAX_ERROR', error);
+      eventManager.emitGlobal('HANDLE_ERROR', error);
     }
 
     this.pointBeingRemovedFromBag = new Point();
@@ -86,13 +86,13 @@ class PointListScreenController{
     
     try{
       await pointHttpService.deletePoint(point.id);
-      for( var i = 0; i < this.points.length; i++){ 
+      for( const i = 0; i < this.points.length; i++){ 
         if ( this.points[i].id === point.id) {
           this.points.splice(i, 1); 
         }
       }
     }catch(error){
-      eventManager.emitGlobal('HANDLE_AJAX_ERROR', error);
+      eventManager.emitGlobal('HANDLE_ERROR', error);
     }
 
     this.pointBeingDeleted = new Point();

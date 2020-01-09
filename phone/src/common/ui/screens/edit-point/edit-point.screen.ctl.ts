@@ -18,7 +18,7 @@ class EditPointScreenController{
       this.point = await pointHttpService.getPoint(pointId); 
       this.isReady = true;
     }catch(error){
-      eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error})
+      eventManager.emitGlobal('HANDLE_ERROR',{error})
     }
   }
 
@@ -34,7 +34,7 @@ class EditPointScreenController{
       if (error.status === 422) {
         this.errorMessages = error.errorMessages;
       }else{
-        eventManager.emitGlobal('HANDLE_AJAX_ERROR',{error})
+        eventManager.emitGlobal('HANDLE_ERROR',{error})
       }  
     });
 
