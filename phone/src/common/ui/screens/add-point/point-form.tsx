@@ -118,7 +118,7 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
         </View>
         <View style={[formStyle.group, formStyle.leftPadding]} >
           <ButtonNormal 
-            title={mode == 'edit' ? 'Cập Nhật' : 'Thêm'}
+            title={mode == 'edit' ? 'Cập Nhật' : 'Lưu'}
             onPress={handleSubmit}
             disabled={isSubmitting}
             loading={isSubmitting}
