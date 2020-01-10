@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {StyleSheet} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
-import {View, ScrollView, SafeAreaView} from 'react-native';
+import {View, ScrollView} from 'react-native';
 import {AppInput} from '../../common/app-input';
 import {AppLoader} from '../../common/app-loader';
 import {ButtonNormal} from '../../common/app-buttons';
