@@ -6,5 +6,6 @@ export enum Colors {
   danger = '#f04141',
   dark = '#222428',
   medium = '#989aa2',
-  light = '#f4f5f8'
+  light = '#f4f5f8',
+  lightContrast = '#000000',
 }

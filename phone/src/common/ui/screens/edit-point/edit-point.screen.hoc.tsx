@@ -3,6 +3,7 @@ import {useParams} from 'react-router';
 import {observer} from 'mobx-react-lite';
 import {editPointScreenController} from './edit-point.screen.ctl';
 import {PointForm} from '../add-point/point-form';
+import {useHistory} from 'react-router';
 
 const EditPointScreenHoc: React.FC = observer(({}) => {
   const ctl = useContext(editPointScreenController);
@@ -13,6 +14,11 @@ const EditPointScreenHoc: React.FC = observer(({}) => {
     ctl.onScreenInit(pointId);
   }, [ctl, params]);
 
+  const history = useHistory();
+  const handleBackButtonPress = () => {
+    history.goBack();
+  }
+
   return (
     <PointForm
       mode='edit'
@@ -22,6 +28,7 @@ const EditPointScreenHoc: React.FC = observer(({}) => {
       isReady = {ctl.isReady}
       isSubmitting = {ctl.isSubmitting}
       onSubmit = {ctl.handleSubmit}
+      onBackButtoPress = {handleBackButtonPress}
     />
   );
 })

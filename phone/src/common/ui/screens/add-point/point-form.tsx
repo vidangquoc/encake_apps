@@ -9,6 +9,7 @@ import {AppPicker} from '../../common/app-picker';
 import {formStyle} from '../../styles/form.style';
 import {Point} from '../../../models/point';
 import {Example} from '../../../models/example';
+import { Colors } from '../../styles/colors';
 
 interface Props{
   mode: string;
@@ -18,9 +19,10 @@ interface Props{
   isReady: boolean;
   isSubmitting: boolean;
   onSubmit: (point: Point) => void;
+  onBackButtoPress: () => void;
 }
 
-const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isReady, isSubmitting, onSubmit}) => {
+const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isReady, isSubmitting, onSubmit, onBackButtoPress}) => {
 
   const [ownPoint, setOwnPoint] = useState(point);
   const [errors, setErrors] = useState(errorMessages);
@@ -124,6 +126,12 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
             loading={isSubmitting}
             buttonStyle={{minWidth: 100}}
           />
+          <ButtonNormal
+            onPress={onBackButtoPress}
+            color = {Colors.light}
+            buttonStyle = {style.backButton}
+            icon={{name: 'arrow-back', color: Colors.lightContrast}}
+          />
         </View>
       </View>
     </ScrollView>
@@ -133,6 +141,9 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
 const style = StyleSheet.create({
   container: {
     paddingBottom: 10
+  },
+  backButton: {
+    marginLeft: 10,
   }
 })
 
