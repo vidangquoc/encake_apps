@@ -132,7 +132,7 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
 
 const style = StyleSheet.create({
   container: {
-    paddingBottom: 30
+    paddingBottom: 10
   }
 })
 

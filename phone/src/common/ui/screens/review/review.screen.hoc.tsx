@@ -14,6 +14,9 @@ import {Opportunity } from '../../../models/opportunity';
 import {ReviewStage} from './review-stage';
 import {ReviewFeedback} from './review-feedback';
 import {eventManager} from '../../../services/event-manager';
+import {Linking} from 'react-native';
+import {Colors} from '../../styles/colors';
+import {Platform} from 'react-native';
 
 export const ReviewScreenHoc = () => {
 
@@ -79,7 +82,14 @@ export const ReviewScreenHoc = () => {
       case 'search_image': {
         const key = state.currentPoint.googleSearchKey || state.currentPoint.content;
         const url = "https://www.google.com/search?safe=active&tbm=isch&q=" + key;
-        window.open(url);
+        if(Platform.OS === 'web'){
+          window.open(url, '_blank');
+        }else{
+          Linking.openURL(url).catch((error) => {
+            eventManager.emitGlobal('OPEN_TOAST', {message: 'Không thể mở liên kết', color: Colors.danger});
+            eventManager.emitGlobal('LOG_ERROR', {error: error});
+          });
+        }
         break;
       }
       case 'view_lesson': {
