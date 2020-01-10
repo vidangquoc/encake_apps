@@ -1,6 +1,7 @@
 import React, {Fragment, useState, useEffect} from 'react';
-import {View, StyleSheet, BackHandler} from 'react-native';
+import {TouchableOpacity, View, StyleSheet, BackHandler} from 'react-native';
 import {Button} from 'react-native-elements';
+import { Colors } from '../styles/colors';
 
 interface ActionSheetItemProps {
   title?: string;
@@ -64,11 +65,14 @@ export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelI
   } : null;
 
   return (
-    <View style={style.container}  >
+    <TouchableOpacity style={style.container} onPress={ () => { close(); onClose(); }}  >
       <View style={style.sheet}>
         <View style={style.items}>
           {items.map( (item: ActionSheetItemProps, i) => {
             const buttonStyle: any[] = [style.item];
+            if(item.disabled){
+              buttonStyle.push({backgroundColor: Colors.light});
+            }
             if(i === 0){
               buttonStyle.push(style.firstItem);
               buttonStyle.push(style.itemBottomBorder);
@@ -91,10 +95,14 @@ export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelI
                   buttonStyle={buttonStyle} 
                   title={item.title || ''} 
                   titleStyle={{color: item.textColor || textColor}} 
-                  onPress={() => {close(); item.onPress();}} 
-                  disabled={item.disabled}
+                  onPress={(event) => { 
+                    event.stopPropagation();
+                    if(!item.disabled){
+                      close(); 
+                      item.onPress();
+                    }
+                  }} 
                 />
-                
               </Fragment>
             );
           })}
@@ -108,7 +116,7 @@ export const AppActionSheet: React.FC<ActionSheetProps> = ({open, items, cancelI
           onPress={close} 
         />
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 

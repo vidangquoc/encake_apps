@@ -229,24 +229,24 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = (props) => {
 
 const style = StyleSheet.create({
   review: {
-    padding: 3,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
     flex: 1,
-    //borderColor: 'red',
-    //borderWidth: 2
   },
   reviewTop: {
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between',
+    paddingTop: 3,
+    paddingHorizontal: 3,
   },
   reviewMiddle: {
     flex: 1,
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'center',
+    paddingHorizontal: 3,
     //borderColor: 'red',
     //borderWidth: 1,
   },
