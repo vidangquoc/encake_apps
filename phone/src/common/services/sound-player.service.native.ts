@@ -3,6 +3,7 @@ import {SoundPlayerInterface} from './sound-player.interface';
 import {SoundPlayerError} from './sound-player.interface';
 import {SoundPlayOptions} from './sound-player.interface';
 import SoundPlayer from 'react-native-sound';
+import {utilService as util} from './util.service';
 
 class SoundPlayerService implements SoundPlayerInterface{
   
@@ -28,28 +29,35 @@ class SoundPlayerService implements SoundPlayerInterface{
   _createSound(sound: Sound, options: SoundPlayOptions, play = false): SoundPlayer {
 
     const handleError = (message: string, data: any) => {
-      console.log(message);
       const soundPlayerError = new SoundPlayerError(message);
       soundPlayerError.data = data;
       throw soundPlayerError;
     }
+
+    const handleOnLoad = (hasError: boolean, play: boolean) => {
+      if(hasError){
+        handleError("Can't load sound #" + sound.id, {sound: sound});
+        return;
+      }
+
+      if(play){
+        this.sounds[sound.id].play((success: boolean) => {
+          if (!success) handleError("Can't play sound #" + sound.id, {sound: sound});
+        })
+      }
+    }
     
     if(!this.sounds[sound.id]){
 
-      this.sounds[sound.id] = new SoundPlayer(sound.url, null, (error) => {
-
-        if(error){
-          handleError("Can't load sound #" + sound.id, {sound: sound, error: error});
-          return;
-        }
-
-        if(play){
-          this.sounds[sound.id].play((success: boolean) => {
-            if (!success) handleError("Can't play sound #" + sound.id, {sound: sound});
-          })
-        }
-
-      });
+      if( util.isString(sound.url) && sound.url.match(/^https?:\/\//) ){ //sound from a url
+        this.sounds[sound.id] = new SoundPlayer(sound.url, null, (hasError) => {
+          handleOnLoad(hasError, play);
+        });
+      }else{ //sound from an absolute path
+        this.sounds[sound.id] = new SoundPlayer(sound.url, (hasError) => {
+          handleOnLoad(hasError, play);
+        });
+      }
 
     }else{
 
