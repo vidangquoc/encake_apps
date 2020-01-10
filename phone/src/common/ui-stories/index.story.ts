@@ -54,6 +54,8 @@ require('./layouts/app-root.story');
 
 //require('./profile.story');
 
+require('./services/sound-player.story');
+
 //require('./common/event-manager.story');
 //require('./form/app-form.story');
 //require('./sandbox/lifecycle.story');

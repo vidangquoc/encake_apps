@@ -348,13 +348,13 @@ export const ReviewScreenHoc = () => {
     }
 
     const registerSounds = (points) => {
-      //soundPlayer.releaseAllSounds();
+      soundPlayer.releaseAllSounds();
       const sounds = [];
       for( const point of points){
         if( point.hasSound() ){ sounds.push(point.sound); }
         if( point.hasExampleSound() ){ sounds.push( point.mainExample.sound ); }
       }
-      soundPlayer.registerSounds(sounds);
+      soundPlayer.createSounds(sounds);
     }
 
     const isRestored = !!restoredReviewData;

@@ -1,13 +1,65 @@
 import {Sound} from '../models/sound';
-import {ISoundPlayer} from './sound-player.interface';
-import {Howl} from 'howler';
+import {SoundPlayerInterface} from './sound-player.interface';
+import {SoundPlayerError} from './sound-player.interface';
+import {SoundPlayOptions} from './sound-player.interface';
+import SoundPlayer from 'react-native-sound';
 
-class SoundPlayerService implements ISoundPlayer{
-    
-  playSound(sound: Sound, options = {}) {
+class SoundPlayerService implements SoundPlayerInterface{
+  
+  sounds: any = {};
+  
+  playSound(sound: Sound, options: SoundPlayOptions) {
+    this._createSound(sound,options, true);
   }
   
-  registerSounds(sounds: Sound[]){
+  createSounds(sounds: Sound[], options: SoundPlayOptions){
+    for(const sound of sounds){
+      this._createSound(sound, options);
+    }
+  }
+
+  releaseAllSounds(){
+    for(const soundId in this.sounds){
+      this.sounds[soundId].release();
+      delete this.sounds[soundId];
+    }
+  }
+
+  _createSound(sound: Sound, options: SoundPlayOptions, play = false): SoundPlayer {
+
+    const handleError = (message: string, data: any) => {
+      console.log(message);
+      const soundPlayerError = new SoundPlayerError(message);
+      soundPlayerError.data = data;
+      throw soundPlayerError;
+    }
+    
+    if(!this.sounds[sound.id]){
+
+      this.sounds[sound.id] = new SoundPlayer(sound.url, null, (error) => {
+
+        if(error){
+          handleError("Can't load sound #" + sound.id, {sound: sound, error: error});
+          return;
+        }
+
+        if(play){
+          this.sounds[sound.id].play((success: boolean) => {
+            if (!success) handleError("Can't play sound #" + sound.id, {sound: sound});
+          })
+        }
+
+      });
+
+    }else{
+
+      if(play) this.sounds[sound.id].play((success: boolean) => {
+        if (!success) handleError("Can't play sound #" + sound.id, {sound: sound});
+      });
+
+    }
+    
+    return this.sounds[sound.id];
   }
 }
 
