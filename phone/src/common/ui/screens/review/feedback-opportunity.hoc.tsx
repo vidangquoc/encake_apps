@@ -54,7 +54,7 @@ export const FeedbackOpportunityHoc: React.FC<FeedbackOpportunityHocProps> = ({
 
   const calculateStarNumbers = () => {
     
-    let starNumbers = [];
+    const starNumbers = [];
         
     let index = 0;
 
@@ -66,7 +66,7 @@ export const FeedbackOpportunityHoc: React.FC<FeedbackOpportunityHocProps> = ({
 
     while (true) {
       
-      let starNumber = index*10;
+      const starNumber = index*10;
       
       if( starNumber > maxStarNumber ) { break; }
         
@@ -82,7 +82,7 @@ export const FeedbackOpportunityHoc: React.FC<FeedbackOpportunityHocProps> = ({
     return starNumbers;
   }
 
-  if(this.props.opportunity){
+  if(opportunity){
 
     const props = {
       opportunity: opportunity,
