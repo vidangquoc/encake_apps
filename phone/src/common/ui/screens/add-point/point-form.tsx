@@ -96,6 +96,13 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
         </View>
         <View style={[formStyle.group]} >
           <AppInput 
+            label="Nghĩa Tiếng Anh"
+            value={ownPoint.meaningInEnglish} 
+            onChangeText={(val) => {handleInputChange('meaningInEnglish', val)}} 
+          />
+        </View>
+        <View style={[formStyle.group]} >
+          <AppInput 
             requiredLabel="Nghĩa Tiếng Việt"
             errorMessage = {errors.meaning}
             value={ownPoint.meaning} 
@@ -120,7 +127,7 @@ const PointForm: React.FC<Props> =({mode, point, pointTypes, errorMessages, isRe
         </View>
         <View style={[formStyle.group, formStyle.leftPadding]} >
           <ButtonNormal 
-            title={mode == 'edit' ? 'Cập Nhật' : 'Lưu'}
+            title={mode === 'edit' ? 'Cập Nhật' : 'Lưu'}
             onPress={handleSubmit}
             disabled={isSubmitting}
             loading={isSubmitting}
