@@ -9,6 +9,8 @@ import {Colors} from '../styles/colors';
 import {View} from 'react-native';
 import { TextError } from '../common/app-texts';
 import {ButtonNormal} from '../common/app-buttons';
+import {serverLoggerService as serverLogger} from '../../services/http/server-logger.service';
+
 
 export const AppRoot: React.FC = ({children}) => {
 
@@ -54,8 +56,7 @@ export const AppRoot: React.FC = ({children}) => {
   }, [safeSetState]);
 
   const logError = useCallback( ({error, info = {}}) => {
-    console.log(error);
-    console.log(info);
+    serverLogger.log(JSON.stringify({error: {name: error.name, message: error.message}, info}));
   }, []);
 
   const handleError = useCallback( ({error, toastDuration = 3000, showErrorBox = false}) => {

@@ -10,7 +10,7 @@
 //require('./common/app-radio-button.story');
 //require('./common/app-radio-buttons.story');
 require('./layouts/app-root.story');
-//require('./layouts/app-error-boundary.story');
+require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
 //require('./decorators.story');
 //require('./common/app-input.story');
@@ -51,10 +51,9 @@ require('./layouts/app-root.story');
 //require('./review/review.story.hoc');
 //require('./review/review-action-buttons-on-skill.hoc.story');
 //require('./review/review-on-screen-action-buttons-on-skill.hoc.story');
-
 //require('./profile.story');
 
-require('./services/sound-player.story');
+//require('./services/sound-player.story');
 
 //require('./common/event-manager.story');
 //require('./form/app-form.story');
