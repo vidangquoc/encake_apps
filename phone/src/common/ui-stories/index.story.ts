@@ -10,7 +10,7 @@
 //require('./common/app-radio-button.story');
 //require('./common/app-radio-buttons.story');
 require('./layouts/app-root.story');
-require('./layouts/app-error-boundary.story');
+//require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
 //require('./decorators.story');
 //require('./common/app-input.story');

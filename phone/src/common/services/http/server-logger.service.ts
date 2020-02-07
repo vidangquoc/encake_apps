@@ -1,4 +1,5 @@
 import {apiService} from './api.service';
+import {deviceInfoService as deviceInfo} from '../device-info/device-info.service';
 import {logService as logger} from '../log.service';
 import {environmentVariables as envVars} from '../../config/env-variables';
 
@@ -6,24 +7,17 @@ class ServerLoggerService{
 
   lastContent = '';
 
-  log(content: string){
-    //device_info = "URL: " + $location.url()
-    //device_info += " | Device: " + deviceDetector.device
-    //device_info += " | OS: " + deviceDetector.os
-    //device_info += " | OS Version: " + deviceDetector.os_version
-    //device_info += " | Browser: " + deviceDetector.browser
-    //device_info += " | Browser Version: " + deviceDetector.browser_version
-    const deviceInfo = {};
-    
+  async log(content: any){
     if(content != this.lastContent){
+      if(envVars.environment !== 'production'){
+        logger.log(content)
+      }
       this.lastContent = content;
-      apiService.post("app_logs", {content: content, type: 'Javascript', device: JSON.stringify(deviceInfo)});
-    }
-
-    if(envVars.environment !== 'production'){
-      logger.log(content)
+      const device = await deviceInfo.getInfo();
+      return apiService.post("app_logs", {content: JSON.stringify(content), type: 'Javascript', device: JSON.stringify(device)});
     }
   }
+
 }
 
 export const serverLoggerService = new ServerLoggerService();
