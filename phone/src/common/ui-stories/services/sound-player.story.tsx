@@ -1,7 +1,7 @@
 import React from 'react';
 import {storiesOf} from '../StoriesOf';
 import {View, Button} from 'react-native';
-import {soundPlayerService as soundPlayer} from '../../services/sound-player.service';
+import {soundPlayerService as soundPlayer} from '../../services/sound-player/sound-player.service';
 import {Sound} from '../../models/sound';
 
 const sound1 = Object.assign({}, new Sound(), {

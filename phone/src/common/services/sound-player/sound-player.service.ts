@@ -1,4 +1,4 @@
-import {Sound} from '../models/sound';
+import {Sound} from '../../models/sound';
 import {SoundPlayerInterface} from './sound-player.interface';
 import {SoundPlayOptions} from './sound-player.interface';
 import {SoundPlayerError} from './sound-player.interface';

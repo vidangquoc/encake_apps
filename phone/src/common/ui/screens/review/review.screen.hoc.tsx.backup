@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import {useLocation} from 'react-router';
-import {soundPlayerService as soundPlayer} from '../../../services/sound-player.service';
+import {soundPlayerService as soundPlayer} from '../../../services/sound-player/sound-player.service';
 import {reviewDataStoreService} from '../../../services/review-data-store.service';
 import {reviewTrackerService as reviewTracker} from '../../../services/review-tracker.service';
 import {reviewHttpService} from '../../../services/http/review.service';

@@ -2,7 +2,7 @@ import React, {Fragment} from 'react';
 import {Point} from '../../../models/point';
 import {User} from '../../../models/user';
 //import {Sound} from '../../../models/sound';
-import {soundPlayerService as soundPlayer} from '../../../services/sound-player.service';
+import {soundPlayerService as soundPlayer} from '../../../services/sound-player/sound-player.service';
 import {View} from 'react-native';
 import {TextNormal, TextSmall1, TextBig} from '../../common/app-texts';
 import {If} from '../../common/if';

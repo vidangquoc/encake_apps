@@ -1,4 +1,4 @@
-import {Sound} from '../models/sound';
+import {Sound} from '../../models/sound';
 
 export interface SoundPlayOptions{
   nothing?: any;

@@ -1,9 +1,9 @@
-import {Sound} from '../models/sound';
+import {Sound} from '../../models/sound';
 import {SoundPlayerInterface} from './sound-player.interface';
 import {SoundPlayerError} from './sound-player.interface';
 import {SoundPlayOptions} from './sound-player.interface';
 import SoundPlayer from 'react-native-sound';
-import {utilService as util} from './util.service';
+import {utilService as util} from '../util.service';
 
 class SoundPlayerService implements SoundPlayerInterface{
   
