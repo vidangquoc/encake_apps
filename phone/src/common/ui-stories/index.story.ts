@@ -41,7 +41,7 @@
 //require('./screens/review/review-level-and-progress.hoc.story');
 //require('./screens/review/review-feedback-container.story');
 //require('./screens/review/review-feedback-new-level.story');
-//require('./screens/review/review-feedback-opportunity.story');
+require('./screens/review/review-feedback-opportunity.story');
 //require('./screens/review/review-feedback-friend-teaser.story');
 //require('./screens/review/review-feedback-notifications.story');
 //require('./screens/review/review-feedback-point-search.story');
