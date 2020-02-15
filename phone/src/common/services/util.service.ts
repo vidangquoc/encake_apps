@@ -1,6 +1,4 @@
-//import ClientJS from 'clientjs';
-import {apiService} from './http/api.service';
-import {dateService} from './date.service';
+import {serverLoggerService as serverLogger} from './http/server-logger.service';
 
 class UtilService {
   lastContent: string;
@@ -52,40 +50,11 @@ class UtilService {
     
       message = `Invalid point ${JSON.stringify(point)}.${message}`;
     
-      this.logToServer(message);
-
+      serverLogger.log(message, 'Invalid-Point');
     }
   }
 
-  logToServer(content) {
-
-    const deviceInfo = this._deviceInfo();
-
-    if (content !== this.lastContent) {
-    
-      this.lastContent = content;
-    
-      apiService.post("app_logs", {content, type: 'Javascript', device: deviceInfo} );
-    }
-
-    if(console){
-      console.log( "Logged to server: " + content );
-    }
-  }
-
-  logAction(action_name, data){
-    
-    const action: any = {};
-    action.action = action_name;
-    action.action_data = JSON.stringify(data);
-    action.action_time =  dateService.currentTimestamp();
-    action.view = window.location.pathname;
-    action.device = this._deviceInfo();
-    
-    apiService.post("user_ui_actions", {user_ui_action: action})
-  }
-
-  isEmpty(input){
+  isEmpty(input: any){
     if (Array.isArray(input)) {
       return input.length === 0;
     }
@@ -93,24 +62,9 @@ class UtilService {
     return !input || Object.keys(input).length === 0;
   }
 
-  isString (value) {
+  isString (value: any) {
     return typeof value === 'string' || value instanceof String;
   }
-
-  _deviceInfo(){
-    return {task: "Not yet implemented"}
-    /*
-    const clientJs = new ClientJS();
-    let deviceInfo = '';
-    
-    deviceInfo += ` | OS: ${clientJs.getOS().name}`;
-    deviceInfo += ` | OS Version: ${clientJs.getOS().version}`;
-    deviceInfo += ` | Browser: ${clientJs.getBrowser().name}`;
-    deviceInfo += ` | Browser Version: ${clientJs.getBrowser().version}`;
-    return deviceInfo;
-    */
-  }
-  
 }
 
 export const utilService = new UtilService();

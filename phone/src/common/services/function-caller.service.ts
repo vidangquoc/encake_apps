@@ -1,3 +1,4 @@
+import {serverLoggerService as serverLogger} from './http/server-logger.service';
 import {logService as logger} from './log.service';
 
 class FunctionCallerService{
@@ -15,6 +16,7 @@ class FunctionCallerService{
   _call(eventName: string, callback: Function, data: any  = null){
     logger.log(`${this.callerName} CALLS ${eventName}`)
     logger.log(data);
+    serverLogger.logUIAction(eventName, data);
     callback(data);
   }
 }

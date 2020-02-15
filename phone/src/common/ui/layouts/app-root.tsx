@@ -56,7 +56,7 @@ export const AppRoot: React.FC = ({children}) => {
   }, [safeSetState]);
 
   const logError = useCallback( ({error, info = {}}) => {
-    serverLogger.log({error: {name: error.name, message: error.message}, info});
+    serverLogger.log({error: {name: error.name, message: error.message}, info}, 'Javascript-Error');
   }, []);
 
   const handleError = useCallback( ({error, toastDuration = 3000, showErrorBox = false}) => {
