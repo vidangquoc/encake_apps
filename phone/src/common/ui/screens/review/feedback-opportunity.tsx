@@ -87,7 +87,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
           </View>
           <View style={[feedbackStyle.section, feedbackStyle.center]}>
             <View>
-              <Image source={badgeType.imageSource} />
+              <Image style={style.badgeImage} source={badgeType.imageSource} />
             </View>
             <View style={style.badgeName}  >
               <TextStrong>{badgeType.name}</TextStrong>
@@ -118,7 +118,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
               <TextStrong>{badgeType.name}</TextStrong>
             </View>
             <View style={style.opportunitySection}>
-              <Image source={badgeType.imageSource} />
+              <Image style={style.badgeImage} source={badgeType.imageSource} />
             </View>
             <View style={style.opportunitySection}>
               <TextNormal>
@@ -160,7 +160,7 @@ export const FeedbackOpportunity: React.FC<FeedbackOpportunityProps> = ({
             }
           </View>
           <View style={[feedbackStyle.section, feedbackStyle.center]} >
-            <Image source={badgeType.imageSource} />
+            <Image style={style.badgeImage} source={badgeType.imageSource} />
             <View style={style.badgeName} >
               <TextStrong>{badgeType.name}</TextStrong>
             </View>
@@ -193,5 +193,10 @@ const style = StyleSheet.create({
   starPicker: {
     width: 100,
     height: 40
-  }
+  },
+  badgeImage: {
+    resizeMode: 'stretch',
+    width: 100,
+    height: 100,
+  },
 })
