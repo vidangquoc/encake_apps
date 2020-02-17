@@ -8,28 +8,27 @@ import {View, ScrollView} from 'react-native';
 import {TextBig, TextNormal} from '../../common/app-texts';
 import {ButtonNormal} from '../../common/app-buttons';
 import {PointList} from './point-list';
-import {If} from '../../common/if';
 import {ActivityIndicator} from 'react-native';
 import {Button} from 'react-native-elements';
 //import HtmlToJsx from '../common/html-to-jsx';
 
 interface PointListScreenProps{
-  currentUser: User,
-  points: Point[],
-  pointTypes: any,
-  pointBeingAddedToBag: Point,
-  pointBeingRemovedFromBag: Point,
-  pointBeingDeleted: Point,
-  searchStage: string, //'initial', 'searching', 'searched', 'loading_more', 'loaded_more'
-  hasMorePoints: boolean,
-  onSearch: ({searchedKey: string}) => void,
-  onLoadMore: () => void,
-  //onPlaySound: () => void,
-  onAddPointToBag: (point: Point) => void,
-  onRemovePointFromBag: (point: Point) => void,
-  onEditPoint: (point: Point) => void,
-  onDeletePoint: (point: Point) => void,
-  onAddNewPoint: () => void,
+  currentUser: User;
+  points: Point[];
+  pointTypes: any;
+  pointBeingAddedToBag: Point;
+  pointBeingRemovedFromBag: Point;
+  pointBeingDeleted: Point;
+  searchStage: string; //'initial'; 'searching'; 'searched'; 'loading_more'; 'loaded_more'
+  hasMorePoints: boolean;
+  onSearch: ({searchedKey: string}) => void;
+  onLoadMore: () => void;
+  //onPlaySound: () => void;
+  onAddPointToBag: (point: Point) => void;
+  onRemovePointFromBag: (point: Point) => void;
+  onEditPoint: (point: Point) => void;
+  onDeletePoint: (point: Point) => void;
+  onAddNewPoint: () => void;
 }
 
 const PointListScreen: React.FC<PointListScreenProps> = ({
@@ -88,21 +87,21 @@ const PointListScreen: React.FC<PointListScreenProps> = ({
             onDeletePoint = {onDeletePoint}
             //onPlaySound = {onPlaySound}
           />
-          <If e={points.length === 0 && searchStage === 'searched'} >
+          {points.length === 0 && searchStage === 'searched' &&
             <View style={style.pad}>
               <TextBig>Không từ nào được tìm thấy</TextBig>
             </View>
-          </If>
-          <If e={hasMorePoints && (searchStage === 'searched' || searchStage === 'loaded_more') }>
+          }
+          {hasMorePoints && (searchStage === 'searched' || searchStage === 'loaded_more') &&
             <View style={[style.center, style.pad]} >
               <ButtonNormal onPress={() =>{ call('load-more', onLoadMore) }} title='Xem Thêm' />
             </View>
-          </If>
-          <If e={searchStage === "loading_more"} >
+          }
+          {searchStage === "loading_more" && 
             <View style={[style.center, style.pad]} >
               <ActivityIndicator size='large' />
             </View>
-          </If>
+          }
         </View>
       </ScrollView>
       <AddButton onPress={onAddNewPoint} />

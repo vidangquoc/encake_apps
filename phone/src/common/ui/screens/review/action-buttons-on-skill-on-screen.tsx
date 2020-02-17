@@ -1,7 +1,6 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
 import {Button} from 'react-native-elements';
-import {If} from '../../../ui/common/if';
 import {Colors} from '../../styles/colors';
 
 interface ActionButtonsOnSkillOnScreenProps {
@@ -22,24 +21,24 @@ export const ActionButtonsOnSkillOnScreen: React.FC<ActionButtonsOnSkillOnScreen
 
   return (
     <View style={style.container}>
-      <If e={visibleButtons.edit} >
+      {!!visibleButtons.edit &&
         <ActionButton iconName="edit" onPress={() => handleItemPress('edit')} />
-      </If>
-      <If e={visibleButtons.viewExample} >
+      }
+      {!!visibleButtons.viewExample && 
         <ActionButton iconName="info" onPress={() => handleItemPress('view_example')} />
-      </If>
-      <If e={visibleButtons.searchImage} >
+      }
+      {!!visibleButtons.searchImage && 
         <ActionButton iconName="google" iconType="font-awesome" onPress={() => handleItemPress('search_image')} />
-      </If>
-      <If e={visibleButtons.viewLesson} >
+      }
+      {!!visibleButtons.viewLesson &&
         <ActionButton iconName="book-open-page-variant" iconType="material-community" onPress={() => handleItemPress('view_lesson')} />
-      </If>
-      <If e={visibleButtons.master} >
+      }
+      {!!visibleButtons.master &&
         <ActionButton iconName="hand-grab-o" iconType="font-awesome" onPress={() => handleItemPress('master')} />
-      </If>
-      <If e={visibleButtons.playSound} >
+      }
+      {!!visibleButtons.playSound &&
         <ActionButton iconName="volume-up" iconType="font-awesome" onPress={() => handleItemPress('play_sound')} />
-      </If>
+      }
     </View>
   );
 }

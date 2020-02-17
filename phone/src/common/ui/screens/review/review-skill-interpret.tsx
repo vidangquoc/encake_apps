@@ -11,7 +11,6 @@ import {View, StyleSheet} from 'react-native';
 import {TextNormal, TextSmall1} from '../../common/app-texts';
 import {ReviewStage} from './review-stage';
 import {reviewSkillStyle as skillStyle} from './review-skill.style';
-import {If} from '../../common/if';
 
 interface ReviewSkillInterpretProps{
   stage: ReviewStage;
@@ -75,11 +74,11 @@ export const ReviewSkillInterpret: React.FC<ReviewSkillInterpretProps> = ({
               <View style={[skillStyle.section, skillStyle.content]}>
                 <TextNormal>
                   <DecoratedPointContent splitContent={point.splitContent || point.content}/>
-                  <If e={pointTypes[point.pointType]} >
+                  {!!pointTypes[point.pointType] &&
                     <TextNormal style={[skillStyle.pointType, skillStyle.emphasizedText]} >
                       &nbsp; ({pointTypes[point.pointType]})
                     </TextNormal>
-                  </If>
+                  }
                 </TextNormal>
                 {!!mainExample.content && 
                   <View>
