@@ -48,7 +48,7 @@ const FriendListScreen: React.FC<Props> = ({
                 )}
                 
                 <View style={style.nameAndLevel} >
-                  <TextNormal>{friend.firstName} {friend.middleName} {friend.lastName}</TextNormal>
+                  <TextNormal>{friend.lastName} {friend.middleName} {friend.firstName}</TextNormal>
                   {!!friend.level && 
                     <View style={style.level} >
                       <Icon name='star' color='#ffcf03' />
