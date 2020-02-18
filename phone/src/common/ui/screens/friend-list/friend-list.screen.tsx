@@ -1,0 +1,59 @@
+import React from 'react';
+import {ScrollView, View, Image} from 'react-native';
+import {TextNormal, TextBig1} from '../../common/app-texts';
+import {AppLoader} from '../../common/app-loader';
+import {logService as logger} from '../../../services/log.service';
+import {User} from '../../../models/user';
+import {friendListStyle as style} from './friend-list.style';
+import {Colors} from '../../styles/colors';
+import {Icon} from 'react-native-elements';
+
+interface Props{
+  isLoading: boolean;
+  friends: User[];
+}
+
+const FriendListScreen: React.FC<Props> = ({
+  isLoading,
+  friends,
+}) => {
+
+  logger.log("RENDER: FriendListScreen");
+
+  if(isLoading){
+    return <AppLoader />
+  }
+
+  if(friends.length === 0){
+    return (
+      <View style={style.noFriends}>
+        <TextBig1>Bạn chưa có bạn nào</TextBig1>
+      </View>
+    )
+  }
+
+  return (
+    <ScrollView>
+      <View>
+        {
+          friends.map((friend) => {
+            return (
+              <View key={friend.id} style={style.friendContainer} >
+                <Image source={friend.avatar.tinySource} style={style.avatar} />
+                <View style={style.nameAndLevel} >
+                  <TextNormal>{friend.firstName} {friend.middleName} {friend.lastName}</TextNormal>
+                  <View style={style.level} >
+                    <Icon name='star' color='#ffcf03' />
+                    <TextBig1 style={{color: Colors.secondary}}>{friend.level.position}</TextBig1>
+                  </View>
+                </View>
+              </View>
+            )
+          })
+        }
+      </View>
+    </ScrollView>
+  );
+}
+
+export {FriendListScreen}

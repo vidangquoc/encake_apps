@@ -41,12 +41,13 @@
 //require('./screens/review/review-level-and-progress.hoc.story');
 //require('./screens/review/review-feedback-container.story');
 //require('./screens/review/review-feedback-new-level.story');
-require('./screens/review/review-feedback-opportunity.story');
+//require('./screens/review/review-feedback-opportunity.story');
 //require('./screens/review/review-feedback-friend-teaser.story');
 //require('./screens/review/review-feedback-notifications.story');
 //require('./screens/review/review-feedback-point-search.story');
 //require('./screens/review/review-feedback-no-more-points.story');
 //require('./screens/review/review.screen.story');
+require('./screens/friend-list.screen.story');
 
 //require('./review/review.story.hoc');
 //require('./review/review-action-buttons-on-skill.hoc.story');

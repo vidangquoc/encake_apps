@@ -1,3 +1,4 @@
+import {Level} from './level';
 import {UserAvatar} from './user-avatar';
 
 class User{
@@ -8,6 +9,7 @@ class User{
   email: string;
   gender: string;
   avatar: UserAvatar;
+  level: Level;
   authToken: string;
 
   static fromApiJson(json: any): User{
@@ -21,6 +23,7 @@ class User{
     u.lastName = json.last_name;
     u.email = json.email;
     u.gender = json.gender;
+    u.level = Level.fromApiJson(json.level);
     u.avatar = UserAvatar.fromApiJson(json.avatar);
 
     return u;
