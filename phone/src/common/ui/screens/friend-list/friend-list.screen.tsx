@@ -36,7 +36,7 @@ const FriendListScreen: React.FC<Props> = ({
 
   return (
     <ScrollView>
-      <View>
+      <View style={style.container} >
         {
           friends.map((friend) => {
             return (

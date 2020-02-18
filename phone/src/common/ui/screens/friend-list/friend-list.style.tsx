@@ -1,6 +1,9 @@
 import {StyleSheet} from 'react-native';
 
 export const friendListStyle = StyleSheet.create({
+  container: {
+    paddingBottom: 20,
+  },
   friendContainer: {
     display: 'flex',
     flexDirection: 'row',
