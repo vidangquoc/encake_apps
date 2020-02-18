@@ -20,43 +20,59 @@ const level = Object.assign(new Level(), {
   highestScore: 1000,
 });
 
+const friends = [
+  Object.assign(new User(), {
+    id: 1,
+    firstName: 'Dung', 
+    middleName: 'Van',
+    lastName: 'Do',
+    avatar: userAvatar,
+    level: level,
+  }),
+  Object.assign(new User(),{
+    id: 2,
+    firstName: 'Loc',
+    middleName: '',
+    lastName: 'Ha',
+    avatar: userAvatar,
+    level: level,
+  }),
+  Object.assign(new User(),{
+    id: 3,
+    firstName: 'Dang',
+    middleName: '',
+    lastName: 'Tran',
+    avatar: userAvatar,
+    level: level,
+  }),
+  Object.assign(new User(),{
+    id: 4, 
+    firstName: 'Diep',
+    middleName: 'Tran Thai',
+    lastName: 'Nguyen',
+    avatar: userAvatar,
+    level: level,
+  }),
+];
+
+const manyFriends = [];
+for(let i = 1; i <= 150; i++){
+  const friend = Object.assign(new User(),{
+    id: 2,
+    firstName: 'Loc',
+    middleName: '',
+    lastName: 'Ha',
+    avatar: userAvatar,
+    level: level,
+  });
+  friend.id = i;
+  manyFriends.push(friend);
+}
+
 function props(){
   return {
     isLoading: false,
-    friends: [
-      Object.assign(new User(), {
-        id: 1,
-        firstName: 'Dung', 
-        middleName: 'Van',
-        lastName: 'Do',
-        avatar: userAvatar,
-        level: level,
-      }),
-      Object.assign(new User(),{
-        id: 2,
-        firstName: 'Loc',
-        middleName: '',
-        lastName: 'Ha',
-        avatar: userAvatar,
-        level: level,
-      }),
-      Object.assign(new User(),{
-        id: 3,
-        firstName: 'Dang',
-        middleName: '',
-        lastName: 'Tran',
-        avatar: userAvatar,
-        level: level,
-      }),
-      Object.assign(new User(),{
-        id: 4, 
-        firstName: 'Diep',
-        middleName: 'Tran Thai',
-        lastName: 'Nguyen',
-        avatar: userAvatar,
-        level: level,
-      }),
-    ]
+    friends: friends,
   }
 };
 
@@ -70,4 +86,7 @@ storiesOf('Screens.FriendListScreen', module)
 })
 .add('Has No Friends', () => {
   return <FriendListScreen {...props()} friends={[]} />
+})
+.add('Many Friends', () => {
+  return <FriendListScreen {...props()} friends={manyFriends} />
 })
