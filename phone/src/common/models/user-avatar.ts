@@ -11,7 +11,8 @@ class UserAvatar{
   teaserSource: ImageURISource;
 
   static fromApiJson(json): UserAvatar{
-    if( json == null){ return null; }
+    
+    if( json === null || json.url === null){ return null; }
     
     const a = new UserAvatar();
     a.url = envVars.assetHost + json.url;

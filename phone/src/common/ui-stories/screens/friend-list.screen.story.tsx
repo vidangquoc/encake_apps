@@ -90,3 +90,8 @@ storiesOf('Screens.FriendListScreen', module)
 .add('Many Friends', () => {
   return <FriendListScreen {...props()} friends={manyFriends} />
 })
+.add('No Avatar', () => {
+  const properties = props();
+  properties.friends[0].avatar = null;
+  return <FriendListScreen {...properties} />
+})

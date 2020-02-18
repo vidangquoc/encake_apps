@@ -23,6 +23,7 @@ export const LoggedLayout: React.FC<LoggedLayoutProps> = ({onIconPress, onLogout
         <View style={style.headerSegment}>
           <HeaderItem onPress={ () => { onIconPress('/')} } iconName='home' extraStyle={style.headerItemLeft} />
           <HeaderItem onPress={ () => { onIconPress('/point-list')} } iconName='book' iconType='font-awesome' />
+          <HeaderItem onPress={ () => { onIconPress('/friends')} } iconName='people' />
           <HeaderItem onPress={ () => { onIconPress('/profile')} } iconName='person' />
         </View>
         <Fragment/>

@@ -7,6 +7,8 @@ import {User} from '../../../models/user';
 import {friendListStyle as style} from './friend-list.style';
 import {Colors} from '../../styles/colors';
 import {Icon} from 'react-native-elements';
+import avatarFallbackTiny from '../../images/fallbacks/avatar/tiny.png';
+import {ImageURISource} from 'react-native';
 
 interface Props{
   isLoading: boolean;
@@ -39,13 +41,20 @@ const FriendListScreen: React.FC<Props> = ({
           friends.map((friend) => {
             return (
               <View key={friend.id} style={style.friendContainer} >
-                <Image source={friend.avatar.tinySource} style={style.avatar} />
+                {friend.avatar && friend.avatar.tinySource ? (
+                  <Image source={friend.avatar.tinySource} style={style.avatar} />  
+                ) : (
+                  <Image source={avatarFallbackTiny as ImageURISource} style={style.avatar} />
+                )}
+                
                 <View style={style.nameAndLevel} >
                   <TextNormal>{friend.firstName} {friend.middleName} {friend.lastName}</TextNormal>
-                  <View style={style.level} >
-                    <Icon name='star' color='#ffcf03' />
-                    <TextBig1 style={{color: Colors.secondary}}>{friend.level.position}</TextBig1>
-                  </View>
+                  {!!friend.level && 
+                    <View style={style.level} >
+                      <Icon name='star' color='#ffcf03' />
+                      <TextBig1 style={{color: Colors.secondary}}>{friend.level.position}</TextBig1>
+                    </View>
+                  }
                 </View>
               </View>
             )

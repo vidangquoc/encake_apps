@@ -31,40 +31,20 @@ class UserHttpService{
     }
   }
 
-  addPointToBag(pointId): Promise<any>{
-
-    return new Promise( (resolve, reject) => {
-
-      apiService.post("users/add_point_to_bag", {point_id: pointId} ).then( () => {
-        resolve();
-      }).catch(error => {
-        reject(error);
-      });
-
-    });
+  async addPointToBag(pointId: number){
+    await apiService.post("users/add_point_to_bag", {point_id: pointId} ); 
   }
 
-  removePointFromBag(pointId): Promise<any>{
-    return new Promise( (resolve, reject) => {
-      apiService.put("users/deactivate_point_in_bag", {point_id: pointId} ).then( () => {
-        resolve();
-      }).catch(error => {
-        reject(error);
-      });
-    });
+  async removePointFromBag(pointId: number): Promise<any>{
+    await apiService.put("users/deactivate_point_in_bag", {point_id: pointId}); 
   }
 
-  getUserProfile(){
-    return new Promise( (resolve, reject) => {
-      apiService.get("users/profile").then( (response: any) => {
-        resolve(User.fromApiJson(response.data));
-      }).catch(error => {
-        reject(error);
-      });
-    });
+  async getUserProfile(){
+    const response = await apiService.get("users/profile");
+    return User.fromApiJson(response.data);
   }
 
-  updateUserProfile(user): Promise<string>{
+  async updateUserProfile(user: any){
     const postData = {
       first_name: user.firstName,
       middle_name: user.middleName,
@@ -73,23 +53,32 @@ class UserHttpService{
       password_confirmation: user.passwordConfirmation,
       gender: user.gender,
     }
-    return new Promise( (resolve, reject) => {
-      apiService.put("users/profile", {user: postData}).then( (response: any) => {
-        resolve(response.data.message);
-      }).catch(error => {
-        if (error.status === 422) {
-          const messages = error.data;
-          error.errorMessages = {
-            firstName: messages.first_name ? messages.first_name[0] : null,
-            lastName: messages.last_name ? messages.last_name[0] : null,
-            password: messages.password ? messages.password[0] : null,
-            passwordConfirmation: messages.password_confirmation ? messages.password_confirmation[0] : null,
-            gender: messages.gender ? messages.gender[0] : null,
-          };
-        }
-        reject(error);
-      });
+
+    try{
+      const response: any = await apiService.put("users/profile", {user: postData});
+      return response.data.message;
+    }catch(error){
+      if (error.status === 422) {
+        const messages = error.data;
+        error.errorMessages = {
+          firstName: messages.first_name ? messages.first_name[0] : null,
+          lastName: messages.last_name ? messages.last_name[0] : null,
+          password: messages.password ? messages.password[0] : null,
+          passwordConfirmation: messages.password_confirmation ? messages.password_confirmation[0] : null,
+          gender: messages.gender ? messages.gender[0] : null,
+        };
+      }
+      throw(error);
+    }
+  }
+
+  async getFriends(): Promise<User[]>{
+    const response: any = await apiService.get("users/friends");
+    const friends = response.data.map((friendJson: any) => {
+      return User.fromApiJson(friendJson);
     });
+    console.log(friends);
+    return friends;
   }
 }
 
