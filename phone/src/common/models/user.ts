@@ -8,6 +8,8 @@ class User{
   lastName: string;
   email: string;
   gender: string;
+  password: string;
+  passwordConfirmation;
   avatar: UserAvatar;
   level: Level;
   authToken: string;

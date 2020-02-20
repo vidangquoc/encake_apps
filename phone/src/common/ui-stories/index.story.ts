@@ -9,6 +9,7 @@
 //require('./common/app-action-sheet.story');
 //require('./common/app-radio-button.story');
 //require('./common/app-radio-buttons.story');
+require('./common/app-image-cropper.story');
 //require('./layouts/app-root.story');
 //require('./layouts/app-error-boundary.story');
 //require('./layouts/logged-layout.story');
@@ -47,7 +48,8 @@
 //require('./screens/review/review-feedback-point-search.story');
 //require('./screens/review/review-feedback-no-more-points.story');
 //require('./screens/review/review.screen.story');
-require('./screens/friend-list.screen.story');
+//require('./screens/friend-list.screen.story');
+//require('./screens/profile.screen.story');
 
 //require('./review/review.story.hoc');
 //require('./review/review-action-buttons-on-skill.hoc.story');

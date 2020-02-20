@@ -44,7 +44,7 @@ class UserHttpService{
     return User.fromApiJson(response.data);
   }
 
-  async updateUserProfile(user: any){
+  async updateUserProfile(user: User){
     const postData = {
       first_name: user.firstName,
       middle_name: user.middleName,
