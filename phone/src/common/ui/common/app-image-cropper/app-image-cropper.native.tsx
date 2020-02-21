@@ -1,6 +1,5 @@
-import React, {useState, Fragment} from 'react';
+import React, {Fragment} from 'react';
 import {StyleSheet, View, Image} from 'react-native';
-import {TextNormal} from '../app-texts';
 import {ButtonNormal} from '../app-buttons';
 import ImagePicker from 'react-native-image-crop-picker';
 import {Colors} from '../../styles/colors';
@@ -120,19 +119,18 @@ export const AppImageCropper: React.FC<AppImageCropperProps> = ({
         {!!imageUrl &&
           <Fragment>
             <Image source={{uri: imageUrl}} style={style.image} />
-            <View style={style.editButtonContainer}>
-              <ButtonNormal color={Colors.lightContrast} onPress={openCropper} buttonStyle={[style.button]} icon={{name: 'edit', size: 40, color: Colors.light }} />
-            </View>
           </Fragment>
         }
       </View>
       <View style={style.buttons}>
-        <ButtonNormal color={Colors.lightContrast} onPress={openPicker} buttonStyle={[style.button]} icon={{name: 'photo-library', size: 40, color: Colors.light }} />
-        <ButtonNormal color={Colors.lightContrast} onPress={openCamera} buttonStyle={[style.button, style.buttonMargin]} icon={{name: 'photo-camera', size: 40, color: Colors.light }} />
+        <ButtonNormal color={Colors.lightContrast} onPress={openPicker} buttonStyle={[style.button, style.firstButton]} icon={{name: 'photo-library', size: 40, color: Colors.light }} />
+        <ButtonNormal color={Colors.lightContrast} onPress={openCamera} buttonStyle={[style.button]} icon={{name: 'photo-camera', size: 40, color: Colors.light }} />
+        {!!imageUrl &&
+          <ButtonNormal color={Colors.lightContrast} onPress={openCropper} buttonStyle={[style.button]} icon={{name: 'edit', size: 40, color: Colors.light }} />
+        }
       </View>
     </View>
   );
-
 }
 
 const style = StyleSheet.create({
@@ -158,13 +156,9 @@ const style = StyleSheet.create({
   },
   button: {
     padding: 0,
-  },
-  buttonMargin: {
     marginLeft: 10,
   },
-  editButtonContainer: {
-    position: 'absolute',
-    right: 3,
-    top: 3,
-  },
+  firstButton: {
+    marginLeft: 0,
+  }
 });

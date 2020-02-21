@@ -14,7 +14,7 @@ interface FeedbackFriendTeaserProps{
   onTeaserUpdate: (teaserId: number) => void;
 } 
 
-export const FeedbackFriendTeaser:React.FC<FeedbackFriendTeaserProps> = ({
+export const FeedbackFriendTeaser: React.FC<FeedbackFriendTeaserProps> = ({
   friendNames,
   teasers,
   defaultSelectedTeaserId,

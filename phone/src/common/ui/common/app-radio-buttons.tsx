@@ -10,15 +10,23 @@ interface RadioButtonOption{
 interface RadioButtonsProps{
   options?: RadioButtonOption[];
   selectedValue?: any;
-  onChange: (value: any) => void;
+  onChange?: (value: any) => void;
+  containerStyle?: any;
+  optionContainerStyle?: any;
 }
 
-export const RadioButtons: React.FC<RadioButtonsProps> = ({options = [], selectedValue = null, onChange = () => {}}) => {
+export const RadioButtons: React.FC<RadioButtonsProps> = ({
+  options = [], 
+  selectedValue = null, 
+  onChange,
+  containerStyle = {},
+  optionContainerStyle = {},
+}) => {
 
   return (
-    <View style={style.container}>
+    <View style={containerStyle}>
       {options.map((option, index) => {
-        const optionStyle: any = [style.optionContainer];
+        const optionStyle: any = [style.optionContainer, optionContainerStyle];
         if(index === 0){
           optionStyle.push(style.firstOption);
         }else if(index === options.length - 1){
@@ -26,7 +34,14 @@ export const RadioButtons: React.FC<RadioButtonsProps> = ({options = [], selecte
         }
         return(
           <View key={index} style={optionStyle}>
-            <RadioButton selected={option.value === selectedValue} title={option.title} onPress={() => {onChange(option.value)}} />
+            <RadioButton 
+              selected={option.value === selectedValue} 
+              title={option.title} 
+              onPress={() => {
+                if(onChange){
+                  onChange(option.value)
+                }
+              }} />
           </View>
         );
       })}
@@ -42,8 +57,10 @@ const style = StyleSheet.create({
   },
   firstOption: {
     paddingTop: 0,
+    paddingLeft: 0,
   },
   lastOption: {
     paddingBottom: 0,
+    paddingRight: 0,
   }
 })

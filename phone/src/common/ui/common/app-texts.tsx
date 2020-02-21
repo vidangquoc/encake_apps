@@ -9,7 +9,7 @@ interface AppTextProps extends TextProps{
 
 const AppText: React.FC<AppTextProps> = ({style = {}, fontSize = FontSizes.normal, children, ...otherProps}) => {
   const textStyle = Object.assign({}, style, {fontSize: fontSize});
-  return <Text {...otherProps} style={style} >{children}</Text>
+  return <Text {...otherProps} style={textStyle} >{children}</Text>
 }
 
 export const TextNormal: React.FC<TextProps> = (props) => {

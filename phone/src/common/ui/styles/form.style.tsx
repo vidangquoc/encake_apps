@@ -14,5 +14,9 @@ export const formStyle = StyleSheet.create({
   },
   rightPadding: {
     paddingRight: 10,
+  },
+  label: {
+    color: "#86939e", 
+    fontWeight: 'bold'
   }
 })

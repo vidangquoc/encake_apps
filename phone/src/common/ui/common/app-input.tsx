@@ -1,7 +1,7 @@
 import React, {forwardRef, RefObject} from 'react';
-import {StyleSheet} from 'react-native';
 import {Input, InputProps} from 'react-native-elements';
 import {TextBig} from './app-texts';
+import {formStyle} from '../styles/form.style';
 
 interface AppInputProps extends InputProps{
   ref?: RefObject<Input>;
@@ -20,12 +20,5 @@ export const AppInput: React.FC<AppInputProps> = forwardRef(({errorMessage, labe
 })
 
 const RequiredLabel = ({label}) => {
-  return <TextBig style={style.label} >{label}<TextBig style={{color: 'red'}}>*</TextBig></TextBig>
+  return <TextBig style={formStyle.label} >{label}<TextBig style={{color: 'red'}}>*</TextBig></TextBig>
 }
-
-const style = StyleSheet.create({
-  label: {
-    color: "#86939e", 
-    fontWeight: 'bold'
-  }
-})

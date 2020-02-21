@@ -13,6 +13,7 @@ const props = function(){
       firstName: 'Vi',
       middleName: 'Quoc',
       lastName: 'Dang',
+      email: 'dangquocvi@gmail.com',
       gender: 'male',
       password: 'secret',
       passwordConfirmation: 'secret',
