@@ -1,16 +1,16 @@
 import React, {useState, useCallback, useEffect} from 'react';
 import {View, ScrollView} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
-import {TextNormal, TextBig, TextBig1, TextBig2, TextBig4, TextError} from '../../common/app-texts';
+import {TextBig, TextError} from '../../common/app-texts';
 import {AppInput} from '../../common/app-input';
 import {ButtonNormal} from '../../common/app-buttons';
-import {logService as logger} from '../../../services/log.service';
 import {formStyle} from '../../styles/form.style';
 import {profileStyle as style} from './profile.style';
 import {User} from '../../../models/user';
 import {AppImageCropper} from '../../common/app-image-cropper/app-image-cropper';
 import {Divider} from 'react-native-elements';
 import {RadioButtons} from '../../common/app-radio-buttons';
+import {AppLoader} from '../../common/app-loader';
 
 interface Props{
   isLoading: boolean;
@@ -44,6 +44,10 @@ const ProfileScreen: React.FC<Props> = ({
     user[inputName] = inputValue;
     setErrors((e: any) => { return {...e, [inputName]: null} });
   }, [user])
+
+  if(isLoading){
+    return <AppLoader />
+  }
 
   return(
     <ScrollView>

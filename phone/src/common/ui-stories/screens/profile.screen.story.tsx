@@ -36,6 +36,9 @@ storiesOf('Screens.Profile', module)
 .add('Default', () => {
   return <ProfileScreen {...props()} />
 })
+.add('Loading', () => {
+  return <ProfileScreen {...props()} isLoading={true} />
+})
 .add('No Avatar', () => {
   const newProps = props();
   newProps.user.avatar = null;
