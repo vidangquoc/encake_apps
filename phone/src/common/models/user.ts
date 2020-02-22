@@ -9,7 +9,7 @@ class User{
   email: string;
   gender: string;
   password: string;
-  passwordConfirmation;
+  passwordConfirmation: string;
   avatar: UserAvatar;
   level: Level;
   authToken: string;
@@ -25,6 +25,8 @@ class User{
     u.lastName = json.last_name;
     u.email = json.email;
     u.gender = json.gender;
+    u.password = '';
+    u.passwordConfirmation = '';
     u.level = Level.fromApiJson(json.level);
     u.avatar = UserAvatar.fromApiJson(json.avatar);
 

@@ -16,7 +16,7 @@ class FunctionCallerService{
   _call(eventName: string, callback: Function, data: any  = null){
     logger.log(`${this.callerName} CALLS ${eventName}`)
     logger.log(data);
-    serverLogger.logUIAction(eventName, data);
+    serverLogger.logUIAction(this.callerName, eventName, data);
     callback(data);
   }
 }

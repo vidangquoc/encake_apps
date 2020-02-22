@@ -19,14 +19,14 @@ class ServerLoggerService{
     }
   }
 
-  async logUIAction(actionName: string, data: any){
+  async logUIAction(source: string, actionName: string, data: any){
     
     const device = await deviceInfo.getInfo();
     const action: any = {};
     action.action = actionName;
     action.action_data = JSON.stringify(data);
     action.action_time =  dateService.currentTimestamp();
-    action.view = window.location.pathname;
+    action.view = source;
     action.device = JSON.stringify(device); 
     
     apiService.post("user_ui_actions", {user_ui_action: action})

@@ -129,7 +129,7 @@ const ProfileScreen: React.FC<Props> = ({
               label='Lập Lại Mật Khẩu'
               errorMessage = {errors.passwordConfirmation} 
               value={user.passwordConfirmation} 
-              onChangeText={(val) => {handleInputChange('password', val)}}
+              onChangeText={(val) => {handleInputChange('passwordConfirmation', val)}}
               secureTextEntry={true}
           />
         </View>

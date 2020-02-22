@@ -45,6 +45,7 @@ class UserHttpService{
   }
 
   async updateUserProfile(user: User){
+    console.log(user);
     const postData = {
       first_name: user.firstName,
       middle_name: user.middleName,

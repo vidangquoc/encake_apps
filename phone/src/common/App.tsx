@@ -12,6 +12,7 @@ import {EditPointScreenHoc} from './ui/screens/edit-point/edit-point.screen.hoc'
 import {PointListScreenHoc} from './ui/screens/point-list/point-list.screen.hoc';
 import {ReviewScreenHoc} from './ui/screens/review/review.screen.hoc';
 import {FriendListScreenHoc} from './ui/screens/friend-list/friend-list.screen.hoc';
+import {ProfileScreenHoc} from './ui/screens/profile/profile.screen.hoc';
 
 const App = () => {
 
@@ -27,7 +28,8 @@ const App = () => {
           <LoggedRoute path="/edit-point/:pointId" component = {EditPointScreenHoc} />
           <LoggedRoute path="/review" component = {ReviewScreenHoc} />
           <LoggedRoute path="/friends" component = {FriendListScreenHoc} />
-          <Redirect from="/" to="/review" />
+          <LoggedRoute path="/profile" component = {ProfileScreenHoc} />
+          <Redirect from="/" to="/profile" />
         </Switch>
       </AppRoot>
     </Router>
