@@ -2,7 +2,10 @@ import {StyleSheet} from 'react-native';
 
 export const profileStyle = StyleSheet.create({
   container: {
-    paddingBottom: 20,
+    paddingBottom: 40,
+  },
+  nameFormGroup: {
+    alignItems: 'flex-start',
   },
   avatarContainer: {
     display: 'flex',
@@ -18,5 +21,12 @@ export const profileStyle = StyleSheet.create({
   genderContainer: {
     display: 'flex',
     flexDirection: 'column',
+    paddingBottom: 10,
+  },
+  genderLabelContainer: {
+    paddingBottom: 10,
+  },
+  genderErrorMessage: {
+    paddingTop: 10,
   }
 })

@@ -5,9 +5,10 @@ import ImagePicker from 'react-native-image-crop-picker';
 import {Colors} from '../../styles/colors';
 import {AppImageCropperProps, AppImageCropperResult} from './app-image-cropper-props';
 import RNFS from 'react-native-fs';
+import {utilService} from '../../../services/util.service';
 
 export const AppImageCropper: React.FC<AppImageCropperProps> = ({
-  imageUrl = '',
+  imageSource,
   imageContainerWidth = 200,
   imageContainerHight = 200,
   croppedImageWidth = 200,
@@ -20,7 +21,7 @@ export const AppImageCropper: React.FC<AppImageCropperProps> = ({
 }) => {
 
   const openPicker = async() => {
-    
+
     let image: any;
     try{
       image = await ImagePicker.openPicker({
@@ -72,28 +73,40 @@ export const AppImageCropper: React.FC<AppImageCropperProps> = ({
   }
 
   const openCropper = async () => {
-    
-    //download image from url
-    const fileName = imageUrl.substring(imageUrl.lastIndexOf('/') + 1, imageUrl.length);
-    const filePath = RNFS.CachesDirectoryPath + '/' + fileName; 
 
-    try{
-      await RNFS.downloadFile({
-        fromUrl: imageUrl,
-        toFile: filePath
-      }).promise;
-    }catch(e){
-      if(onDownLoadError){
-        onDownLoadError(e);
-      }
-      return;
-    };
+    const source = Image.resolveAssetSource(imageSource);
+    
+    let fileUri = '';
+    const uri = source.uri;
+    const isUrl = (new RegExp(/^https?:\/\//)).test(uri);
+
+    if(isUrl){
+      //download image from url
+      const fileName = utilService.extractFileNameFromUrl(uri);
+      const filePath = RNFS.CachesDirectoryPath + '/' + fileName; 
+
+      try{
+        await RNFS.downloadFile({
+          fromUrl: uri,
+          toFile: filePath
+        }).promise;
+      }catch(e){
+        if(onDownLoadError){
+          onDownLoadError(e);
+        }
+        return;
+      };
+
+      fileUri = `file://${filePath}`; 
+    }else{
+      fileUri = uri;
+    }
 
     //open cropper
     let image: any;
     try{
       image  = await ImagePicker.openCropper({
-        path: `file://${filePath}`,
+        path: fileUri,
         width: croppedImageHeight,
         height: croppedImageWidth
       })
@@ -116,16 +129,16 @@ export const AppImageCropper: React.FC<AppImageCropperProps> = ({
   return (
     <View>
       <View style={[style.imageContainer, {width: imageContainerWidth, height: imageContainerHight}]} >
-        {!!imageUrl &&
+        {!!imageSource &&
           <Fragment>
-            <Image source={{uri: imageUrl}} style={style.image} />
+            <Image source={imageSource} style={style.image} />
           </Fragment>
         }
       </View>
       <View style={style.buttons}>
         <ButtonNormal color={Colors.lightContrast} onPress={openPicker} buttonStyle={[style.button, style.firstButton]} icon={{name: 'photo-library', size: 40, color: Colors.light }} />
         <ButtonNormal color={Colors.lightContrast} onPress={openCamera} buttonStyle={[style.button]} icon={{name: 'photo-camera', size: 40, color: Colors.light }} />
-        {!!imageUrl &&
+        {!!imageSource &&
           <ButtonNormal color={Colors.lightContrast} onPress={openCropper} buttonStyle={[style.button]} icon={{name: 'edit', size: 40, color: Colors.light }} />
         }
       </View>

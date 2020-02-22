@@ -65,6 +65,15 @@ class UtilService {
   isString (value: any) {
     return typeof value === 'string' || value instanceof String;
   }
+
+  extractFileNameFromUrl (url: string): string{
+    let fileName = url.substring(url.lastIndexOf('/') + 1, url.length);
+    
+    if(fileName.lastIndexOf('?') !== -1){
+      fileName = fileName.substring(0, fileName.lastIndexOf('?'))
+    }
+    return fileName;
+  }
 }
 
 export const utilService = new UtilService();

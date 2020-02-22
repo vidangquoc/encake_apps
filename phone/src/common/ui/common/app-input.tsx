@@ -1,6 +1,7 @@
 import React, {forwardRef, RefObject} from 'react';
 import {Input, InputProps} from 'react-native-elements';
 import {TextBig} from './app-texts';
+import {FontSizes} from '../styles/font-sizes';
 import {formStyle} from '../styles/form.style';
 
 interface AppInputProps extends InputProps{
@@ -15,7 +16,7 @@ export const AppInput: React.FC<AppInputProps> = forwardRef(({errorMessage, labe
   value = value || '';
 
   return (
-    <Input ref={ref} {...otherProps} errorMessage={errorMessage} label={label} value={value} />
+    <Input ref={ref} {...otherProps} errorMessage={errorMessage} label={label} value={value} errorStyle={{fontSize: FontSizes.normal}} />
   );
 })
 

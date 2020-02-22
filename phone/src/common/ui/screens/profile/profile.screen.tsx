@@ -1,7 +1,7 @@
 import React, {useState, useCallback, useEffect} from 'react';
 import {View, ScrollView} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
-import {TextNormal, TextBig, TextBig1, TextBig2, TextBig4} from '../../common/app-texts';
+import {TextNormal, TextBig, TextBig1, TextBig2, TextBig4, TextError} from '../../common/app-texts';
 import {AppInput} from '../../common/app-input';
 import {ButtonNormal} from '../../common/app-buttons';
 import {logService as logger} from '../../../services/log.service';
@@ -14,21 +14,21 @@ import {RadioButtons} from '../../common/app-radio-buttons';
 
 interface Props{
   isLoading: boolean;
-  isSubmitting: boolean;
+  isUpdating: boolean;
   user: User;
   errorMessages: any;
   onSubmit: (data: any) => void;
+  onAvatarDownloadError: (e: any) => void;
+  onAvatarCropperError: (e: any) => void;
 }
 
 const ProfileScreen: React.FC<Props> = ({
   isLoading, 
-  isSubmitting,
+  isUpdating,
   user,
   errorMessages,
   onSubmit, 
 }) => {
-
-  logger.log("RENDER: ProfileScreen")
 
   const [errors, setErrors] = useState(errorMessages)
   useEffect(() => {
@@ -41,11 +41,7 @@ const ProfileScreen: React.FC<Props> = ({
   }
 
  const handleInputChange = useCallback((inputName, inputValue) => {
-    //setFormData((s) => {
-    //  return {...s, [inputName]: inputValue }
-    //});
     user[inputName] = inputValue;
-
     setErrors((e: any) => { return {...e, [inputName]: null} });
   }, [user])
 
@@ -60,7 +56,7 @@ const ProfileScreen: React.FC<Props> = ({
               </TextBig>
             </View>
             <AppImageCropper
-              imageUrl = ''
+              imageSource = {user.avatar ? user.avatar.teaserSource : null}
               imageContainerWidth={200}
               imageContainerHight={200}
               croppedImageWidth={200}
@@ -76,7 +72,7 @@ const ProfileScreen: React.FC<Props> = ({
 
         <Divider />
 
-        <View style={[formStyle.group]}>
+        <View style={[formStyle.group, style.nameFormGroup]}>
           <View style={style.namePart}>
             <AppInput 
               label='Họ' 
@@ -127,8 +123,8 @@ const ProfileScreen: React.FC<Props> = ({
         <View style={formStyle.group}>
           <AppInput 
               label='Lập Lại Mật Khẩu'
-              errorMessage = {errors.password} 
-              value={user.password} 
+              errorMessage = {errors.passwordConfirmation} 
+              value={user.passwordConfirmation} 
               onChangeText={(val) => {handleInputChange('password', val)}}
               secureTextEntry={true}
           />
@@ -136,18 +132,24 @@ const ProfileScreen: React.FC<Props> = ({
 
         <View style={[formStyle.group, formStyle.leftPadding]} >
           <View style={style.genderContainer}>
-            <View>
+            <View style={style.genderLabelContainer}>
               <TextBig style={formStyle.label}>
                 Giới Tính
               </TextBig>
             </View>
             <RadioButtons 
-              options={[{title: 'Male', value: 'male'}, {title: 'Female', value: 'female'}]} 
-              selectedValue={'male'} 
-              onChange={() => {console.log('Gender Change')}} 
+              options={[{title: 'Nam', value: 'male'}, {title: 'Nữ', value: 'female'}]} 
+              selectedValue={user.gender} 
+              onChange={(val) => {handleInputChange('gender', val)}}
               containerStyle={{display: 'flex', flexDirection: 'row', alignItems: 'center'}}
               optionContainerStyle={{paddingLeft: 50, paddingTop: 0}}
             />
+            {!!errorMessages.gender && 
+              <View style={style.genderErrorMessage}>
+                <TextError>{errorMessages.gender}</TextError>
+              </View>
+            }
+            
           </View>
         </View>
 
@@ -155,8 +157,8 @@ const ProfileScreen: React.FC<Props> = ({
             <ButtonNormal 
               title='Cập Nhật'
               onPress={handleSubmit}
-              disabled={isSubmitting}
-              loading={isSubmitting}
+              disabled={isUpdating}
+              loading={isUpdating}
               buttonStyle={{minWidth: 100}}
             />
         </View>

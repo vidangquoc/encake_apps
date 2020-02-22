@@ -1,3 +1,5 @@
+import {ImageURISource} from 'react-native';
+
 export interface AppImageCropperResult{
   filePath?: string;
   height?: number;
@@ -5,7 +7,7 @@ export interface AppImageCropperResult{
 }
 
 export interface AppImageCropperProps{
-  imageUrl?: string;
+  imageSource?: ImageURISource;
   imageContainerWidth?: number;
   imageContainerHight?: number;
   croppedImageWidth?: number;

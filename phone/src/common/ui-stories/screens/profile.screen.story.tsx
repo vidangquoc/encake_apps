@@ -4,11 +4,12 @@ import {action} from '@storybook/addon-actions';
 import {LoggedLayoutDecorator} from '../decorators/decorators.deco';
 import {ProfileScreen} from '../../ui/screens/profile/profile.screen';
 import {User} from '../../models/user';
+import {UserAvatar} from '../../models/user-avatar';
 
 const props = function(){
   return {
     isLoading: false,
-    isSubmitting: false,
+    isUpdating: false,
     user: Object.assign(new User(), {
       firstName: 'Vi',
       middleName: 'Quoc',
@@ -17,9 +18,16 @@ const props = function(){
       gender: 'male',
       password: 'secret',
       passwordConfirmation: 'secret',
+      avatar: Object.assign(new UserAvatar(), {
+        tinySource: require('../test-data/images/user-avatar/tiny.jpg'),
+        thumbSource: require('../test-data/images/user-avatar/thumb.jpg'),
+        teaserSource: require('../test-data/images/user-avatar/teaser.jpg'),
+      })
     }),
     errorMessages: {},
-    onSubmit: action('Submit')
+    onSubmit: action('Submit'),
+    onAvatarDownloadError: (e) => {console.log('Avatar Download Error', e)},
+    onAvatarCropperError: (e) => {console.log('Avatar Cropper Error', e)}
   }
 };
 
@@ -28,24 +36,21 @@ storiesOf('Screens.Profile', module)
 .add('Default', () => {
   return <ProfileScreen {...props()} />
 })
-/*
-.add('With Errors', () => {
+.add('No Avatar', () => {
+  const newProps = props();
+  newProps.user.avatar = null;
+  return <ProfileScreen {...newProps}  />
+})
+.add('With Error Messages', () => {
   const errorMessages = {
-    content: 'Hay nhap noi dung',
-    pointType: 'Hay chon tu loai',
-    meaning: 'Hay nhap nghia tieng Viet',
-    'mainExample.content': 'Hay nhap vi',
-    'mainExample.meaning': 'Hay nhap nghia vi du',
+    firstName: 'Hãy nhập tên',
+    lastName: 'Hãy nhập họ',
+    gender: 'Hãy chọn giới tính',
+    password: 'Mật khẩu không hợp lệ',
+    passwordConfirmation: 'Không khớp với mật khẩu',
   }
-  return <PointForm {...props} errorMessages={errorMessages} />
+  return <ProfileScreen {...props()} errorMessages={errorMessages} />
 })
-.add('Edit Point', () => {
-  return <PointForm {...props} point={interpret} mode='edit' />
+.add('Updating', () => {
+  return <ProfileScreen {...props()} isUpdating={true} />
 })
-.add('Not Ready', () => {
-  return <PointForm {...props} point={interpret} isReady={false} />
-})
-.add('Submitting', () => {
-  return <PointForm {...props} point={interpret} isSubmitting={true} />
-})
-*/

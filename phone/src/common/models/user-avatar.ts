@@ -10,7 +10,7 @@ class UserAvatar{
   thumbSource: ImageURISource;
   teaserSource: ImageURISource;
 
-  static fromApiJson(json): UserAvatar{
+  static fromApiJson(json: any): UserAvatar{
     
     if( json === null || json.url === null){ return null; }
     
