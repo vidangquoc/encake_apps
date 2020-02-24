@@ -25,6 +25,7 @@ const ProfileScreenHoc: React.FC = observer(({}) => {
       user = {ctl.user}
       errorMessages = {ctl.errorMessages}
       onSubmit = {ctl.handleSubmit}
+      onAvatarCroppingFinish = {ctl.uploadAvatar}
       onAvatarDownloadError = {handleAvatarDownloadError}
       onAvatarCropperError = {handleAvatarCropperError}
     />

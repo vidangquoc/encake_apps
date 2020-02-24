@@ -1,5 +1,9 @@
 import {apiService} from './api.service';
 import {User} from '../../models/user';
+import FormData from 'form-data';
+import {utilService} from '../../services/util.service';
+import { UserAvatar } from '../../models/user-avatar';
+import { config } from '@storybook/addon-actions';
 
 class UserHttpService{
 
@@ -70,6 +74,27 @@ class UserHttpService{
         };
       }
       throw(error);
+    }
+  }
+
+  async uploadAvatar(imagePath: string): Promise<any>{
+    const data = new FormData();
+    const imageName = utilService.extractFileNameFromUrl(imagePath);
+    data.append('avatar', {
+      name: imageName, 
+      type: 'multipart/form-data', 
+      uri: imagePath
+    });
+    
+    const response: any = await apiService.put('users/update_avatar', data, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      }
+    });
+
+    return {
+      message: response.data.message,
+      avatar: UserAvatar.fromApiJson(response.data.avatar)
     }
   }
 

@@ -1,5 +1,5 @@
 import React, {useState, useCallback, useEffect} from 'react';
-import {View, ScrollView} from 'react-native';
+import {View, ScrollView, Image} from 'react-native';
 import {functionCallerService} from '../../../services/function-caller.service';
 import {TextBig, TextError} from '../../common/app-texts';
 import {AppInput} from '../../common/app-input';
@@ -18,6 +18,7 @@ interface Props{
   user: User;
   errorMessages: any;
   onSubmit: (data: any) => void;
+  onAvatarCroppingFinish: (filePath: string) => void;
   onAvatarDownloadError: (e: any) => void;
   onAvatarCropperError: (e: any) => void;
 }
@@ -27,7 +28,8 @@ const ProfileScreen: React.FC<Props> = ({
   isUpdating,
   user,
   errorMessages,
-  onSubmit, 
+  onSubmit,
+  onAvatarCroppingFinish
 }) => {
 
   const [errors, setErrors] = useState(errorMessages)
@@ -60,16 +62,16 @@ const ProfileScreen: React.FC<Props> = ({
               </TextBig>
             </View>
             <AppImageCropper
-              imageSource = {user.avatar ? user.avatar.teaserSource : null}
-              imageContainerWidth={200}
-              imageContainerHight={200}
-              croppedImageWidth={200}
-              croppedImageHeight={200}
+              imageSource = {user.avatar ? user.avatar.source : null}
+              imageContainerWidth={150}
+              imageContainerHight={150}
+              croppedImageWidth={800}
+              croppedImageHeight={800}
               onDownLoadError = {(e) => {console.log("Download Error", e)}}
               onCropperError = {(e) => {console.log("Cropper Error", e)}}
               onPickerError = {(e) => {console.log("Picker Error", e)}}
               onCameraError = {(e) => {console.log("Camera Error", e)}}
-              onFinish = {(result) => {console.log("Finish", result)}}
+              onFinish = {(result) => {onAvatarCroppingFinish(result.filePath)} }
             />
           </View>
         </View>

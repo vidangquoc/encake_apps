@@ -16,6 +16,7 @@
     "clientjs": "^0.1.11",
     "dateformat": "^3.0.3",
     "dayjs": "^1.8.17",
+    "form-data": "^3.0.0",
     "howler": "^2.1.2",
     "mobx": "^5.15.1",
     "mobx-react-lite": "^1.5.1",

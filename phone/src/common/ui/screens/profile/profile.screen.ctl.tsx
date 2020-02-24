@@ -38,14 +38,23 @@ class ProfileScreenController{
       }
     }
   }
+
+  uploadAvatar = async(imagePath: string) => {
+    const response: any = await userHttpService.uploadAvatar(imagePath);
+    this.user = Object.assign({}, this.user, {avatar: response.avatar});
+    //eventManager.emitGlobal('OPEN_TOAST', {message: response.message});
+  }
+
 }
 
 decorate(ProfileScreenController, {
   isLoading: observable,
   isUpdating: observable,
+  user: observable,
   errorMessages: observable,
   onInit: action,
   handleSubmit: action,
+  uploadAvatar: action,
 })
 
 export const profileScreenController = createContext(new ProfileScreenController());  

@@ -3,12 +3,9 @@ import {ImageURISource} from 'react-native';
 
 class UserAvatar{
   url: string;
-  tinyUrl: string;
   thumbUrl: string;
-  teaserUrl: string;
-  tinySource: ImageURISource;
+  source: ImageURISource;
   thumbSource: ImageURISource;
-  teaserSource: ImageURISource;
 
   static fromApiJson(json: any): UserAvatar{
     
@@ -16,12 +13,9 @@ class UserAvatar{
     
     const a = new UserAvatar();
     a.url = envVars.assetHost + json.url;
-    a.tinyUrl = envVars.assetHost + json.tiny.url;
     a.thumbUrl = envVars.assetHost + json.thumb.url;
-    a.teaserUrl = envVars.assetHost + json.teaser.url;
-    a.tinySource = {uri: a.tinyUrl};
+    a.source = {uri: a.url};
     a.thumbSource = {uri: a.thumbUrl};
-    a.teaserSource = {uri: a.teaserUrl};
  
     return a;
   }

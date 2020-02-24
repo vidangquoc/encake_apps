@@ -41,8 +41,8 @@ const FriendListScreen: React.FC<Props> = ({
           friends.map((friend) => {
             return (
               <View key={friend.id} style={style.friendContainer} >
-                {friend.avatar && friend.avatar.tinySource ? (
-                  <Image source={friend.avatar.tinySource} style={style.avatar} />  
+                {friend.avatar && friend.avatar.thumbSource ? (
+                  <Image source={friend.avatar.thumbSource} style={style.avatar} />  
                 ) : (
                   <Image source={avatarFallbackTiny as ImageURISource} style={style.avatar} />
                 )}

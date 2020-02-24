@@ -23,6 +23,7 @@ class ApiService{
   put = async (path: string, data: any = {}, config: any = {}): Promise<AjaxSuccessResponse> => {
     this._addHeaders(config);
     try{
+      console.log(config);
       const response: any = await axios.put(this._absUrl(path), data, config);
       return this._buildAjaxSuccessResponse(response);
     }catch(error){
@@ -67,12 +68,12 @@ class ApiService{
       config.headers = {};
     }
 
-    config.headers = Object.assign({}, config.headers, {
+    config.headers = Object.assign({}, {
       'X-Requested-With': 'XMLHttpRequest',
       'Accept': 'application/json',
       'Content-Type': 'application/json',
       'API-VERSION': Constants.apiVersion,
-    });
+    }, config.headers);
 
     const user = authDataService.currentUser || authDataService.currentUserFromLocalStorage;
     const anonymousToken = authDataService.currentAnonymousToken;

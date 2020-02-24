@@ -26,6 +26,7 @@ const props = function(){
     }),
     errorMessages: {},
     onSubmit: action('Submit'),
+    onAvatarCroppingFinish: (result) => {console.log('Avatar Cropping Finish', result)},
     onAvatarDownloadError: (e) => {console.log('Avatar Download Error', e)},
     onAvatarCropperError: (e) => {console.log('Avatar Cropper Error', e)}
   }

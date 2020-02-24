@@ -6,6 +6,7 @@ import {Colors} from '../../styles/colors';
 import {AppImageCropperProps, AppImageCropperResult} from './app-image-cropper-props';
 import RNFS from 'react-native-fs';
 import {utilService} from '../../../services/util.service';
+import { TextBig1 } from '../app-texts';
 
 export const AppImageCropper: React.FC<AppImageCropperProps> = ({
   imageSource,

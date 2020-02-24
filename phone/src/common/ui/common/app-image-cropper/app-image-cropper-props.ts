@@ -12,7 +12,7 @@ export interface AppImageCropperProps{
   imageContainerHight?: number;
   croppedImageWidth?: number;
   croppedImageHeight?: number;
-  onFinish: (result: any) => void;
+  onFinish: (result: AppImageCropperResult) => void;
   onDownLoadError: (error: any) => void;
   onCropperError: (error: any) => void;
   onPickerError: (error: any) => void;
