@@ -3,7 +3,6 @@ import {User} from '../../models/user';
 import FormData from 'form-data';
 import {utilService} from '../../services/util.service';
 import { UserAvatar } from '../../models/user-avatar';
-import { config } from '@storybook/addon-actions';
 
 class UserHttpService{
 
@@ -49,7 +48,6 @@ class UserHttpService{
   }
 
   async updateUserProfile(user: User){
-    console.log(user);
     const postData = {
       first_name: user.firstName,
       middle_name: user.middleName,
@@ -103,7 +101,6 @@ class UserHttpService{
     const friends = response.data.map((friendJson: any) => {
       return User.fromApiJson(friendJson);
     });
-    console.log(friends);
     return friends;
   }
 }

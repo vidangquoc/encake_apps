@@ -3,7 +3,6 @@ import {useHistory} from 'react-router';
 import {SafeAreaView, StyleSheet} from 'react-native';
 import {localStorage} from '../../services/local-storage';
 import {eventManager} from '../../services/event-manager';
-import {logService as logger} from '../../services/log.service';
 import {Toast} from './toast';
 import {Colors} from '../styles/colors';
 import {View} from 'react-native';
@@ -11,10 +10,7 @@ import { TextError } from '../common/app-texts';
 import {ButtonNormal} from '../common/app-buttons';
 import {serverLoggerService as serverLogger} from '../../services/http/server-logger.service';
 
-
 export const AppRoot: React.FC = ({children}) => {
-
-  logger.log("RENDER: The AppRoot");
 
   const [state, setState] = useState({
     isSyncStorageReady: false,

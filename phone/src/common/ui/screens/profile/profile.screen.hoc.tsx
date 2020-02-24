@@ -2,6 +2,8 @@ import React, {useContext, useEffect} from 'react';
 import {observer} from 'mobx-react-lite';
 import {profileScreenController} from './profile.screen.ctl';
 import {ProfileScreen} from './profile.screen';
+import {appEventsService as events} from '../../../services/app-events.service';
+import {Colors} from '../../styles/colors';
 
 const ProfileScreenHoc: React.FC = observer(({}) => {
   const ctl = useContext(profileScreenController);
@@ -10,12 +12,13 @@ const ProfileScreenHoc: React.FC = observer(({}) => {
     ctl.onInit();
   }, [ctl]);
 
-  const handleAvatarDownloadError = (e) => {
-    console.log(e);
+  const handleAvatarDownloadError = (e: any) => {
+    events.openToast({message: 'Không thể  tải hình đại diện', color: Colors.danger });
+    events.logError({error: e});
   }
 
-  const handleAvatarCropperError = (e) => {
-    console.log(e);
+  const handleAvatarCropperError = (e: any) => {
+    events.logError({error: e});
   }
 
   return (

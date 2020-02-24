@@ -29,7 +29,9 @@ const ProfileScreen: React.FC<Props> = ({
   user,
   errorMessages,
   onSubmit,
-  onAvatarCroppingFinish
+  onAvatarCroppingFinish,
+  onAvatarCropperError,
+  onAvatarDownloadError
 }) => {
 
   const [errors, setErrors] = useState(errorMessages)
@@ -65,12 +67,12 @@ const ProfileScreen: React.FC<Props> = ({
               imageSource = {user.avatar ? user.avatar.source : null}
               imageContainerWidth={150}
               imageContainerHight={150}
-              croppedImageWidth={800}
-              croppedImageHeight={800}
-              onDownLoadError = {(e) => {console.log("Download Error", e)}}
-              onCropperError = {(e) => {console.log("Cropper Error", e)}}
-              onPickerError = {(e) => {console.log("Picker Error", e)}}
-              onCameraError = {(e) => {console.log("Camera Error", e)}}
+              croppedImageWidth={400}
+              croppedImageHeight={400}
+              onDownLoadError = {onAvatarDownloadError}
+              onCropperError = {onAvatarCropperError}
+              onPickerError = {onAvatarCropperError}
+              onCameraError = {onAvatarCropperError}
               onFinish = {(result) => {onAvatarCroppingFinish(result.filePath)} }
             />
           </View>

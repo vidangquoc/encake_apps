@@ -1,7 +1,7 @@
 import {observable, action, decorate} from 'mobx';
 import {createContext} from 'react';
 import {userHttpService} from '../../../services/http/user.service';
-import {eventManager} from '../../../services/event-manager';
+import {appEventsService as appEvents} from '../../../services/app-events.service';
 import {User} from '../../../models/user';
 
 class ProfileScreenController{
@@ -16,7 +16,7 @@ class ProfileScreenController{
       this.user = user;
       this.isLoading = false;
     }catch(e){
-      eventManager.emitGlobal('HANDLE_ERROR',{e});
+      appEvents.handleError({error: e});
     }
   }
 
@@ -28,13 +28,13 @@ class ProfileScreenController{
     try{
       const responseMessage = await userHttpService.updateUserProfile(user);
       this.isUpdating = false;
-      eventManager.emitGlobal('OPEN_TOAST', {message: responseMessage});
+      appEvents.openToast({message: responseMessage});
     }catch(error){
       this.isUpdating = false;
       if (error.status === 422) {
         this.errorMessages = error.errorMessages;
       }else{
-        eventManager.emitGlobal('HANDLE_ERROR',{error});
+        appEvents.handleError({error});
       }
     }
   }
@@ -42,7 +42,6 @@ class ProfileScreenController{
   uploadAvatar = async(imagePath: string) => {
     const response: any = await userHttpService.uploadAvatar(imagePath);
     this.user = Object.assign({}, this.user, {avatar: response.avatar});
-    //eventManager.emitGlobal('OPEN_TOAST', {message: response.message});
   }
 
 }

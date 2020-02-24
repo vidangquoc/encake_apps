@@ -23,7 +23,6 @@ class ApiService{
   put = async (path: string, data: any = {}, config: any = {}): Promise<AjaxSuccessResponse> => {
     this._addHeaders(config);
     try{
-      console.log(config);
       const response: any = await axios.put(this._absUrl(path), data, config);
       return this._buildAjaxSuccessResponse(response);
     }catch(error){
