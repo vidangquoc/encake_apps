@@ -5,11 +5,11 @@ import {Colors} from '../styles/colors';
 
 interface AppTextProps extends TextProps{
   fontSize?: number;
+  style?: any;
 }
 
 const AppText: React.FC<AppTextProps> = ({style = {}, fontSize = FontSizes.normal, children, ...otherProps}) => {
-  const textStyle = Object.assign({}, style, {fontSize: fontSize});
-  return <Text {...otherProps} style={textStyle} >{children}</Text>
+  return <Text {...otherProps} style={[style, {fontSize: fontSize}]} >{children}</Text>
 }
 
 export const TextNormal: React.FC<TextProps> = (props) => {

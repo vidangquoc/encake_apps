@@ -7,7 +7,7 @@ import {User} from '../../../models/user';
 import {friendListStyle as style} from './friend-list.style';
 import {Colors} from '../../styles/colors';
 import {Icon} from 'react-native-elements';
-import avatarFallbackTiny from '../../images/fallbacks/avatar/tiny.png';
+import avatarFallbackTiny from '../../images/fallbacks/avatar/thumb.png';
 import {ImageURISource} from 'react-native';
 
 interface Props{

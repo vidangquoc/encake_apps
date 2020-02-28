@@ -25,6 +25,7 @@ const ProfileScreenHoc: React.FC = observer(({}) => {
     <ProfileScreen
       isLoading = {ctl.isLoading}
       isUpdating = {ctl.isUpdating}
+      isAvatarUploading = {ctl.isAvatarUploading}
       user = {ctl.user}
       errorMessages = {ctl.errorMessages}
       onSubmit = {ctl.handleSubmit}

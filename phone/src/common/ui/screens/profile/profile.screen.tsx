@@ -15,10 +15,11 @@ import {AppLoader} from '../../common/app-loader';
 interface Props{
   isLoading: boolean;
   isUpdating: boolean;
+  isAvatarUploading: boolean;
   user: User;
   errorMessages: any;
   onSubmit: (data: any) => void;
-  onAvatarCroppingFinish: (filePath: string) => void;
+  onAvatarCroppingFinish: (imagePath?: string, image?: File, crop?: any) => void;
   onAvatarDownloadError: (e: any) => void;
   onAvatarCropperError: (e: any) => void;
 }
@@ -26,6 +27,7 @@ interface Props{
 const ProfileScreen: React.FC<Props> = ({
   isLoading, 
   isUpdating,
+  isAvatarUploading,
   user,
   errorMessages,
   onSubmit,
@@ -65,15 +67,18 @@ const ProfileScreen: React.FC<Props> = ({
             </View>
             <AppImageCropper
               imageSource = {user.avatar ? user.avatar.source : null}
-              imageContainerWidth={150}
-              imageContainerHight={150}
+              cropperContainerWidth={200}
+              cropperContainerHeight={200}
+              cropBoxWidth={160}
+              cropBoxHeight={160}
               croppedImageWidth={400}
               croppedImageHeight={400}
+              isUploading={isAvatarUploading}
               onDownLoadError = {onAvatarDownloadError}
               onCropperError = {onAvatarCropperError}
               onPickerError = {onAvatarCropperError}
               onCameraError = {onAvatarCropperError}
-              onFinish = {(result) => {onAvatarCroppingFinish(result.filePath)} }
+              onFinish = {(result) => {onAvatarCroppingFinish(result.imagePath, result.image, result.crop)} }
             />
           </View>
         </View>

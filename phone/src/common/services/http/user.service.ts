@@ -75,15 +75,26 @@ class UserHttpService{
     }
   }
 
-  async uploadAvatar(imagePath: string): Promise<any>{
+  async uploadAvatar(imagePath?: string, image?: File, crop?: any): Promise<any>{
     const data = new FormData();
-    const imageName = utilService.extractFileNameFromUrl(imagePath);
-    data.append('avatar', {
-      name: imageName, 
-      type: 'multipart/form-data', 
-      uri: imagePath
-    });
-    
+
+    if(imagePath){//from apps
+      const imageName = utilService.extractFileNameFromUrl(imagePath);
+      data.append('avatar', {
+        name: imageName, 
+        type: 'multipart/form-data', 
+        uri: imagePath
+      });
+    }else{//from web
+      if(image){
+        data.append('avatar', image);
+      }
+      data.append('avatar_cropping_data[x]', crop.x);
+      data.append('avatar_cropping_data[y]', crop.y);
+      data.append('avatar_cropping_data[width]', crop.width);
+      data.append('avatar_cropping_data[height]', crop.height);
+    }
+
     const response: any = await apiService.put('users/update_avatar', data, {
       headers: {
         'Content-Type': 'multipart/form-data',

@@ -1,14 +1,18 @@
 import React from 'react';
 import {storiesOf} from '../StoriesOf';
+import image from '../test-data/images/big_lovely_boy.jpg';
 import {AppImageCropper} from '../../ui/common/app-image-cropper/app-image-cropper';
 
 const props = () => {
   return {
-    imageUrl: 'http://localhost:3000/system/uploads/point_image/image/1/big_1566779367_lovely_boy.jpg',
-    imageContainerWidth: 300,
-    imageContainerHight: 300,
-    cropperWidth: 50,
-    cropperHeight: 50,
+    imageSource: image,
+    cropperContainerWidth: 200,
+    cropperContainerHeight: 200,
+    cropBoxWidth: 160,
+    cropBoxHeight: 160,
+    croppedImageWidth: 400,
+    croppedImageHeight: 400,
+    isUploading: false,
     onDownLoadError: (e) => {console.log('Download Error', e)},
     onCropperError: (e) => {console.log('Cropper Error', e)},
     onPickerError: (e) => {console.log('Picker Error', e)},
@@ -17,7 +21,13 @@ const props = () => {
   }
 }
 
-storiesOf('Common', module)
+storiesOf('Common.ImageCropper', module)
 .add('Default', () => {
   return <AppImageCropper {...props()} /> 
+})
+.add('No Image', () => {
+  return <AppImageCropper {...props()} imageSource={null} /> 
+})
+.add('Uploading', () => {
+  return <AppImageCropper {...props()} isUploading={true} /> 
 })

@@ -29,7 +29,7 @@ const App = () => {
           <LoggedRoute path="/review" component = {ReviewScreenHoc} />
           <LoggedRoute path="/friends" component = {FriendListScreenHoc} />
           <LoggedRoute path="/profile" component = {ProfileScreenHoc} />
-          <Redirect from="/" to="/profile" />
+          <Redirect from="/" to="/review" />
         </Switch>
       </AppRoot>
     </Router>

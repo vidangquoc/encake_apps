@@ -10,6 +10,7 @@ const props = function(){
   return {
     isLoading: false,
     isUpdating: false,
+    isAvatarUploading: false,
     user: Object.assign(new User(), {
       firstName: 'Vi',
       middleName: 'Quoc',
@@ -19,9 +20,8 @@ const props = function(){
       password: 'secret',
       passwordConfirmation: 'secret',
       avatar: Object.assign(new UserAvatar(), {
-        tinySource: require('../test-data/images/user-avatar/tiny.jpg'),
+        source: require('../test-data/images/user-avatar/main.jpg'),
         thumbSource: require('../test-data/images/user-avatar/thumb.jpg'),
-        teaserSource: require('../test-data/images/user-avatar/teaser.jpg'),
       })
     }),
     errorMessages: {},
@@ -57,4 +57,7 @@ storiesOf('Screens.Profile', module)
 })
 .add('Updating', () => {
   return <ProfileScreen {...props()} isUpdating={true} />
+})
+.add('Uploading Profile', () => {
+  return <ProfileScreen {...props()} isAvatarUploading={true} />
 })

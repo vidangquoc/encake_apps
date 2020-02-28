@@ -7,6 +7,7 @@ import {User} from '../../../models/user';
 class ProfileScreenController{
   isLoading = true;
   isUpdating = false;
+  isAvatarUploading = false;
   user: User;
   errorMessages = {}
 
@@ -39,9 +40,15 @@ class ProfileScreenController{
     }
   }
 
-  uploadAvatar = async(imagePath: string) => {
-    const response: any = await userHttpService.uploadAvatar(imagePath);
-    this.user = Object.assign({}, this.user, {avatar: response.avatar});
+  uploadAvatar = async(imagePath: string, image?: File, crop?: {x: number; y: number; width: number; height: number}) => {
+    this.isAvatarUploading = true;
+    try{
+      const response: any = await userHttpService.uploadAvatar(imagePath, image, crop);
+      this.user = Object.assign({}, this.user, {avatar: response.avatar});
+    }catch(e){
+      appEvents.handleError({error: e});
+    }
+    this.isAvatarUploading = false;
   }
 
 }
@@ -49,6 +56,7 @@ class ProfileScreenController{
 decorate(ProfileScreenController, {
   isLoading: observable,
   isUpdating: observable,
+  isAvatarUploading: observable,
   user: observable,
   errorMessages: observable,
   onInit: action,

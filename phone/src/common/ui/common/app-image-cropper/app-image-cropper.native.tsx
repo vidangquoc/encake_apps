@@ -6,14 +6,13 @@ import {Colors} from '../../styles/colors';
 import {AppImageCropperProps, AppImageCropperResult} from './app-image-cropper-props';
 import RNFS from 'react-native-fs';
 import {utilService} from '../../../services/util.service';
-import { TextBig1 } from '../app-texts';
 
 export const AppImageCropper: React.FC<AppImageCropperProps> = ({
   imageSource,
-  imageContainerWidth = 200,
-  imageContainerHight = 200,
-  croppedImageWidth = 200,
-  croppedImageHeight = 200,
+  cropperContainerWidth,
+  cropperContainerHeight,
+  croppedImageWidth,
+  croppedImageHeight,
   onDownLoadError,
   onCropperError,
   onPickerError,
@@ -40,9 +39,7 @@ export const AppImageCropper: React.FC<AppImageCropperProps> = ({
 
     if(onFinish){
       onFinish({
-        filePath: image.path,
-        height: image.height,
-        width: image.width,
+        imagePath: image.path,
       } as AppImageCropperResult);
     }
   }
@@ -66,9 +63,7 @@ export const AppImageCropper: React.FC<AppImageCropperProps> = ({
 
     if(onFinish){
       onFinish({
-        filePath: image.path,
-        height: image.height,
-        width: image.width,
+        imagePath: image.path,
       } as AppImageCropperResult);
     }
   }
@@ -120,20 +115,16 @@ export const AppImageCropper: React.FC<AppImageCropperProps> = ({
 
     if(onFinish){
       onFinish({
-        filePath: image.path,
-        height: image.height,
-        width: image.width,
+        imagePath: image.path,
       } as AppImageCropperResult);
     }
   }
 
   return (
     <View>
-      <View style={[style.imageContainer, {width: imageContainerWidth, height: imageContainerHight}]} >
+      <View style={[style.imageContainer, {width: cropperContainerWidth, height: cropperContainerHeight}]} >
         {!!imageSource &&
-          <Fragment>
-            <Image source={imageSource} style={style.image} />
-          </Fragment>
+          <Image source={imageSource} style={style.image} />
         }
       </View>
       <View style={style.buttons}>
